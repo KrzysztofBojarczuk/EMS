@@ -7,13 +7,13 @@ using Microsoft.AspNetCore.Identity;
 
 namespace EMS.APPLICATION.Features.Transaction.Commands
 {
-    public record AddTransactionCommand(TransactionCreateDto transaction, Guid budgetId, string username) : IRequest<Result<TransactionGetDto>>;
+    public record AddTransactionCommand(TransactionCreateDto transaction, Guid budgetId, string userName) : IRequest<Result<TransactionGetDto>>;
 
     public class AddTransactionCommandHandler(ITransactionRepository transactionRepository, UserManager<AppUserEntity> userManager, ILogsRepository logsRepository) : IRequestHandler<AddTransactionCommand, Result<TransactionGetDto>>
     {
         public async Task<Result<TransactionGetDto>> Handle(AddTransactionCommand request, CancellationToken cancellationToken)
         {
-            var appUser = await userManager.FindByNameAsync(request.username);
+            var appUser = await userManager.FindByNameAsync(request.userName);
 
             if (appUser == null)
             {
@@ -32,7 +32,7 @@ namespace EMS.APPLICATION.Features.Transaction.Commands
 
             var result = await transactionRepository.AddTransactionAsync(transaction);
 
-            await logsRepository.AddAsync(new LogEntity { UserId = appUser.Id, Username = appUser.UserName, Action = $"Added transaction {transaction.Name}" });
+            await logsRepository.AddAsync(new LogEntity { UserId = appUser.Id, Username = appUser.UserName, Action = $"Added transaction {transaction.Id}" });
 
             return Result<TransactionGetDto>.Success(new TransactionGetDto
             {

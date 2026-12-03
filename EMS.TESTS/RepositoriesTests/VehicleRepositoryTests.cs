@@ -73,6 +73,7 @@ namespace EMS.TESTS.RepositoriesTests
         {
             // Arrange
             var vehicleId = Guid.NewGuid();
+            var userId = "user-id-123";
 
             var vehicle = new VehicleEntity
             {
@@ -88,14 +89,14 @@ namespace EMS.TESTS.RepositoriesTests
                 InsuranceOcCost = 1000,
                 TechnicalInspectionValidUntil = new DateTime(2020, 1, 1),
                 IsAvailable = true,
-                AppUserId = "user-id-123",
+                AppUserId = userId,
             };
 
             _context.Vehicles.Add(vehicle);
             await _context.SaveChangesAsync();
 
             // Act
-            var result = await _repository.GetVehicleByIdAsync(vehicleId);
+            var result = await _repository.GetVehicleByIdAsync(vehicleId, userId);
 
             // Assert
             Assert.IsNotNull(result);
@@ -110,14 +111,18 @@ namespace EMS.TESTS.RepositoriesTests
             Assert.AreEqual(vehicle.InsuranceOcCost, result.InsuranceOcCost);
             Assert.AreEqual(vehicle.TechnicalInspectionValidUntil, result.TechnicalInspectionValidUntil);
             Assert.AreEqual(vehicle.IsAvailable, result.IsAvailable);
-            Assert.AreEqual(vehicle.AppUserId, result.AppUserId);
+            Assert.AreEqual(userId, result.AppUserId);
         }
 
         [TestMethod]
         public async Task GetVehicleByIdAsync_When_VehicleDoesNotExist_Returns_Null()
         {
+            // Arrange
+            var vehicleId = Guid.NewGuid();
+            var userId = "user-id-123";
+
             // Act
-            var result = await _repository.GetVehicleByIdAsync(Guid.NewGuid());
+            var result = await _repository.GetVehicleByIdAsync(vehicleId, userId);
 
             // Assert
             Assert.IsNull(result);
