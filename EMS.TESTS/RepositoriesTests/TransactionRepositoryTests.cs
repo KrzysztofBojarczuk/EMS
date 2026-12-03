@@ -59,6 +59,9 @@ namespace EMS.TESTS.RepositoriesTests
         public async Task GetTransactionByIdAsync_When_TransactionExists_Returns_Transaction()
         {
             // Arrange
+            var transactionId = Guid.NewGuid();
+            var budgetId = Guid.NewGuid();
+
             var transaction = new TransactionEntity
             {
                 Id = Guid.NewGuid(),
@@ -66,14 +69,14 @@ namespace EMS.TESTS.RepositoriesTests
                 CreatedAt = new DateTime(2026, 1, 15, 10, 0, 0),
                 Category = CategoryType.Expense,
                 Amount = 250.75m,
-                BudgetId = Guid.NewGuid()
+                BudgetId = budgetId
             };
 
             _context.Transactions.Add(transaction);
             await _context.SaveChangesAsync();
 
             // Act
-            var result = await _repository.GetTransactionByIdAsync(transaction.Id);
+            var result = await _repository.GetTransactionByIdAsync(transaction.Id, budgetId);
 
             // Assert
             Assert.IsNotNull(result);
@@ -87,8 +90,12 @@ namespace EMS.TESTS.RepositoriesTests
         [TestMethod]
         public async Task GetTransactionByIdAsync_When_TransactionDoesNotExist_Returns_Null()
         {
+            // Arrange
+            var transactionId = Guid.NewGuid();
+            var budgetId = Guid.NewGuid();
+
             // Act
-            var result = await _repository.GetTransactionByIdAsync(Guid.NewGuid());
+            var result = await _repository.GetTransactionByIdAsync(transactionId, budgetId);
 
             // Assert
             Assert.IsNull(result);

@@ -18,7 +18,7 @@ namespace EMS.API.Controllers
     {
         [HttpPost()]
         [Authorize(Roles = "User")]
-        [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(VehicleGetDto))]
+        [ProducesResponseType(StatusCodes.Status201Created, Type = typeof(VehicleGetDto))]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
         [ProducesResponseType(StatusCodes.Status401Unauthorized)]
         [ProducesResponseType(StatusCodes.Status403Forbidden)]
@@ -32,6 +32,21 @@ namespace EMS.API.Controllers
             var userName = User.GetUsername();
 
             var result = await sender.Send(new AddVehicleCommand(vehicleDto, userName));
+
+            return result.IsSuccess ? CreatedAtAction(nameof(GetVehicleById), new { vehicleId = result.Value.Id }, result.Value) : NotFound(result.Error);
+        }
+
+        [HttpGet("{vehicleId}")]
+        [Authorize(Roles = "User")]
+        [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(VehicleGetDto))]
+        [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+        [ProducesResponseType(StatusCodes.Status403Forbidden)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        public async Task<IActionResult> GetVehicleById(Guid vehicleId)
+        {
+            var userName = User.GetUsername();
+
+            var result = await sender.Send(new GetVehicleByIdQuery(vehicleId, userName));
 
             return result.IsSuccess ? Ok(result.Value) : NotFound(result.Error);
         }

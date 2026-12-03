@@ -11,12 +11,12 @@ namespace EMS.TESTS.FeaturesTests.TransactionTests.QueriesTests
     public class GetTransactionByBudgetIdQueryHandlerTests
     {
         private Mock<ITransactionRepository> _mockTransactionRepository;
-        private GetTransactionsByIdBudgetIdQueryHandler _handler;
+        private GetTransactionsByBudgetIdQueryHandler _handler;
 
         public GetTransactionByBudgetIdQueryHandlerTests()
         {
             _mockTransactionRepository = new Mock<ITransactionRepository>();
-            _handler = new GetTransactionsByIdBudgetIdQueryHandler(_mockTransactionRepository.Object);
+            _handler = new GetTransactionsByBudgetIdQueryHandler(_mockTransactionRepository.Object);
         }
 
         [TestMethod]
@@ -41,8 +41,7 @@ namespace EMS.TESTS.FeaturesTests.TransactionTests.QueriesTests
 
             // Assert
             Assert.IsNotNull(result);
-            Assert.AreEqual(expectedTransactions.Count(), result.Count());
-            CollectionAssert.AreEqual(expectedTransactions, result.ToList());
+            Assert.AreEqual(expectedTransactions.Count(), result.Value.Count());
             _mockTransactionRepository.Verify(x => x.GetTransactionsByBudgetIdAsync(budgetId, null, null, null, null, null, null, null), Times.Once);
         }
 
@@ -69,8 +68,8 @@ namespace EMS.TESTS.FeaturesTests.TransactionTests.QueriesTests
 
             // Assert
             Assert.IsNotNull(result);
-            Assert.AreEqual(expectedTransactions.Count(), result.Count());
-            CollectionAssert.AreEqual(expectedTransactions, result.ToList());
+            Assert.AreEqual(expectedTransactions.Count(), result.Value.Count());
+            Assert.AreEqual(expectedTransactions[0].Name, result.Value.ElementAt(0).Name);
             _mockTransactionRepository.Verify(x => x.GetTransactionsByBudgetIdAsync(budgetId, searchTerm, null, null, null, null, null, null), Times.Once);
         }
 
@@ -91,7 +90,7 @@ namespace EMS.TESTS.FeaturesTests.TransactionTests.QueriesTests
 
             // Assert
             Assert.IsNotNull(result);
-            Assert.AreEqual(0, result.Count());
+            Assert.AreEqual(0, result.Value.Count());
             _mockTransactionRepository.Verify(x => x.GetTransactionsByBudgetIdAsync(budgetId, searchTerm, null, null, null, null, null, null), Times.Once);
         }
 
@@ -118,8 +117,9 @@ namespace EMS.TESTS.FeaturesTests.TransactionTests.QueriesTests
 
             // Assert
             Assert.IsNotNull(result);
-            Assert.AreEqual(expectedTransactions.Count(), result.Count());
-            CollectionAssert.AreEqual(expectedTransactions, result.ToList());
+            Assert.AreEqual(expectedTransactions.Count(), result.Value.Count());
+            Assert.AreEqual(expectedTransactions[0].Name, result.Value.ElementAt(0).Name);
+            Assert.AreEqual(expectedTransactions[1].Name, result.Value.ElementAt(1).Name);
             _mockTransactionRepository.Verify(x => x.GetTransactionsByBudgetIdAsync(budgetId, null, categoryType, null, null, null, null, null), Times.Once);
         }
     }

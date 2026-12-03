@@ -14,7 +14,7 @@ namespace EMS.API.Controllers
     {
         [HttpPost()]
         [Authorize(Roles = "User")]
-        [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(AddressGetDto))]
+        [ProducesResponseType(StatusCodes.Status201Created, Type = typeof(AddressGetDto))]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
         [ProducesResponseType(StatusCodes.Status401Unauthorized)]
         [ProducesResponseType(StatusCodes.Status403Forbidden)]
@@ -28,6 +28,21 @@ namespace EMS.API.Controllers
             var userName = User.GetUsername();
 
             var result = await sender.Send(new AddAddressCommand(addressDto, userName));
+
+            return result.IsSuccess ? CreatedAtAction(actionName: nameof(GetAddressById), new { addressId = result.Value.Id }, value: result.Value) : NotFound(result.Error);
+        }
+
+        [HttpGet("{addressId}")]
+        [Authorize(Roles = "User")]
+        [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(AddressGetDto))]
+        [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        [ProducesResponseType(StatusCodes.Status403Forbidden)]
+        public async Task<IActionResult> GetAddressById([FromRoute] Guid addressId)
+        {
+            var userName = User.GetUsername();
+
+            var result = await sender.Send(new GetAddressByIdQuery(addressId, userName));
 
             return result.IsSuccess ? Ok(result.Value) : NotFound(result.Error);
         }

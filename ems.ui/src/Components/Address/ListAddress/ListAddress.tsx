@@ -33,7 +33,7 @@ const ListAddress = () => {
 
   const fetchAddresses = async (page: number, size: number) => {
     const data = await GetUserAddressesService(page, size, searchTerm);
-    setAddresses(data.addressGet);
+    setAddresses(data.items);
     setTotalAddresses(data.totalItems);
   };
 
