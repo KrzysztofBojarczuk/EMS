@@ -139,11 +139,9 @@ namespace EMS.API.Controllers
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         public async Task<IActionResult> DeleteTaskAsync([FromRoute] Guid taskId)
         {
-            var username = User.GetUsername();
+            var userName = User.GetUsername();
 
-            var appUser = await userManager.FindByNameAsync(username);
-
-            var result = await sender.Send(new DeleteTaskCommand(taskId, appUser.Id));
+            var result = await sender.Send(new DeleteTaskCommand(taskId, userName));
 
             return result ? Ok(result) : NotFound(result);
         }

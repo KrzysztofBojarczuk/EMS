@@ -80,11 +80,9 @@ namespace EMS.API.Controllers
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         public async Task<IActionResult> DeleteReservationAsync([FromRoute] Guid reservationId)
         {
-            var username = User.GetUsername();
+            var userName = User.GetUsername();
 
-            var appUser = await userManager.FindByNameAsync(username);
-
-            var result = await sender.Send(new DeleteReservationCommand(reservationId, appUser.Id));
+            var result = await sender.Send(new DeleteReservationCommand(reservationId, userName));
 
             return result ? Ok(result) : NotFound(result);
         }

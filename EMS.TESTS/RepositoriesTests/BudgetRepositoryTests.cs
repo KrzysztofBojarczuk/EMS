@@ -84,6 +84,30 @@ namespace EMS.TESTS.RepositoriesTests
         }
 
         [TestMethod]
+        public async Task GetBudgetByIdAsync_Returns_BudgetOnlyForOwner()
+        {
+            // Arrange
+            var ownerId = "owner-id";
+            var budget = new BudgetEntity
+            {
+                Id = Guid.NewGuid(),
+                Budget = 3000.00m,
+                AppUserId = ownerId
+            };
+            _context.Budgets.Add(budget);
+            await _context.SaveChangesAsync();
+
+            // Act
+            var result = await _repository.GetBudgetByIdAsync(budget.Id, ownerId);
+            var resultForOtherUser = await _repository.GetBudgetByIdAsync(budget.Id, "other-user-id");
+
+            // Assert
+            Assert.IsNotNull(result);
+            Assert.AreEqual(budget.Id, result.Id);
+            Assert.IsNull(resultForOtherUser);
+        }
+
+        [TestMethod]
         public async Task DeleteBudgetAsync_When_BudgetExists_Returns_True()
         {
             // Arrange

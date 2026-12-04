@@ -1,15 +1,23 @@
-﻿using EMS.CORE.Interfaces;
+using EMS.CORE.Entities;
+using EMS.CORE.Interfaces;
 using MediatR;
+using Microsoft.AspNetCore.Identity;
 
 namespace EMS.APPLICATION.Features.Task.Commands
 {
-    public record DeleteTaskCommand(Guid taskId, string appUserId) : IRequest<bool>;
+    public record DeleteTaskCommand(Guid taskId, string userName) : IRequest<bool>;
 
-    public class DeleteTaskCommandHandler(ITaskRepository taskRepository) : IRequestHandler<DeleteTaskCommand, bool>
+    public class DeleteTaskCommandHandler(ITaskRepository taskRepository, UserManager<AppUserEntity> userManager, ILogsRepository logsRepository) : IRequestHandler<DeleteTaskCommand, bool>
     {
         public async Task<bool> Handle(DeleteTaskCommand request, CancellationToken cancellationToken)
         {
-            return await taskRepository.DeleteTaskAsync(request.taskId, request.appUserId);
+            var appUser = await userManager.FindByNameAsync(request.userName);
+
+            var result = await taskRepository.DeleteTaskAsync(request.taskId, appUser.Id);
+
+            await logsRepository.AddAsync(new LogEntity { UserId = appUser.Id, Username = appUser.UserName, Action = $"Deleted task {request.taskId}" });
+
+            return result;
         }
     }
 }
