@@ -1,26 +1,24 @@
-using AutoMapper;
 using EMS.APPLICATION.Dtos;
 using EMS.APPLICATION.Extensions;
 using EMS.APPLICATION.Features.Budget.Commands;
 using EMS.APPLICATION.Features.Budget.Queries;
-using EMS.CORE.Entities;
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 
 namespace EMS.API.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    public class BudgetController(ISender sender, UserManager<AppUserEntity> userManager, IMapper mapper) : ControllerBase
+    public class BudgetController(ISender sender) : ControllerBase
     {
         [HttpPost()]
         [Authorize(Roles = "User")]
-        [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(BudgetGetDto))]
+        [ProducesResponseType(StatusCodes.Status201Created, Type = typeof(BudgetGetDto))]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
         [ProducesResponseType(StatusCodes.Status401Unauthorized)]
         [ProducesResponseType(StatusCodes.Status403Forbidden)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
         public async Task<IActionResult> AddBudgetAsync([FromBody] BudgetCreateDto createDto)
         {
             if (!ModelState.IsValid)
@@ -28,19 +26,11 @@ namespace EMS.API.Controllers
                 return BadRequest(ModelState);
             }
 
-            var username = User.GetUsername();
+            var userName = User.GetUsername();
 
-            var appUser = await userManager.FindByNameAsync(username);
+            var result = await sender.Send(new AddBudgetCommand(createDto, userName));
 
-            var budgetEntity = mapper.Map<BudgetEntity>(createDto);
-
-            budgetEntity.AppUserId = appUser.Id;
-
-            var result = await sender.Send(new AddBudgetCommand(budgetEntity));
-
-            var budgetGet = mapper.Map<BudgetGetDto>(result);
-
-            return Ok(budgetGet);
+            return result.IsSuccess ? CreatedAtAction(nameof(GetBudgetByIdAsync), new { budgetId = result.Value.Id }, result.Value) : NotFound(result.Error);
         }
 
         [HttpGet("User")]
@@ -48,17 +38,29 @@ namespace EMS.API.Controllers
         [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(BudgetGetDto))]
         [ProducesResponseType(StatusCodes.Status401Unauthorized)]
         [ProducesResponseType(StatusCodes.Status403Forbidden)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
         public async Task<IActionResult> GetUserBudgetAsync()
         {
-            var username = User.GetUsername();
+            var userName = User.GetUsername();
 
-            var appUser = await userManager.FindByNameAsync(username);
+            var result = await sender.Send(new GetUserBudgetQuery(userName));
 
-            var result = await sender.Send(new GetUserBudgetQuery(appUser.Id));
+            return result.IsSuccess ? Ok(result.Value) : NotFound(result.Error);
+        }
 
-            var budgetGet = mapper.Map<BudgetGetDto>(result);
+        [HttpGet("{budgetId:guid}")]
+        [Authorize(Roles = "User")]
+        [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(BudgetGetDto))]
+        [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+        [ProducesResponseType(StatusCodes.Status403Forbidden)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        public async Task<IActionResult> GetBudgetByIdAsync([FromRoute] Guid budgetId)
+        {
+            var userName = User.GetUsername();
 
-            return Ok(budgetGet);
+            var result = await sender.Send(new GetBudgetByIdQuery(budgetId, userName));
+
+            return result.IsSuccess ? Ok(result.Value) : NotFound(result.Error);
         }
 
         [HttpDelete("{budgetId}")]
@@ -69,11 +71,9 @@ namespace EMS.API.Controllers
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         public async Task<IActionResult> DeleteBudgetAsync([FromRoute] Guid budgetId)
         {
-            var username = User.GetUsername();
+            var userName = User.GetUsername();
 
-            var appUser = await userManager.FindByNameAsync(username);
-
-            var result = await sender.Send(new DeleteBudgetCommand(budgetId, appUser.Id));
+            var result = await sender.Send(new DeleteBudgetCommand(budgetId, userName));
 
             return result ? Ok(result) : NotFound(result);
         }

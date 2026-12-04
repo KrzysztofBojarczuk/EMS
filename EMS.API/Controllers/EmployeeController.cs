@@ -317,11 +317,9 @@ namespace EMS.API.Controllers
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         public async Task<IActionResult> DeleteEmployeeAsync([FromRoute] Guid employeeId)
         {
-            var username = User.GetUsername();
+            var userName = User.GetUsername();
 
-            var appUser = await userManager.FindByNameAsync(username);
-
-            var result = await sender.Send(new DeleteEmployeeCommand(employeeId, appUser.Id));
+            var result = await sender.Send(new DeleteEmployeeCommand(employeeId, userName));
 
             return result ? Ok(result) : NotFound(result);
         }
@@ -334,11 +332,9 @@ namespace EMS.API.Controllers
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         public async Task<IActionResult> DeleteEmployeeListAsync([FromRoute] Guid employeeListId)
         {
-            var username = User.GetUsername();
+            var userName = User.GetUsername();
 
-            var appUser = await userManager.FindByNameAsync(username);
-
-            var result = await sender.Send(new DeleteEmployeeListCommand(employeeListId, appUser.Id));
+            var result = await sender.Send(new DeleteEmployeeListCommand(employeeListId, userName));
 
             return result ? Ok(result) : NotFound(result);
         }

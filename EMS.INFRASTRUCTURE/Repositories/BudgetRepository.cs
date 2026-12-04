@@ -22,6 +22,11 @@ namespace EMS.INFRASTRUCTURE.Repositories
             return await dbContext.Budgets.FirstOrDefaultAsync(x => x.AppUserId == appUserId);
         }
 
+        public async Task<BudgetEntity> GetBudgetByIdAsync(Guid budgetId, string appUserId)
+        {
+            return await dbContext.Budgets.FirstOrDefaultAsync(x => x.Id == budgetId && x.AppUserId == appUserId);
+        }
+
         public async Task<bool> DeleteBudgetAsync(Guid budgetId, string appUserId)
         {
             var budget = await dbContext.Budgets.FirstOrDefaultAsync(x => x.Id == budgetId && x.AppUserId == appUserId);

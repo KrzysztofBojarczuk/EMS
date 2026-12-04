@@ -1,7 +1,8 @@
 using EMS.APPLICATION.Dtos;
 using EMS.APPLICATION.Features.Budget.Queries;
+using EMS.CORE.Entities;
 using EMS.CORE.Interfaces;
-using MediatR;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 
@@ -11,61 +12,61 @@ namespace EMS.TESTS.FeaturesTests.BudgetTests.QueriesTests
     public class GetUserBudgetQueryHandlerTests
     {
         private Mock<IBudgetRepository> _mockBudgetRepository;
+        private Mock<UserManager<AppUserEntity>> _mockUserManager;
         private GetUserBudgetQueryHandler _handler;
 
         [TestInitialize]
         public void Setup()
         {
             _mockBudgetRepository = new Mock<IBudgetRepository>();
-            var mockPublisher = new Mock<IPublisher>();
-            _handler = new GetUserBudgetQueryHandler(_mockBudgetRepository.Object);
+            var store = new Mock<IUserStore<AppUserEntity>>();
+            _mockUserManager = new Mock<UserManager<AppUserEntity>>(store.Object, null, null, null, null, null, null, null, null);
+            _handler = new GetUserBudgetQueryHandler(_mockBudgetRepository.Object, _mockUserManager.Object);
         }
 
         [TestMethod]
         public async Task Handle_Returns_UserBudget()
         {
             // Arrange
-            var appUserId = "user-id-123";
-
+            var appUser = new AppUserEntity { Id = "user-id-123", UserName = "test-user" };
             var expectedBudget = new BudgetEntity
             {
                 Id = Guid.NewGuid(),
-                AppUserId = appUserId,
+                AppUserId = appUser.Id,
                 Budget = 5000.00m,
             };
+            _mockUserManager.Setup(x => x.FindByNameAsync(appUser.UserName)).ReturnsAsync(appUser);
+            _mockBudgetRepository.Setup(x => x.GetUserBudgetAsync(appUser.Id)).ReturnsAsync(expectedBudget);
 
-            _mockBudgetRepository.Setup(x => x.GetUserBudgetAsync(appUserId))
-                .ReturnsAsync(expectedBudget);
-
-            var query = new GetUserBudgetQuery(appUserId);
+            var query = new GetUserBudgetQuery(appUser.UserName);
 
             // Act
             var result = await _handler.Handle(query, CancellationToken.None);
 
             // Assert
-            Assert.IsNotNull(result);
-            Assert.AreEqual(expectedBudget.AppUserId, result.AppUserId);
-            Assert.AreEqual(expectedBudget.Budget, result.Budget);
-            _mockBudgetRepository.Verify(x => x.GetUserBudgetAsync(appUserId), Times.Once);
+            Assert.IsTrue(result.IsSuccess);
+            Assert.AreEqual(expectedBudget.Id, result.Value.Id);
+            Assert.AreEqual(expectedBudget.Budget, result.Value.Budget);
+            _mockBudgetRepository.Verify(x => x.GetUserBudgetAsync(appUser.Id), Times.Once);
         }
 
         [TestMethod]
-        public async Task Handle_Returns_Null_When_BudgetDoesNotExist()
+        public async Task Handle_Returns_Failure_When_BudgetDoesNotExist()
         {
             // Arrange
-            var appUserId = "nonexistent_user";
+            var appUser = new AppUserEntity { Id = "user-id-123", UserName = "test-user" };
+            _mockUserManager.Setup(x => x.FindByNameAsync(appUser.UserName)).ReturnsAsync(appUser);
+            _mockBudgetRepository.Setup(x => x.GetUserBudgetAsync(appUser.Id)).ReturnsAsync((BudgetEntity)null);
 
-            _mockBudgetRepository.Setup(x => x.GetUserBudgetAsync(appUserId))
-                .ReturnsAsync((BudgetEntity)null);
-
-            var query = new GetUserBudgetQuery(appUserId);
+            var query = new GetUserBudgetQuery(appUser.UserName);
 
             // Act
             var result = await _handler.Handle(query, CancellationToken.None);
 
             // Assert
-            Assert.IsNull(result);
-            _mockBudgetRepository.Verify(x => x.GetUserBudgetAsync(appUserId), Times.Once);
+            Assert.IsTrue(result.IsFailure);
+            Assert.AreEqual("Budget not found.", result.Error);
+            _mockBudgetRepository.Verify(x => x.GetUserBudgetAsync(appUser.Id), Times.Once);
         }
     }
 }
