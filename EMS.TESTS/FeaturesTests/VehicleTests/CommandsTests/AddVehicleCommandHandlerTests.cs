@@ -53,7 +53,14 @@ namespace EMS.TESTS.FeaturesTests.VehicleTests.CommandsTests
                 TechnicalInspectionValidUntil = new DateTime(2020, 1, 1)
             };
 
-            _mockVehicleRepository.Setup(x => x.AddVehicleAsync(It.IsAny<VehicleEntity>())).ReturnsAsync((VehicleEntity vehicle) => vehicle);
+            var vehicleId = Guid.NewGuid();
+
+            _mockVehicleRepository.Setup(x => x.AddVehicleAsync(It.IsAny<VehicleEntity>()))
+                .ReturnsAsync((VehicleEntity vehicle) =>
+                {
+                    vehicle.Id = vehicleId;
+                    return vehicle;
+                });
 
             var command = new AddVehicleCommand(vehicleDto, user.UserName);
 
@@ -62,6 +69,7 @@ namespace EMS.TESTS.FeaturesTests.VehicleTests.CommandsTests
 
             // Assert
             Assert.IsNotNull(result);
+            Assert.AreEqual(vehicleId, result.Value.Id);
             Assert.AreEqual(vehicleDto.Brand, result.Value.Brand);
             Assert.AreEqual(vehicleDto.Model, result.Value.Model);
             Assert.AreEqual(vehicleDto.Name, result.Value.Name);

@@ -41,8 +41,7 @@ namespace EMS.TESTS.FeaturesTests.TransactionTests.CommandsTests
                 UserName = "test-user"
             };
 
-            _mockUserManager
-                .Setup(x => x.FindByNameAsync(user.UserName))
+            _mockUserManager.Setup(x => x.FindByNameAsync(user.UserName))
                 .ReturnsAsync(user);
 
             var transactionDto = new TransactionCreateDto
