@@ -17,10 +17,11 @@ namespace EMS.API.Controllers
     {
         [HttpPost()]
         [Authorize(Roles = "User")]
-        [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(EmployeeGetDto))]
+        [ProducesResponseType(StatusCodes.Status201Created, Type = typeof(EmployeeGetDto))]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
         [ProducesResponseType(StatusCodes.Status401Unauthorized)]
         [ProducesResponseType(StatusCodes.Status403Forbidden)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
         public async Task<IActionResult> AddEmployeeAsync([FromBody] EmployeeCreateDto employeeDto)
         {
             if (!ModelState.IsValid)
@@ -30,17 +31,9 @@ namespace EMS.API.Controllers
 
             var username = User.GetUsername();
 
-            var appUser = await userManager.FindByNameAsync(username);
+            var result = await sender.Send(new AddEmployeeCommand(employeeDto, username));
 
-            var employeeEntity = mapper.Map<EmployeeEntity>(employeeDto);
-
-            employeeEntity.AppUserId = appUser.Id;
-
-            var result = await sender.Send(new AddEmployeeCommand(employeeEntity));
-
-            var employeeGet = mapper.Map<EmployeeGetDto>(result);
-
-            return Ok(employeeGet);
+            return result.IsSuccess ? CreatedAtAction(actionName: nameof(GetEmployeeByIdAsync), new { employeeId = result.Value.Id }, value: result.Value) : NotFound(result.Error);
         }
 
         [HttpPost("AddEmployeeList")]

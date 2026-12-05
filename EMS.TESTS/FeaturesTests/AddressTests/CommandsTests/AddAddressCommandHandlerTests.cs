@@ -46,7 +46,14 @@ namespace EMS.TESTS.Features.AddressTests.CommandsTests
                 ZipCode = "00-001",
             };
 
-            _mockAddressRepository.Setup(x => x.AddAddressAsync(It.IsAny<AddressEntity>())).ReturnsAsync((AddressEntity address) => address);
+            var addressId = Guid.NewGuid();
+
+            _mockAddressRepository.Setup(x => x.AddAddressAsync(It.IsAny<AddressEntity>()))
+                .ReturnsAsync((AddressEntity address) =>
+                {
+                    address.Id = addressId;
+                    return address;
+                });
 
             var command = new AddAddressCommand(addressDto, user.UserName);
 
@@ -56,6 +63,7 @@ namespace EMS.TESTS.Features.AddressTests.CommandsTests
             // Assert
             Assert.IsNotNull(result);
             Assert.IsTrue(result.IsSuccess);
+            Assert.AreEqual(addressId, result.Value.Id);
             Assert.AreEqual(addressDto.City, result.Value.City);
             Assert.AreEqual(addressDto.Street, result.Value.Street);
             Assert.AreEqual(addressDto.Number, result.Value.Number);
