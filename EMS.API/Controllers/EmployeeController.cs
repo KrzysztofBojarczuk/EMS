@@ -33,12 +33,12 @@ namespace EMS.API.Controllers
 
             var result = await sender.Send(new AddEmployeeCommand(employeeDto, username));
 
-            return result.IsSuccess ? CreatedAtAction(actionName: nameof(GetEmployeeByIdAsync), new { employeeId = result.Value.Id }, value: result.Value) : NotFound(result.Error);
+            return result.IsSuccess ? CreatedAtAction(actionName: nameof(GetEmployeeById), new { employeeId = result.Value.Id }, value: result.Value) : NotFound(result.Error);
         }
 
         [HttpPost("AddEmployeeList")]
         [Authorize(Roles = "User")]
-        [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(EmployeeListsGetDto))]
+        [ProducesResponseType(StatusCodes.Status201Created, Type = typeof(EmployeeListsGetDto))]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
         [ProducesResponseType(StatusCodes.Status401Unauthorized)]
         [ProducesResponseType(StatusCodes.Status403Forbidden)]
@@ -51,22 +51,9 @@ namespace EMS.API.Controllers
 
             var username = User.GetUsername();
 
-            var appUser = await userManager.FindByNameAsync(username);
+            var result = await sender.Send(new AddEmployeeListCommand(employeeListsDto, username));
 
-            var employeeListsEntity = mapper.Map<EmployeeListsEntity>(employeeListsDto);
-
-            employeeListsEntity.AppUserId = appUser.Id;
-
-            var result = await sender.Send(new AddEmployeeListCommand(employeeListsEntity, employeeListsDto.EmployeeIds));
-
-            if (result.IsFailure)
-            {
-                return BadRequest(result.Error);
-            }
-
-            var employeeListsGet = mapper.Map<EmployeeListsGetDto>(result.Value);
-
-            return Ok(employeeListsGet);
+            return result.IsSuccess ? CreatedAtAction(actionName: nameof(GetEmployeeListById), new { employeeListId = result.Value.Id }, value: result.Value) : NotFound(result.Error);
         }
 
         [HttpGet("{employeeId}")]
@@ -74,13 +61,27 @@ namespace EMS.API.Controllers
         [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(EmployeeGetDto))]
         [ProducesResponseType(StatusCodes.Status401Unauthorized)]
         [ProducesResponseType(StatusCodes.Status403Forbidden)]
-        public async Task<IActionResult> GetEmployeeByIdAsync([FromRoute] Guid employeeId)
+        public async Task<IActionResult> GetEmployeeById([FromRoute] Guid employeeId)
         {
-            var result = await sender.Send(new GetEmployeeByIdQuery(employeeId));
+            var username = User.GetUsername();
 
-            var employeeGet = mapper.Map<EmployeeGetDto>(result);
+            var result = await sender.Send(new GetEmployeeByIdQuery(employeeId, username));
 
-            return Ok(employeeGet);
+            return result.IsSuccess ? Ok(result.Value) : NotFound(result.Error);
+        }
+
+        [HttpGet("EmployeeList/{employeeListId}")]
+        [Authorize(Roles = "User, Admin")]
+        [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(EmployeeListsGetDto))]
+        [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+        [ProducesResponseType(StatusCodes.Status403Forbidden)]
+        public async Task<IActionResult> GetEmployeeListById([FromRoute] Guid employeeListId)
+        {
+            var username = User.GetUsername();
+
+            var result = await sender.Send(new GetEmployeeListByIdQuery(employeeListId, username));
+
+            return result.IsSuccess ? Ok(result.Value) : NotFound(result.Error);
         }
 
         [HttpGet("User")]

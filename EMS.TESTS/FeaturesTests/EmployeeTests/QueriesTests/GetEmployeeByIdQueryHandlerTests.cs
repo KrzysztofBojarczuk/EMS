@@ -1,6 +1,7 @@
 using EMS.APPLICATION.Features.Employee.Queries;
 using EMS.CORE.Entities;
 using EMS.CORE.Interfaces;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 
@@ -10,13 +11,16 @@ namespace EMS.TESTS.FeaturesTests.EmployeeTests.QueriesTests
     public class GetEmployeeByIdQueryHandlerTests
     {
         private Mock<IEmployeeRepository> _mockEmployeeRepository;
+        private Mock<UserManager<AppUserEntity>> _mockUserManager;
         private GetEmployeeByIdQueryHandler _handler;
 
         [TestInitialize]
         public void Setup()
         {
             _mockEmployeeRepository = new Mock<IEmployeeRepository>();
-            _handler = new GetEmployeeByIdQueryHandler(_mockEmployeeRepository.Object);
+            var store = new Mock<IUserStore<AppUserEntity>>();
+            _mockUserManager = new Mock<UserManager<AppUserEntity>>(store.Object, null, null, null, null, null, null, null, null);
+            _handler = new GetEmployeeByIdQueryHandler(_mockEmployeeRepository.Object, _mockUserManager.Object);
         }
 
         [TestMethod]
@@ -24,6 +28,8 @@ namespace EMS.TESTS.FeaturesTests.EmployeeTests.QueriesTests
         {
             // Arrange
             var employeeId = Guid.NewGuid();
+            var user = new AppUserEntity { Id = "user-id-123", UserName = "test-user" };
+            _mockUserManager.Setup(x => x.FindByNameAsync(user.UserName)).ReturnsAsync(user);
 
             var expectedEmployee = new EmployeeEntity
             {
@@ -37,38 +43,67 @@ namespace EMS.TESTS.FeaturesTests.EmployeeTests.QueriesTests
                 MedicalCheckValidUntil = new DateTime(2025, 1, 1)
             };
 
-            _mockEmployeeRepository.Setup(x => x.GetEmployeeByIdAsync(employeeId))
+            _mockEmployeeRepository.Setup(x => x.GetEmployeeByIdAsync(employeeId, user.Id))
                 .ReturnsAsync(expectedEmployee);
 
-            var query = new GetEmployeeByIdQuery(employeeId);
+            var query = new GetEmployeeByIdQuery(employeeId, user.UserName);
 
             // Act
             var result = await _handler.Handle(query, CancellationToken.None);
 
             // Assert
-            Assert.IsNotNull(result);
-            Assert.AreEqual(expectedEmployee.Id, result.Id);
-            Assert.AreEqual(expectedEmployee.Name, result.Name);
-            _mockEmployeeRepository.Verify(x => x.GetEmployeeByIdAsync(employeeId), Times.Once);
+            Assert.IsTrue(result.IsSuccess);
+            Assert.AreEqual(expectedEmployee.Id, result.Value.Id);
+            Assert.AreEqual(expectedEmployee.Name, result.Value.Name);
+            Assert.AreEqual(expectedEmployee.Email, result.Value.Email);
+            Assert.AreEqual(expectedEmployee.Phone, result.Value.Phone);
+            Assert.AreEqual(expectedEmployee.Salary, result.Value.Salary);
+            Assert.AreEqual(expectedEmployee.DateOfBirth, result.Value.DateOfBirth);
+            Assert.AreEqual(expectedEmployee.EmploymentDate, result.Value.EmploymentDate);
+            Assert.AreEqual(expectedEmployee.MedicalCheckValidUntil, result.Value.MedicalCheckValidUntil);
+            _mockUserManager.Verify(x => x.FindByNameAsync(user.UserName), Times.Once);
+            _mockEmployeeRepository.Verify(x => x.GetEmployeeByIdAsync(employeeId, user.Id), Times.Once);
         }
 
         [TestMethod]
-        public async Task Handle_Returns_Null_When_EmployeeDoesNotExist()
+        public async Task Handle_Returns_Failure_When_UserDoesNotExist()
         {
             // Arrange
             var employeeId = Guid.NewGuid();
-
-            _mockEmployeeRepository.Setup(x => x.GetEmployeeByIdAsync(employeeId))
-                 .ReturnsAsync((EmployeeEntity)null);
-
-            var query = new GetEmployeeByIdQuery(employeeId);
+            const string userName = "missing-user";
+            _mockUserManager.Setup(x => x.FindByNameAsync(userName)).ReturnsAsync((AppUserEntity)null);
+            var query = new GetEmployeeByIdQuery(employeeId, userName);
 
             // Act
             var result = await _handler.Handle(query, CancellationToken.None);
 
             // Assert
-            Assert.IsNull(result);
-            _mockEmployeeRepository.Verify(x => x.GetEmployeeByIdAsync(employeeId), Times.Once);
+            Assert.IsFalse(result.IsSuccess);
+            Assert.AreEqual("User not found.", result.Error);
+            _mockUserManager.Verify(x => x.FindByNameAsync(userName), Times.Once);
+            _mockEmployeeRepository.Verify(x => x.GetEmployeeByIdAsync(It.IsAny<Guid>(), It.IsAny<string>()), Times.Never);
+        }
+
+        [TestMethod]
+        public async Task Handle_Returns_Failure_When_EmployeeDoesNotExist()
+        {
+            // Arrange
+            var employeeId = Guid.NewGuid();
+            var user = new AppUserEntity { Id = "user-id-123", UserName = "test-user" };
+            _mockUserManager.Setup(x => x.FindByNameAsync(user.UserName)).ReturnsAsync(user);
+            _mockEmployeeRepository.Setup(x => x.GetEmployeeByIdAsync(employeeId, user.Id))
+                 .ReturnsAsync((EmployeeEntity)null);
+
+            var query = new GetEmployeeByIdQuery(employeeId, user.UserName);
+
+            // Act
+            var result = await _handler.Handle(query, CancellationToken.None);
+
+            // Assert
+            Assert.IsFalse(result.IsSuccess);
+            Assert.AreEqual("Employee not found.", result.Error);
+            _mockUserManager.Verify(x => x.FindByNameAsync(user.UserName), Times.Once);
+            _mockEmployeeRepository.Verify(x => x.GetEmployeeByIdAsync(employeeId, user.Id), Times.Once);
         }
     }
 }
