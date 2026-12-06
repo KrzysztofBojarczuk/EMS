@@ -35,9 +35,14 @@ namespace EMS.INFRASTRUCTURE.Repositories
             return entity;
         }
 
-        public async Task<EmployeeEntity> GetEmployeeByIdAsync(Guid id)
+        public async Task<EmployeeEntity> GetEmployeeByIdAsync(Guid id, string appUserId)
         {
-            return await dbContext.Employees.FirstOrDefaultAsync(x => x.Id == id);
+            return await dbContext.Employees.FirstOrDefaultAsync(x => x.Id == id && x.AppUserId == appUserId);
+        }
+
+        public async Task<EmployeeListsEntity> GetEmployeeListByIdAsync(Guid id, string appUserId)
+        {
+            return await dbContext.EmployeeLists.Include(x => x.EmployeesEntities).FirstOrDefaultAsync(x => x.Id == id && x.AppUserId == appUserId);
         }
 
         public async Task<PaginatedList<EmployeeEntity>> GetUserEmployeesAsync(string appUserId, int pageNumber, int pageSize, string searchTerm, string sortOrder)

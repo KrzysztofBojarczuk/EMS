@@ -130,7 +130,7 @@ namespace EMS.TESTS.RepositoriesTests
             await _context.SaveChangesAsync();
 
             // Act
-            var result = await _repository.GetEmployeeByIdAsync(employeeId);
+            var result = await _repository.GetEmployeeByIdAsync(employeeId, "user-id-123");
 
             // Assert
             Assert.IsNotNull(result);
@@ -146,7 +146,100 @@ namespace EMS.TESTS.RepositoriesTests
         public async Task GetEmployeeByIdAsync_When_EmployeeDoesNotExist_Returns_Null()
         {
             // Act
-            var result = await _repository.GetEmployeeByIdAsync(Guid.NewGuid());
+            var result = await _repository.GetEmployeeByIdAsync(Guid.NewGuid(), "user-id-123");
+
+            // Assert
+            Assert.IsNull(result);
+        }
+
+        [TestMethod]
+        public async Task GetEmployeeByIdAsync_When_EmployeeBelongsToAnotherUser_Returns_Null()
+        {
+            // Arrange
+            var employeeId = Guid.NewGuid();
+            _context.Employees.Add(new EmployeeEntity
+            {
+                Id = employeeId,
+                Name = "Employee",
+                Email = "employee@example.com",
+                Phone = "123-456-789",
+                AppUserId = "owner-user-id"
+            });
+            await _context.SaveChangesAsync();
+
+            // Act
+            var result = await _repository.GetEmployeeByIdAsync(employeeId, "different-user-id");
+
+            // Assert
+            Assert.IsNull(result);
+        }
+
+        [TestMethod]
+        public async Task GetEmployeeListByIdAsync_Returns_EmployeeListWithEmployees()
+        {
+            // Arrange
+            var employeeListId = Guid.NewGuid();
+            var employee = new EmployeeEntity
+            {
+                Id = Guid.NewGuid(),
+                Name = "Employee",
+                Email = "employee@example.com",
+                Phone = "123-456-789",
+                Salary = 5000,
+                DateOfBirth = new DateTime(1990, 1, 1),
+                EmploymentDate = new DateTime(2022, 1, 1),
+                MedicalCheckValidUntil = new DateTime(2025, 1, 1),
+                AppUserId = "user-id-123"
+            };
+
+            var employeeList = new EmployeeListsEntity
+            {
+                Id = employeeListId,
+                Name = "EmployeeList",
+                AppUserId = "user-id-123",
+                EmployeesEntities = new List<EmployeeEntity> { employee }
+            };
+
+            _context.EmployeeLists.Add(employeeList);
+            await _context.SaveChangesAsync();
+
+            // Act
+            var result = await _repository.GetEmployeeListByIdAsync(employeeListId, "user-id-123");
+
+            // Assert
+            Assert.IsNotNull(result);
+            Assert.AreEqual(employeeListId, result.Id);
+            Assert.AreEqual(employeeList.Name, result.Name);
+            Assert.AreEqual(1, result.EmployeesEntities.Count);
+            Assert.AreEqual(employee.Id, result.EmployeesEntities.Single().Id);
+        }
+
+        [TestMethod]
+        public async Task GetEmployeeListByIdAsync_When_ListDoesNotExist_Returns_Null()
+        {
+            // Act
+            var result = await _repository.GetEmployeeListByIdAsync(Guid.NewGuid(), "user-id-123");
+
+            // Assert
+            Assert.IsNull(result);
+        }
+
+        [TestMethod]
+        public async Task GetEmployeeListByIdAsync_When_ListBelongsToAnotherUser_Returns_Null()
+        {
+            // Arrange
+            var employeeListId = Guid.NewGuid();
+
+            _context.EmployeeLists.Add(new EmployeeListsEntity
+            {
+                Id = employeeListId,
+                Name = "EmployeeList",
+                AppUserId = "owner-user-id"
+            });
+            await _context.SaveChangesAsync();
+
+            // Act
+            var result = await _repository.GetEmployeeListByIdAsync(employeeListId, "different-user-id");
 
             // Assert
             Assert.IsNull(result);
