@@ -93,19 +93,9 @@ namespace EMS.API.Controllers
         {
             var username = User.GetUsername();
 
-            var appUser = await userManager.FindByNameAsync(username);
+            var result = await sender.Send(new GetUserEmployeesQuery(username, pageNumber, pageSize, searchTerm, sortOrder));
 
-            var paginatedEmployees = await sender.Send(new GetUserEmployeesQuery(appUser.Id, pageNumber, pageSize, searchTerm, sortOrder));
-
-            var employeeGet = mapper.Map<IEnumerable<EmployeeGetDto>>(paginatedEmployees.Items);
-
-            return Ok(new
-            {
-                EmployeeGet = employeeGet,
-                paginatedEmployees.TotalItems,
-                paginatedEmployees.TotalPages,
-                paginatedEmployees.PageIndex
-            });
+            return result.IsSuccess ? Ok(result.Value) : NotFound(result.Error);
         }
 
         [HttpGet()]

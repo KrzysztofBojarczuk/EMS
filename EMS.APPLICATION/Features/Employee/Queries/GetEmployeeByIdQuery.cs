@@ -20,26 +20,24 @@ namespace EMS.APPLICATION.Features.Employee.Queries
                 return Result<EmployeeGetDto>.Failure("User not found.");
             }
 
-            var employee = await employeeRepository.GetEmployeeByIdAsync(request.employeeId, appUser.Id);
+            var result = await employeeRepository.GetEmployeeByIdAsync(request.employeeId, appUser.Id);
 
-            if (employee == null)
+            if (result == null)
             {
                 return Result<EmployeeGetDto>.Failure("Employee not found.");
             }
 
-            var employeeDto = new EmployeeGetDto
+            return Result<EmployeeGetDto>.Success(new EmployeeGetDto
             {
-                Id = employee.Id,
-                Name = employee.Name,
-                Email = employee.Email,
-                Phone = employee.Phone,
-                Salary = employee.Salary,
-                DateOfBirth = employee.DateOfBirth,
-                EmploymentDate = employee.EmploymentDate,
-                MedicalCheckValidUntil = employee.MedicalCheckValidUntil
-            };
-
-            return Result<EmployeeGetDto>.Success(employeeDto);
+                Id = result.Id,
+                Name = result.Name,
+                Email = result.Email,
+                Phone = result.Phone,
+                Salary = result.Salary,
+                DateOfBirth = result.DateOfBirth,
+                EmploymentDate = result.EmploymentDate,
+                MedicalCheckValidUntil = result.MedicalCheckValidUntil
+            });
         }
     }
 }

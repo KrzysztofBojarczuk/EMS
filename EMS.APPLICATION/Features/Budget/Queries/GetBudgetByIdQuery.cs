@@ -20,20 +20,18 @@ namespace EMS.APPLICATION.Features.Budget.Queries
                 return Result<BudgetGetDto>.Failure("User not found.");
             }
 
-            var budget = await budgetRepository.GetBudgetByIdAsync(request.budgetId, appUser.Id);
+            var result = await budgetRepository.GetBudgetByIdAsync(request.budgetId, appUser.Id);
 
-            if (budget == null)
+            if (result == null)
             {
                 return Result<BudgetGetDto>.Failure("Budget not found.");
             }
 
-            var budgetDto = new BudgetGetDto
+            return Result<BudgetGetDto>.Success(new BudgetGetDto
             {
-                Id = budget.Id,
-                Budget = budget.Budget
-            };
-
-            return Result<BudgetGetDto>.Success(budgetDto);
+                Id = result.Id,
+                Budget = result.Budget
+            });
         }
     }
 }

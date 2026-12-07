@@ -1,10 +1,7 @@
 import axios from "axios";
-import {
-  EmployeeGet,
-  EmployeePost,
-  PaginatedEmployeeResponse,
-} from "../Models/Employee";
+import { EmployeeGet, EmployeePost } from "../Models/Employee";
 import { EmployeeListGet, EmployeeListPost } from "../Models/EmployeeList";
+import { PaginatedList } from "../Models/PaginatedList";
 
 const api = "https://localhost:7256/api/";
 
@@ -31,8 +28,8 @@ export const GetUserEmployeesService = async (
   pageSize: number,
   searchTerm?: string,
   sortOrder?: string | null,
-) => {
-  const response = await axios.get<PaginatedEmployeeResponse>(
+): Promise<PaginatedList<EmployeeGet>> => {
+  const response = await axios.get<PaginatedList<EmployeeGet>>(
     api + "Employee/User",
     {
       params: { pageNumber, pageSize, searchTerm, sortOrder },
@@ -41,20 +38,20 @@ export const GetUserEmployeesService = async (
   return response.data;
 };
 
-export const GetAllEmployeesService = async (
-  pageNumber: number,
-  pageSize: number,
-  searchTerm?: string,
-  sortOrder?: string | null,
-) => {
-  const response = await axios.get<PaginatedEmployeeResponse>(
-    api + "Employee",
-    {
-      params: { pageNumber, pageSize, searchTerm, sortOrder },
-    },
-  );
-  return response.data;
-};
+// export const GetAllEmployeesService = async (
+//   pageNumber: number,
+//   pageSize: number,
+//   searchTerm?: string,
+//   sortOrder?: string | null,
+// ) => {
+//   const response = await axios.get<PaginatedEmployeeResponse>(
+//     api + "Employee",
+//     {
+//       params: { pageNumber, pageSize, searchTerm, sortOrder },
+//     },
+//   );
+//   return response.data;
+// };
 
 export const GetUserListEmployeesService = async (searchTerm: string) => {
   const response = await axios.get<EmployeeListGet[]>(

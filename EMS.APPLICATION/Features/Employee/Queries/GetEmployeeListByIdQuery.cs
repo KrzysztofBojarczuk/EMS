@@ -20,18 +20,18 @@ namespace EMS.APPLICATION.Features.Employee.Queries
                 return Result<EmployeeListsGetDto>.Failure("User not found.");
             }
 
-            var employeeList = await employeeRepository.GetEmployeeListByIdAsync(request.employeeListId, appUser.Id);
+            var result = await employeeRepository.GetEmployeeListByIdAsync(request.employeeListId, appUser.Id);
 
-            if (employeeList == null)
+            if (result == null)
             {
                 return Result<EmployeeListsGetDto>.Failure("Employee list not found.");
             }
 
-            var employeeListDto = new EmployeeListsGetDto
+            return Result<EmployeeListsGetDto>.Success(new EmployeeListsGetDto
             {
-                Id = employeeList.Id,
-                Name = employeeList.Name,
-                Employees = employeeList.EmployeesEntities.Select(employee => new EmployeeGetDto
+                Id = result.Id,
+                Name = result.Name,
+                Employees = result.EmployeesEntities.Select(employee => new EmployeeGetDto
                 {
                     Id = employee.Id,
                     Name = employee.Name,
@@ -42,9 +42,7 @@ namespace EMS.APPLICATION.Features.Employee.Queries
                     EmploymentDate = employee.EmploymentDate,
                     MedicalCheckValidUntil = employee.MedicalCheckValidUntil
                 }).ToList()
-            };
-
-            return Result<EmployeeListsGetDto>.Success(employeeListDto);
+            });
         }
     }
 }

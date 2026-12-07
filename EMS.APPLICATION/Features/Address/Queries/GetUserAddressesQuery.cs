@@ -21,8 +21,9 @@ namespace EMS.APPLICATION.Features.Address.Queries
                 return Result<PaginatedList<AddressGetDto>>.Failure("User not found.");
             }
 
-            var paginatedAddresses = await addressRepository.GetUserAddressesAsync(appUser.Id, request.pageNumber, request.pageSize, request.searchTerm);
-            var addressDtos = paginatedAddresses.Items.Select(address => new AddressGetDto
+            var result = await addressRepository.GetUserAddressesAsync(appUser.Id, request.pageNumber, request.pageSize, request.searchTerm);
+
+            var addressDtos = result.Items.Select(address => new AddressGetDto
             {
                 Id = address.Id,
                 City = address.City,
@@ -31,9 +32,9 @@ namespace EMS.APPLICATION.Features.Address.Queries
                 ZipCode = address.ZipCode
             }).ToList();
 
-            var result = new PaginatedList<AddressGetDto>(addressDtos, paginatedAddresses.TotalItems, paginatedAddresses.PageIndex, request.pageSize);
+            var paginatedResult = new PaginatedList<AddressGetDto>(addressDtos, result.TotalItems, result.PageIndex, request.pageSize);
 
-            return Result<PaginatedList<AddressGetDto>>.Success(result);
+            return Result<PaginatedList<AddressGetDto>>.Success(paginatedResult);
         }
     }
 }

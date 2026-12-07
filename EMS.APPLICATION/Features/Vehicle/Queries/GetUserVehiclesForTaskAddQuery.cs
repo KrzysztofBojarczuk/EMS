@@ -22,9 +22,9 @@ namespace EMS.APPLICATION.Features.Vehicle.Queries
                 return Result<IEnumerable<VehicleGetDto>>.Failure("User not found.");
             }
 
-            var vehicles = await vehicleRepository.GetUserVehiclesForTaskAddAsync(appUser.Id, request.searchTerm);
+            var result = await vehicleRepository.GetUserVehiclesForTaskAddAsync(appUser.Id, request.searchTerm);
 
-            var vehicleDtos = vehicles.Select(vehicle => new VehicleGetDto
+            var vehicleDtos = result.Select(vehicle => new VehicleGetDto
             {
                 Id = vehicle.Id,
                 Brand = vehicle.Brand,

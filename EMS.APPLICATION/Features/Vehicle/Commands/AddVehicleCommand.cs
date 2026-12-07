@@ -37,24 +37,24 @@ namespace EMS.APPLICATION.Features.Vehicle.Commands
                 AppUserId = appUser.Id
             };
 
-            var result = await vehicleRepository.AddVehicleAsync(vehicle);
+            var vresult = await vehicleRepository.AddVehicleAsync(vehicle);
 
-            await logsRepository.AddAsync(new LogEntity { UserId = appUser.Id, Username = appUser.UserName, Action = $"Added vehicle {vehicle.Id}" });
+            await logsRepository.AddAsync(new LogEntity { UserId = appUser.Id, Username = appUser.UserName, Action = $"Added vehicle {vresult.Id}" });
 
             return Result<VehicleGetDto>.Success(new VehicleGetDto
             {
-                Id = result.Id,
-                Brand = result.Brand,
-                Model = result.Model,
-                Name = result.Name,
-                RegistrationNumber = result.RegistrationNumber,
-                Mileage = result.Mileage,
-                VehicleType = result.VehicleType,
-                DateOfProduction = result.DateOfProduction,
-                InsuranceOcValidUntil = result.InsuranceOcValidUntil,
-                InsuranceOcCost = result.InsuranceOcCost,
-                TechnicalInspectionValidUntil = result.TechnicalInspectionValidUntil,
-                IsAvailable = result.IsAvailable
+                Id = vresult.Id,
+                Brand = vresult.Brand,
+                Model = vresult.Model,
+                Name = vresult.Name,
+                RegistrationNumber = vresult.RegistrationNumber,
+                Mileage = vresult.Mileage,
+                VehicleType = vresult.VehicleType,
+                DateOfProduction = vresult.DateOfProduction,
+                InsuranceOcValidUntil = vresult.InsuranceOcValidUntil,
+                InsuranceOcCost = vresult.InsuranceOcCost,
+                TechnicalInspectionValidUntil = vresult.TechnicalInspectionValidUntil,
+                IsAvailable = vresult.IsAvailable
             });
         }
     }

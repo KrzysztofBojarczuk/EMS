@@ -20,18 +20,16 @@ namespace EMS.APPLICATION.Features.Address.Queries
                 return Result<IEnumerable<AddressGetDto>>.Failure("User not found.");
             }
 
-            var addresses = await addressRepository.GetUserAddressesForTaskAsync(appUser.Id, request.searchTerm);
+            var result = await addressRepository.GetUserAddressesForTaskAsync(appUser.Id, request.searchTerm);
 
-            var addressDtos = addresses.Select(address => new AddressGetDto
+            return Result<IEnumerable<AddressGetDto>>.Success(result.Select(address => new AddressGetDto
             {
                 Id = address.Id,
                 City = address.City,
                 Street = address.Street,
                 Number = address.Number,
                 ZipCode = address.ZipCode
-            }).ToList();
-
-            return Result<IEnumerable<AddressGetDto>>.Success(addressDtos);
+            }).ToList());
         }
     }
 }

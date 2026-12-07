@@ -20,23 +20,21 @@ namespace EMS.APPLICATION.Features.Address.Queries
                 return Result<AddressGetDto>.Failure("User not found.");
             }
 
-            var address = await addressRepository.GetAddressByIdAsync(request.addressId, appUser.Id);
+            var result = await addressRepository.GetAddressByIdAsync(request.addressId, appUser.Id);
 
-            if (address == null)
+            if (result == null)
             {
                 return Result<AddressGetDto>.Failure("Address not found.");
             }
 
-            var addressDto = new AddressGetDto
+            return Result<AddressGetDto>.Success(new AddressGetDto
             {
-                Id = address.Id,
-                City = address.City,
-                Street = address.Street,
-                Number = address.Number,
-                ZipCode = address.ZipCode
-            };
-
-            return Result<AddressGetDto>.Success(addressDto);
+                Id = result.Id,
+                City = result.City,
+                Street = result.Street,
+                Number = result.Number,
+                ZipCode = result.ZipCode
+            });
         }
     }
 }
