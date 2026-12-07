@@ -20,30 +20,28 @@ namespace EMS.APPLICATION.Features.Vehicle.Queries
                 return Result<VehicleGetDto>.Failure("User not found.");
             }
 
-            var vehicle = await vehicleRepository.GetVehicleByIdAsync(request.vehicleId, appUser.Id);
+            var result = await vehicleRepository.GetVehicleByIdAsync(request.vehicleId, appUser.Id);
 
-            if (vehicle == null)
+            if (result == null)
             {
                 return Result<VehicleGetDto>.Failure("Vehicle not found.");
             }
 
-            var vehicleDto = new VehicleGetDto
+            return Result<VehicleGetDto>.Success(new VehicleGetDto
             {
-                Id = vehicle.Id,
-                Brand = vehicle.Brand,
-                Model = vehicle.Model,
-                Name = vehicle.Name,
-                RegistrationNumber = vehicle.RegistrationNumber,
-                Mileage = vehicle.Mileage,
-                VehicleType = vehicle.VehicleType,
-                DateOfProduction = vehicle.DateOfProduction,
-                InsuranceOcValidUntil = vehicle.InsuranceOcValidUntil,
-                InsuranceOcCost = vehicle.InsuranceOcCost,
-                TechnicalInspectionValidUntil = vehicle.TechnicalInspectionValidUntil,
-                IsAvailable = vehicle.IsAvailable
-            };
-
-            return Result<VehicleGetDto>.Success(vehicleDto);
+                Id = result.Id,
+                Brand = result.Brand,
+                Model = result.Model,
+                Name = result.Name,
+                RegistrationNumber = result.RegistrationNumber,
+                Mileage = result.Mileage,
+                VehicleType = result.VehicleType,
+                DateOfProduction = result.DateOfProduction,
+                InsuranceOcValidUntil = result.InsuranceOcValidUntil,
+                InsuranceOcCost = result.InsuranceOcCost,
+                TechnicalInspectionValidUntil = result.TechnicalInspectionValidUntil,
+                IsAvailable = result.IsAvailable
+            });
         }
     }
 }

@@ -12,18 +12,17 @@ namespace EMS.APPLICATION.Features.Transaction.Queries
     {
         public async Task<Result<IEnumerable<TransactionGetDto>>> Handle(GetTransactionsByBudgetIdQuery request, CancellationToken cancellationToken)
         {
-            var transactions = await transactionRepository.GetTransactionsByBudgetIdAsync(request.budgetId, request.searchTerm, request.category, request.dateFrom, request.dateTo, request.amountFrom, request.amountTo, request.sortOrder);
+            var result = await transactionRepository.GetTransactionsByBudgetIdAsync(request.budgetId, request.searchTerm, request.category, request.dateFrom, request.dateTo, request.amountFrom, request.amountTo, request.sortOrder);
 
-            var transactionDtos = transactions.Select(transaction => new TransactionGetDto
+            return Result<IEnumerable<TransactionGetDto>>.Success(result.Select(transaction => new TransactionGetDto
             {
                 Id = transaction.Id,
                 Name = transaction.Name,
                 CreatedAt = transaction.CreatedAt,
                 Category = transaction.Category,
                 Amount = transaction.Amount
-            }).ToList();
-
-            return Result<IEnumerable<TransactionGetDto>>.Success(transactionDtos);
+            }).ToList()
+            );
         }
     }
 }

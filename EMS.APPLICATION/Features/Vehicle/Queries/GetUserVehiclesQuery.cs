@@ -22,9 +22,9 @@ namespace EMS.APPLICATION.Features.Vehicle.Queries
                 return Result<PaginatedList<VehicleGetDto>>.Failure("User not found.");
             }
 
-            var paginatedVehicles = await vehicleRepository.GetUserVehiclesAsync(appUser.Id, request.pageNumber, request.pageSize, request.searchTerm, request.vehicleType, request.dateFrom, request.dateTo, request.sortOrder);
+            var result = await vehicleRepository.GetUserVehiclesAsync(appUser.Id, request.pageNumber, request.pageSize, request.searchTerm, request.vehicleType, request.dateFrom, request.dateTo, request.sortOrder);
 
-            var vehicleDtos = paginatedVehicles.Items.Select(vehicle => new VehicleGetDto
+            var vehicleDtos = result.Items.Select(vehicle => new VehicleGetDto
             {
                 Id = vehicle.Id,
                 Brand = vehicle.Brand,
@@ -40,9 +40,9 @@ namespace EMS.APPLICATION.Features.Vehicle.Queries
                 IsAvailable = vehicle.IsAvailable
             }).ToList();
 
-            var result = new PaginatedList<VehicleGetDto>(vehicleDtos, paginatedVehicles.TotalItems, paginatedVehicles.PageIndex, request.pageSize);
+            var paginatedResult = new PaginatedList<VehicleGetDto>(vehicleDtos, result.TotalItems, result.PageIndex, request.pageSize);
 
-            return Result<PaginatedList<VehicleGetDto>>.Success(result);
+            return Result<PaginatedList<VehicleGetDto>>.Success(paginatedResult);
         }
     }
 }

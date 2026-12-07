@@ -20,17 +20,17 @@ namespace EMS.APPLICATION.Features.Budget.Queries
                 return Result<BudgetGetDto>.Failure("User not found.");
             }
 
-            var budget = await budgetRepository.GetUserBudgetAsync(appUser.Id);
+            var result = await budgetRepository.GetUserBudgetAsync(appUser.Id);
 
-            if (budget == null)
+            if (result == null)
             {
                 return Result<BudgetGetDto>.Failure("Budget not found.");
             }
 
             return Result<BudgetGetDto>.Success(new BudgetGetDto
             {
-                Id = budget.Id,
-                Budget = budget.Budget
+                Id = result.Id,
+                Budget = result.Budget
             });
         }
     }

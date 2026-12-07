@@ -18,10 +18,3 @@ export interface EmployeePost {
   employmentDate: string;
   medicalCheckValidUntil: string;
 }
-
-export interface PaginatedEmployeeResponse {
-  employeeGet: EmployeeGet[];
-  totalItems: number;
-  totalPages: number;
-  pageIndex: number;
-}
