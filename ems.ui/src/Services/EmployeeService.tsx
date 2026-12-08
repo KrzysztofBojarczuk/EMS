@@ -38,20 +38,20 @@ export const GetUserEmployeesService = async (
   return response.data;
 };
 
-// export const GetAllEmployeesService = async (
-//   pageNumber: number,
-//   pageSize: number,
-//   searchTerm?: string,
-//   sortOrder?: string | null,
-// ) => {
-//   const response = await axios.get<PaginatedEmployeeResponse>(
-//     api + "Employee",
-//     {
-//       params: { pageNumber, pageSize, searchTerm, sortOrder },
-//     },
-//   );
-//   return response.data;
-// };
+export const GetAllEmployeesService = async (
+  pageNumber: number,
+  pageSize: number,
+  searchTerm?: string,
+  sortOrder?: string | null,
+): Promise<PaginatedList<EmployeeGet>> => {
+  const response = await axios.get<PaginatedList<EmployeeGet>>(
+    api + "Employee",
+    {
+      params: { pageNumber, pageSize, searchTerm, sortOrder },
+    },
+  );
+  return response.data;
+};
 
 export const GetUserListEmployeesService = async (searchTerm: string) => {
   const response = await axios.get<EmployeeListGet[]>(

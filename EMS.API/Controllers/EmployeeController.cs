@@ -105,17 +105,9 @@ namespace EMS.API.Controllers
         [ProducesResponseType(StatusCodes.Status403Forbidden)]
         public async Task<IActionResult> GetAllEmployeesAsync([FromQuery] int pageNumber, [FromQuery] int pageSize, [FromQuery] string searchTerm = null, [FromQuery] string sortOrder = null)
         {
-            var paginatedEmployees = await sender.Send(new GetAllEmployeesQuery(pageNumber, pageSize, searchTerm, sortOrder));
+            var result = await sender.Send(new GetAllEmployeesQuery(pageNumber, pageSize, searchTerm, sortOrder));
 
-            var employeeGet = mapper.Map<IEnumerable<EmployeeGetDto>>(paginatedEmployees.Items);
-
-            return Ok(new
-            {
-                EmployeeGet = employeeGet,
-                paginatedEmployees.TotalItems,
-                paginatedEmployees.TotalPages,
-                paginatedEmployees.PageIndex
-            });
+            return result.IsSuccess ? Ok(result.Value) : NotFound(result.Error);
         }
 
         [HttpGet("UserEmployeeList")]
