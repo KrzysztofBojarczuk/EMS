@@ -28,8 +28,15 @@ namespace EMS.TESTS.FeaturesTests.EmployeeTests.QueriesTests
         {
             // Arrange
             var employeeListId = Guid.NewGuid();
-            var user = new AppUserEntity { Id = "user-id-123", UserName = "test-user" };
+
+            var user = new AppUserEntity
+            {
+                Id = "user-id-123",
+                UserName = "test-user"
+            };
+
             _mockUserManager.Setup(x => x.FindByNameAsync(user.UserName)).ReturnsAsync(user);
+
             var expectedEmployeeList = new EmployeeListsEntity
             {
                 Id = employeeListId,
@@ -37,6 +44,7 @@ namespace EMS.TESTS.FeaturesTests.EmployeeTests.QueriesTests
                 AppUserId = "user-id-123",
                 EmployeesEntities = new List<EmployeeEntity> { new EmployeeEntity { Id = Guid.NewGuid(), Name = "Employee" } }
             };
+
             _mockEmployeeRepository.Setup(x => x.GetEmployeeListByIdAsync(employeeListId, user.Id)).ReturnsAsync(expectedEmployeeList);
             var query = new GetEmployeeListByIdQuery(employeeListId, user.UserName);
 
@@ -58,8 +66,11 @@ namespace EMS.TESTS.FeaturesTests.EmployeeTests.QueriesTests
         {
             // Arrange
             var employeeListId = Guid.NewGuid();
-            const string userName = "missing-user";
+
+            var userName = "missing-user";
+
             _mockUserManager.Setup(x => x.FindByNameAsync(userName)).ReturnsAsync((AppUserEntity)null);
+
             var query = new GetEmployeeListByIdQuery(employeeListId, userName);
 
             // Act
@@ -76,9 +87,15 @@ namespace EMS.TESTS.FeaturesTests.EmployeeTests.QueriesTests
         {
             // Arrange
             var employeeListId = Guid.NewGuid();
-            var user = new AppUserEntity { Id = "user-id-123", UserName = "test-user" };
+
+            var user = new AppUserEntity
+            {
+                Id = "user-id-123",
+                UserName = "test-user"
+            };
             _mockUserManager.Setup(x => x.FindByNameAsync(user.UserName)).ReturnsAsync(user);
             _mockEmployeeRepository.Setup(x => x.GetEmployeeListByIdAsync(employeeListId, user.Id)).ReturnsAsync((EmployeeListsEntity)null);
+
             var query = new GetEmployeeListByIdQuery(employeeListId, user.UserName);
 
             // Act

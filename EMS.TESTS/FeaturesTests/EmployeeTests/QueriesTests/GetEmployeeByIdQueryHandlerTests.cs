@@ -28,7 +28,13 @@ namespace EMS.TESTS.FeaturesTests.EmployeeTests.QueriesTests
         {
             // Arrange
             var employeeId = Guid.NewGuid();
-            var user = new AppUserEntity { Id = "user-id-123", UserName = "test-user" };
+
+            var user = new AppUserEntity
+            {
+                Id = "user-id-123",
+                UserName = "test-user"
+            };
+
             _mockUserManager.Setup(x => x.FindByNameAsync(user.UserName)).ReturnsAsync(user);
 
             var expectedEmployee = new EmployeeEntity
@@ -70,7 +76,8 @@ namespace EMS.TESTS.FeaturesTests.EmployeeTests.QueriesTests
         {
             // Arrange
             var employeeId = Guid.NewGuid();
-            const string userName = "missing-user";
+            var userName = "missing-user";
+
             _mockUserManager.Setup(x => x.FindByNameAsync(userName)).ReturnsAsync((AppUserEntity)null);
             var query = new GetEmployeeByIdQuery(employeeId, userName);
 
@@ -89,7 +96,13 @@ namespace EMS.TESTS.FeaturesTests.EmployeeTests.QueriesTests
         {
             // Arrange
             var employeeId = Guid.NewGuid();
-            var user = new AppUserEntity { Id = "user-id-123", UserName = "test-user" };
+
+            var user = new AppUserEntity
+            {
+                Id = "user-id-123",
+                UserName = "test-user"
+            };
+
             _mockUserManager.Setup(x => x.FindByNameAsync(user.UserName)).ReturnsAsync(user);
             _mockEmployeeRepository.Setup(x => x.GetEmployeeByIdAsync(employeeId, user.Id))
                  .ReturnsAsync((EmployeeEntity)null);

@@ -155,7 +155,7 @@ const AdministrationPanel = () => {
       searchEmployeeTerm,
       sortOrderEmployee,
     );
-    setEmployees(data.employeeGet);
+    setEmployees(data.items);
     setTotalEmployees(data.totalItems);
   };
 
