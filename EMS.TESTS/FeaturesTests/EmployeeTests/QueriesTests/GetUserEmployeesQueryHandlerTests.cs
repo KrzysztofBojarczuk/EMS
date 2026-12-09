@@ -26,7 +26,7 @@ namespace EMS.TESTS.FeaturesTests.EmployeeTests.QueriesTests
         public async Task Handle_Returns_AllEmployees()
         {
             // Arrange
-            var username = "test-user";
+            var userName = "test-user";
             var appUserId = "user-id-123";
             var pageNumber = 1;
             var pageSize = 10;
@@ -34,7 +34,7 @@ namespace EMS.TESTS.FeaturesTests.EmployeeTests.QueriesTests
             var appUser = new AppUserEntity
             {
                 Id = appUserId,
-                UserName = username
+                UserName = userName
             };
 
             var expectedEmployees = new List<EmployeeEntity>
@@ -46,13 +46,13 @@ namespace EMS.TESTS.FeaturesTests.EmployeeTests.QueriesTests
 
             var paginatedList = new PaginatedList<EmployeeEntity>(expectedEmployees, expectedEmployees.Count(), pageNumber, pageSize);
 
-            _mockUserManager.Setup(x => x.FindByNameAsync(username))
+            _mockUserManager.Setup(x => x.FindByNameAsync(userName))
                 .ReturnsAsync(appUser);
 
             _mockEmployeeRepository.Setup(x => x.GetUserEmployeesAsync(appUserId, pageNumber, pageSize, null, null))
                 .ReturnsAsync(paginatedList);
 
-            var query = new GetUserEmployeesQuery(username, pageNumber, pageSize, null, null);
+            var query = new GetUserEmployeesQuery(userName, pageNumber, pageSize, null, null);
 
             // Act
             var result = await _handler.Handle(query, CancellationToken.None);
@@ -64,7 +64,7 @@ namespace EMS.TESTS.FeaturesTests.EmployeeTests.QueriesTests
             Assert.IsNull(result.Error);
             Assert.IsNotNull(result.Value);
             Assert.AreEqual(expectedEmployees.Count(), result.Value.Items.Count());
-            _mockUserManager.Verify(x => x.FindByNameAsync(username), Times.Once);
+            _mockUserManager.Verify(x => x.FindByNameAsync(userName), Times.Once);
             _mockEmployeeRepository.Verify(x => x.GetUserEmployeesAsync(appUserId, pageNumber, pageSize, null, null), Times.Once);
         }
 
@@ -72,7 +72,7 @@ namespace EMS.TESTS.FeaturesTests.EmployeeTests.QueriesTests
         public async Task Handle_Returns_BySearchTerm_Employees()
         {
             // Arrange
-            var username = "test-user";
+            var userName = "test-user";
             var appUserId = "user-id-123";
             var pageNumber = 1;
             var pageSize = 10;
@@ -81,7 +81,7 @@ namespace EMS.TESTS.FeaturesTests.EmployeeTests.QueriesTests
             var appUser = new AppUserEntity
             {
                 Id = appUserId,
-                UserName = username
+                UserName = userName
             };
 
             var expectedEmployees = new List<EmployeeEntity>
@@ -92,13 +92,13 @@ namespace EMS.TESTS.FeaturesTests.EmployeeTests.QueriesTests
 
             var paginatedList = new PaginatedList<EmployeeEntity>(expectedEmployees, expectedEmployees.Count(), pageNumber, pageSize);
 
-            _mockUserManager.Setup(x => x.FindByNameAsync(username))
+            _mockUserManager.Setup(x => x.FindByNameAsync(userName))
                 .ReturnsAsync(appUser);
 
             _mockEmployeeRepository.Setup(x => x.GetUserEmployeesAsync(appUserId, pageNumber, pageSize, searchTerm, null))
                 .ReturnsAsync(paginatedList);
 
-            var query = new GetUserEmployeesQuery(username, pageNumber, pageSize, searchTerm, null);
+            var query = new GetUserEmployeesQuery(userName, pageNumber, pageSize, searchTerm, null);
 
             // Act
             var result = await _handler.Handle(query, CancellationToken.None);
@@ -106,7 +106,7 @@ namespace EMS.TESTS.FeaturesTests.EmployeeTests.QueriesTests
             // Assert
             Assert.IsNotNull(result);
             Assert.AreEqual(expectedEmployees.Count(), result.Value.Items.Count());
-            _mockUserManager.Verify(x => x.FindByNameAsync(username), Times.Once);
+            _mockUserManager.Verify(x => x.FindByNameAsync(userName), Times.Once);
             _mockEmployeeRepository.Verify(x => x.GetUserEmployeesAsync(appUserId, pageNumber, pageSize, searchTerm, null), Times.Once);
         }
 
@@ -114,7 +114,7 @@ namespace EMS.TESTS.FeaturesTests.EmployeeTests.QueriesTests
         public async Task Handle_Returns_EmptyList_When_Employees_NotFound()
         {
             // Arrange
-            var username = "test-user";
+            var userName = "test-user";
             var appUserId = "user-id-123";
             var pageNumber = 1;
             var pageSize = 10;
@@ -123,19 +123,19 @@ namespace EMS.TESTS.FeaturesTests.EmployeeTests.QueriesTests
             var appUser = new AppUserEntity
             {
                 Id = appUserId,
-                UserName = username
+                UserName = userName
             };
 
             var paginatedList = new PaginatedList<EmployeeEntity>(new List<EmployeeEntity>(), 0, pageNumber, pageSize);
 
 
-            _mockUserManager.Setup(x => x.FindByNameAsync(username))
+            _mockUserManager.Setup(x => x.FindByNameAsync(userName))
                 .ReturnsAsync(appUser);
 
             _mockEmployeeRepository.Setup(x => x.GetUserEmployeesAsync(appUserId, pageNumber, pageSize, searchTerm, null))
                 .ReturnsAsync(paginatedList);
 
-            var query = new GetUserEmployeesQuery(username, pageNumber, pageSize, searchTerm, null);
+            var query = new GetUserEmployeesQuery(userName, pageNumber, pageSize, searchTerm, null);
 
             // Act
             var result = await _handler.Handle(query, CancellationToken.None);
@@ -147,7 +147,7 @@ namespace EMS.TESTS.FeaturesTests.EmployeeTests.QueriesTests
             Assert.IsNull(result.Error);
             Assert.IsNotNull(result.Value);
             Assert.AreEqual(0, result.Value.Items.Count());
-            _mockUserManager.Verify(x => x.FindByNameAsync(username), Times.Once);
+            _mockUserManager.Verify(x => x.FindByNameAsync(userName), Times.Once);
             _mockEmployeeRepository.Verify(x => x.GetUserEmployeesAsync(appUserId, pageNumber, pageSize, searchTerm, null), Times.Once);
         }
 
@@ -155,7 +155,7 @@ namespace EMS.TESTS.FeaturesTests.EmployeeTests.QueriesTests
         public async Task Handle_Returns_SortedBySalaryAscending_Employees()
         {
             // Arrange
-            var username = "test-user";
+            var userName = "test-user";
             var appUserId = "user-id-123";
             var pageNumber = 1;
             var pageSize = 10;
@@ -164,7 +164,7 @@ namespace EMS.TESTS.FeaturesTests.EmployeeTests.QueriesTests
             var appUser = new AppUserEntity
             {
                 Id = appUserId,
-                UserName = username
+                UserName = userName
             };
 
             var expectedEmployees = new List<EmployeeEntity>
@@ -176,13 +176,13 @@ namespace EMS.TESTS.FeaturesTests.EmployeeTests.QueriesTests
 
             var paginatedList = new PaginatedList<EmployeeEntity>(expectedEmployees, expectedEmployees.Count(), pageNumber, pageSize);
 
-            _mockUserManager.Setup(x => x.FindByNameAsync(username))
+            _mockUserManager.Setup(x => x.FindByNameAsync(userName))
                 .ReturnsAsync(appUser);
 
             _mockEmployeeRepository.Setup(x => x.GetUserEmployeesAsync(appUserId, pageNumber, pageSize, null, sortOrder))
                 .ReturnsAsync(paginatedList);
 
-            var query = new GetUserEmployeesQuery(username, pageNumber, pageSize, null, sortOrder);
+            var query = new GetUserEmployeesQuery(userName, pageNumber, pageSize, null, sortOrder);
 
             // Act
             var result = await _handler.Handle(query, CancellationToken.None);
@@ -194,7 +194,7 @@ namespace EMS.TESTS.FeaturesTests.EmployeeTests.QueriesTests
             Assert.IsNull(result.Error);
             Assert.IsNotNull(result.Value);
             Assert.AreEqual(expectedEmployees.Count(), result.Value.Items.Count());
-            _mockUserManager.Verify(x => x.FindByNameAsync(username), Times.Once);
+            _mockUserManager.Verify(x => x.FindByNameAsync(userName), Times.Once);
             _mockEmployeeRepository.Verify(x => x.GetUserEmployeesAsync(appUserId, pageNumber, pageSize, null, sortOrder), Times.Once);
         }
 
@@ -202,7 +202,7 @@ namespace EMS.TESTS.FeaturesTests.EmployeeTests.QueriesTests
         public async Task Handle_Returns_SortedBySalaryDescending_Employees()
         {
             // Arrange
-            var username = "test-user";
+            var userName = "test-user";
             var appUserId = "user-id-123";
             var pageNumber = 1;
             var pageSize = 10;
@@ -211,7 +211,7 @@ namespace EMS.TESTS.FeaturesTests.EmployeeTests.QueriesTests
             var appUser = new AppUserEntity
             {
                 Id = appUserId,
-                UserName = username
+                UserName = userName
             };
 
             var expectedEmployees = new List<EmployeeEntity>
@@ -224,13 +224,13 @@ namespace EMS.TESTS.FeaturesTests.EmployeeTests.QueriesTests
             var paginatedList = new PaginatedList<EmployeeEntity>(expectedEmployees, expectedEmployees.Count(), pageNumber, pageSize);
 
 
-            _mockUserManager.Setup(x => x.FindByNameAsync(username))
+            _mockUserManager.Setup(x => x.FindByNameAsync(userName))
                 .ReturnsAsync(appUser);
 
             _mockEmployeeRepository.Setup(x => x.GetUserEmployeesAsync(appUserId, pageNumber, pageSize, null, sortOrder))
                 .ReturnsAsync(paginatedList);
 
-            var query = new GetUserEmployeesQuery(username, pageNumber, pageSize, null, sortOrder);
+            var query = new GetUserEmployeesQuery(userName, pageNumber, pageSize, null, sortOrder);
 
             // Act
             var result = await _handler.Handle(query, CancellationToken.None);
@@ -242,7 +242,7 @@ namespace EMS.TESTS.FeaturesTests.EmployeeTests.QueriesTests
             Assert.IsNull(result.Error);
             Assert.IsNotNull(result.Value);
             Assert.AreEqual(expectedEmployees.Count(), result.Value.Items.Count());
-            _mockUserManager.Verify(x => x.FindByNameAsync(username), Times.Once);
+            _mockUserManager.Verify(x => x.FindByNameAsync(userName), Times.Once);
             _mockEmployeeRepository.Verify(x => x.GetUserEmployeesAsync(appUserId, pageNumber, pageSize, null, sortOrder), Times.Once);
         }
 
@@ -250,7 +250,7 @@ namespace EMS.TESTS.FeaturesTests.EmployeeTests.QueriesTests
         public async Task Handle_Returns_SortedByDateOfBirthAscending_Employees()
         {
             // Arrange
-            var username = "test-user";
+            var userName = "test-user";
             var appUserId = "user-id-123";
             var pageNumber = 1;
             var pageSize = 10;
@@ -259,7 +259,7 @@ namespace EMS.TESTS.FeaturesTests.EmployeeTests.QueriesTests
             var appUser = new AppUserEntity
             {
                 Id = appUserId,
-                UserName = username
+                UserName = userName
             };
 
             var expectedEmployees = new List<EmployeeEntity>
@@ -272,13 +272,13 @@ namespace EMS.TESTS.FeaturesTests.EmployeeTests.QueriesTests
             var paginatedList = new PaginatedList<EmployeeEntity>(expectedEmployees, expectedEmployees.Count(), pageNumber, pageSize);
 
 
-            _mockUserManager.Setup(x => x.FindByNameAsync(username))
+            _mockUserManager.Setup(x => x.FindByNameAsync(userName))
                 .ReturnsAsync(appUser);
 
             _mockEmployeeRepository.Setup(x => x.GetUserEmployeesAsync(appUserId, pageNumber, pageSize, null, sortOrder))
                 .ReturnsAsync(paginatedList);
 
-            var query = new GetUserEmployeesQuery(username, pageNumber, pageSize, null, sortOrder);
+            var query = new GetUserEmployeesQuery(userName, pageNumber, pageSize, null, sortOrder);
 
             // Act
             var result = await _handler.Handle(query, CancellationToken.None);
@@ -290,7 +290,7 @@ namespace EMS.TESTS.FeaturesTests.EmployeeTests.QueriesTests
             Assert.IsNull(result.Error);
             Assert.IsNotNull(result.Value);
             Assert.AreEqual(expectedEmployees.Count(), result.Value.Items.Count());
-            _mockUserManager.Verify(x => x.FindByNameAsync(username), Times.Once);
+            _mockUserManager.Verify(x => x.FindByNameAsync(userName), Times.Once);
             _mockEmployeeRepository.Verify(x => x.GetUserEmployeesAsync(appUserId, pageNumber, pageSize, null, sortOrder), Times.Once);
         }
 
@@ -298,7 +298,7 @@ namespace EMS.TESTS.FeaturesTests.EmployeeTests.QueriesTests
         public async Task Handle_Returns_SortedByDateOfBirthDescending_Employees()
         {
             // Arrange
-            var username = "test-user";
+            var userName = "test-user";
             var appUserId = "user-id-123";
             var pageNumber = 1;
             var pageSize = 10;
@@ -307,7 +307,7 @@ namespace EMS.TESTS.FeaturesTests.EmployeeTests.QueriesTests
             var appUser = new AppUserEntity
             {
                 Id = appUserId,
-                UserName = username
+                UserName = userName
             };
 
             var expectedEmployees = new List<EmployeeEntity>
@@ -320,13 +320,13 @@ namespace EMS.TESTS.FeaturesTests.EmployeeTests.QueriesTests
             var paginatedList = new PaginatedList<EmployeeEntity>(expectedEmployees, expectedEmployees.Count(), pageNumber, pageSize);
 
 
-            _mockUserManager.Setup(x => x.FindByNameAsync(username))
+            _mockUserManager.Setup(x => x.FindByNameAsync(userName))
                 .ReturnsAsync(appUser);
 
             _mockEmployeeRepository.Setup(x => x.GetUserEmployeesAsync(appUserId, pageNumber, pageSize, null, sortOrder))
                 .ReturnsAsync(paginatedList);
 
-            var query = new GetUserEmployeesQuery(username, pageNumber, pageSize, null, sortOrder);
+            var query = new GetUserEmployeesQuery(userName, pageNumber, pageSize, null, sortOrder);
 
             // Act
             var result = await _handler.Handle(query, CancellationToken.None);
@@ -338,7 +338,7 @@ namespace EMS.TESTS.FeaturesTests.EmployeeTests.QueriesTests
             Assert.IsNull(result.Error);
             Assert.IsNotNull(result.Value);
             Assert.AreEqual(expectedEmployees.Count(), result.Value.Items.Count());
-            _mockUserManager.Verify(x => x.FindByNameAsync(username), Times.Once);
+            _mockUserManager.Verify(x => x.FindByNameAsync(userName), Times.Once);
             _mockEmployeeRepository.Verify(x => x.GetUserEmployeesAsync(appUserId, pageNumber, pageSize, null, sortOrder), Times.Once);
         }
 
@@ -346,7 +346,7 @@ namespace EMS.TESTS.FeaturesTests.EmployeeTests.QueriesTests
         public async Task Handle_Returns_SortedByEmploymentDateAscending_Employees()
         {
             // Arrange
-            var username = "test-user";
+            var userName = "test-user";
             var appUserId = "user-id-123";
             var pageNumber = 1;
             var pageSize = 10;
@@ -355,7 +355,7 @@ namespace EMS.TESTS.FeaturesTests.EmployeeTests.QueriesTests
             var appUser = new AppUserEntity
             {
                 Id = appUserId,
-                UserName = username
+                UserName = userName
             };
 
             var expectedEmployees = new List<EmployeeEntity>
@@ -368,13 +368,13 @@ namespace EMS.TESTS.FeaturesTests.EmployeeTests.QueriesTests
             var paginatedList = new PaginatedList<EmployeeEntity>(expectedEmployees, expectedEmployees.Count(), pageNumber, pageSize);
 
 
-            _mockUserManager.Setup(x => x.FindByNameAsync(username))
+            _mockUserManager.Setup(x => x.FindByNameAsync(userName))
                 .ReturnsAsync(appUser);
 
             _mockEmployeeRepository.Setup(x => x.GetUserEmployeesAsync(appUserId, pageNumber, pageSize, null, sortOrder))
                 .ReturnsAsync(paginatedList);
 
-            var query = new GetUserEmployeesQuery(username, pageNumber, pageSize, null, sortOrder);
+            var query = new GetUserEmployeesQuery(userName, pageNumber, pageSize, null, sortOrder);
 
             // Act
             var result = await _handler.Handle(query, CancellationToken.None);
@@ -386,7 +386,7 @@ namespace EMS.TESTS.FeaturesTests.EmployeeTests.QueriesTests
             Assert.IsNull(result.Error);
             Assert.IsNotNull(result.Value);
             Assert.AreEqual(expectedEmployees.Count(), result.Value.Items.Count());
-            _mockUserManager.Verify(x => x.FindByNameAsync(username), Times.Once);
+            _mockUserManager.Verify(x => x.FindByNameAsync(userName), Times.Once);
             _mockEmployeeRepository.Verify(x => x.GetUserEmployeesAsync(appUserId, pageNumber, pageSize, null, sortOrder), Times.Once);
         }
 
@@ -394,7 +394,7 @@ namespace EMS.TESTS.FeaturesTests.EmployeeTests.QueriesTests
         public async Task Handle_Returns_SortedByEmploymentDateDescending_Employees()
         {
             // Arrange
-            var username = "test-user";
+            var userName = "test-user";
             var appUserId = "user-id-123";
             var pageNumber = 1;
             var pageSize = 10;
@@ -403,7 +403,7 @@ namespace EMS.TESTS.FeaturesTests.EmployeeTests.QueriesTests
             var appUser = new AppUserEntity
             {
                 Id = appUserId,
-                UserName = username
+                UserName = userName
             };
 
             var expectedEmployees = new List<EmployeeEntity>
@@ -416,13 +416,13 @@ namespace EMS.TESTS.FeaturesTests.EmployeeTests.QueriesTests
             var paginatedList = new PaginatedList<EmployeeEntity>(expectedEmployees, expectedEmployees.Count(), pageNumber, pageSize);
 
 
-            _mockUserManager.Setup(x => x.FindByNameAsync(username))
+            _mockUserManager.Setup(x => x.FindByNameAsync(userName))
                 .ReturnsAsync(appUser);
 
             _mockEmployeeRepository.Setup(x => x.GetUserEmployeesAsync(appUserId, pageNumber, pageSize, null, sortOrder))
                 .ReturnsAsync(paginatedList);
 
-            var query = new GetUserEmployeesQuery(username, pageNumber, pageSize, null, sortOrder);
+            var query = new GetUserEmployeesQuery(userName, pageNumber, pageSize, null, sortOrder);
 
             // Act
             var result = await _handler.Handle(query, CancellationToken.None);
@@ -434,7 +434,7 @@ namespace EMS.TESTS.FeaturesTests.EmployeeTests.QueriesTests
             Assert.IsNull(result.Error);
             Assert.IsNotNull(result.Value);
             Assert.AreEqual(expectedEmployees.Count(), result.Value.Items.Count());
-            _mockUserManager.Verify(x => x.FindByNameAsync(username), Times.Once);
+            _mockUserManager.Verify(x => x.FindByNameAsync(userName), Times.Once);
             _mockEmployeeRepository.Verify(x => x.GetUserEmployeesAsync(appUserId, pageNumber, pageSize, null, sortOrder), Times.Once);
         }
 
@@ -442,7 +442,7 @@ namespace EMS.TESTS.FeaturesTests.EmployeeTests.QueriesTests
         public async Task Handle_Returns_SortedByMedicalCheckValidUntilAscending_Employees()
         {
             // Arrange
-            var username = "test-user";
+            var userName = "test-user";
             var appUserId = "user-id-123";
             var pageNumber = 1;
             var pageSize = 10;
@@ -451,7 +451,7 @@ namespace EMS.TESTS.FeaturesTests.EmployeeTests.QueriesTests
             var appUser = new AppUserEntity
             {
                 Id = appUserId,
-                UserName = username
+                UserName = userName
             };
 
             var expectedEmployees = new List<EmployeeEntity>
@@ -464,13 +464,13 @@ namespace EMS.TESTS.FeaturesTests.EmployeeTests.QueriesTests
             var paginatedList = new PaginatedList<EmployeeEntity>(expectedEmployees, expectedEmployees.Count(), pageNumber, pageSize);
 
 
-            _mockUserManager.Setup(x => x.FindByNameAsync(username))
+            _mockUserManager.Setup(x => x.FindByNameAsync(userName))
                 .ReturnsAsync(appUser);
 
             _mockEmployeeRepository.Setup(x => x.GetUserEmployeesAsync(appUserId, pageNumber, pageSize, null, sortOrder))
                 .ReturnsAsync(paginatedList);
 
-            var query = new GetUserEmployeesQuery(username, pageNumber, pageSize, null, sortOrder);
+            var query = new GetUserEmployeesQuery(userName, pageNumber, pageSize, null, sortOrder);
 
             // Act
             var result = await _handler.Handle(query, CancellationToken.None);
@@ -482,7 +482,7 @@ namespace EMS.TESTS.FeaturesTests.EmployeeTests.QueriesTests
             Assert.IsNull(result.Error);
             Assert.IsNotNull(result.Value);
             Assert.AreEqual(expectedEmployees.Count(), result.Value.Items.Count());
-            _mockUserManager.Verify(x => x.FindByNameAsync(username), Times.Once);
+            _mockUserManager.Verify(x => x.FindByNameAsync(userName), Times.Once);
             _mockEmployeeRepository.Verify(x => x.GetUserEmployeesAsync(appUserId, pageNumber, pageSize, null, sortOrder), Times.Once);
         }
 
@@ -490,7 +490,7 @@ namespace EMS.TESTS.FeaturesTests.EmployeeTests.QueriesTests
         public async Task Handle_Returns_SortedByMedicalCheckValidUntilDescending_Employees()
         {
             // Arrange
-            var username = "test-user";
+            var userName = "test-user";
             var appUserId = "user-id-123";
             var pageNumber = 1;
             var pageSize = 10;
@@ -499,7 +499,7 @@ namespace EMS.TESTS.FeaturesTests.EmployeeTests.QueriesTests
             var appUser = new AppUserEntity
             {
                 Id = appUserId,
-                UserName = username
+                UserName = userName
             };
 
             var expectedEmployees = new List<EmployeeEntity>
@@ -511,13 +511,13 @@ namespace EMS.TESTS.FeaturesTests.EmployeeTests.QueriesTests
 
             var paginatedList = new PaginatedList<EmployeeEntity>(expectedEmployees, expectedEmployees.Count(), pageNumber, pageSize);
 
-            _mockUserManager.Setup(x => x.FindByNameAsync(username))
+            _mockUserManager.Setup(x => x.FindByNameAsync(userName))
                 .ReturnsAsync(appUser);
 
             _mockEmployeeRepository.Setup(x => x.GetUserEmployeesAsync(appUserId, pageNumber, pageSize, null, sortOrder))
                 .ReturnsAsync(paginatedList);
 
-            var query = new GetUserEmployeesQuery(username, pageNumber, pageSize, null, sortOrder);
+            var query = new GetUserEmployeesQuery(userName, pageNumber, pageSize, null, sortOrder);
 
             // Act
             var result = await _handler.Handle(query, CancellationToken.None);
@@ -529,7 +529,7 @@ namespace EMS.TESTS.FeaturesTests.EmployeeTests.QueriesTests
             Assert.IsNull(result.Error);
             Assert.IsNotNull(result.Value);
             Assert.AreEqual(expectedEmployees.Count(), result.Value.Items.Count());
-            _mockUserManager.Verify(x => x.FindByNameAsync(username), Times.Once);
+            _mockUserManager.Verify(x => x.FindByNameAsync(userName), Times.Once);
             _mockEmployeeRepository.Verify(x => x.GetUserEmployeesAsync(appUserId, pageNumber, pageSize, null, sortOrder), Times.Once);
         }
 
@@ -537,7 +537,7 @@ namespace EMS.TESTS.FeaturesTests.EmployeeTests.QueriesTests
         public async Task Handle_Returns_Employees_When_SortOrderDoesNotExist()
         {
             // Arrange
-            var username = "test-user";
+            var userName = "test-user";
             var appUserId = "user-id-123";
             var pageNumber = 1;
             var pageSize = 10;
@@ -546,7 +546,7 @@ namespace EMS.TESTS.FeaturesTests.EmployeeTests.QueriesTests
             var appUser = new AppUserEntity
             {
                 Id = appUserId,
-                UserName = username
+                UserName = userName
             };
 
             var expectedEmployees = new List<EmployeeEntity>
@@ -558,13 +558,13 @@ namespace EMS.TESTS.FeaturesTests.EmployeeTests.QueriesTests
 
             var paginatedList = new PaginatedList<EmployeeEntity>(expectedEmployees, expectedEmployees.Count(), pageNumber, pageSize);
 
-            _mockUserManager.Setup(x => x.FindByNameAsync(username))
+            _mockUserManager.Setup(x => x.FindByNameAsync(userName))
                 .ReturnsAsync(appUser);
 
             _mockEmployeeRepository.Setup(x => x.GetUserEmployeesAsync(appUserId, pageNumber, pageSize, null, sortOrder))
                 .ReturnsAsync(paginatedList);
 
-            var query = new GetUserEmployeesQuery(username, pageNumber, pageSize, null, sortOrder);
+            var query = new GetUserEmployeesQuery(userName, pageNumber, pageSize, null, sortOrder);
 
             // Act
             var result = await _handler.Handle(query, CancellationToken.None);
@@ -576,7 +576,7 @@ namespace EMS.TESTS.FeaturesTests.EmployeeTests.QueriesTests
             Assert.IsNull(result.Error);
             Assert.IsNotNull(result.Value);
             Assert.AreEqual(expectedEmployees.Count(), result.Value.Items.Count());
-            _mockUserManager.Verify(x => x.FindByNameAsync(username), Times.Once);
+            _mockUserManager.Verify(x => x.FindByNameAsync(userName), Times.Once);
             _mockEmployeeRepository.Verify(x => x.GetUserEmployeesAsync(appUserId, pageNumber, pageSize, null, sortOrder), Times.Once);
         }
     }

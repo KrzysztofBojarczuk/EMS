@@ -23,8 +23,9 @@ namespace EMS.TESTS.FeaturesTests.EmployeeTests.QueriesTests
         public async Task Handle_Returns_AllEmployeesAsDtos()
         {
             // Arrange
-            const int pageNumber = 1;
-            const int pageSize = 10;
+            var pageNumber = 1;
+            var pageSize = 10;
+
             var expectedEmployees = new List<EmployeeEntity>
             {
                 new EmployeeEntity
@@ -50,6 +51,7 @@ namespace EMS.TESTS.FeaturesTests.EmployeeTests.QueriesTests
                     MedicalCheckValidUntil = new DateTime(2023, 2, 2)
                 }
             };
+
             var paginatedList = new PaginatedList<EmployeeEntity>(expectedEmployees, expectedEmployees.Count, pageNumber, pageSize);
 
             _mockEmployeeRepository.Setup(repository => repository.GetAllEmployeesAsync(pageNumber, pageSize, null, null))
@@ -74,10 +76,11 @@ namespace EMS.TESTS.FeaturesTests.EmployeeTests.QueriesTests
         public async Task Handle_ForwardsSearchTermAndSortOrder()
         {
             // Arrange
-            const int pageNumber = 2;
-            const int pageSize = 5;
-            const string searchTerm = "test";
-            const string sortOrder = "salary_desc";
+            var pageNumber = 2;
+            var pageSize = 5;
+            var searchTerm = "test";
+            var sortOrder = "salary_desc";
+
             var expectedEmployees = new List<EmployeeEntity>
             {
                 new EmployeeEntity
@@ -92,6 +95,7 @@ namespace EMS.TESTS.FeaturesTests.EmployeeTests.QueriesTests
                     MedicalCheckValidUntil = new DateTime(2022, 1, 1)
                 }
             };
+
             var paginatedList = new PaginatedList<EmployeeEntity>(expectedEmployees, 6, pageNumber, pageSize);
 
             _mockEmployeeRepository.Setup(repository => repository.GetAllEmployeesAsync(pageNumber, pageSize, searchTerm, sortOrder))
@@ -116,8 +120,9 @@ namespace EMS.TESTS.FeaturesTests.EmployeeTests.QueriesTests
         public async Task Handle_ReturnsSuccessfulResult_WhenNoEmployeesFound()
         {
             // Arrange
-            const int pageNumber = 1;
-            const int pageSize = 10;
+            var pageNumber = 1;
+            var pageSize = 10;
+
             var expectedEmployees = new List<EmployeeEntity>();
             var paginatedList = new PaginatedList<EmployeeEntity>(expectedEmployees, 0, pageNumber, pageSize);
 

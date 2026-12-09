@@ -29,9 +29,9 @@ namespace EMS.API.Controllers
                 return BadRequest(ModelState);
             }
 
-            var username = User.GetUsername();
+            var userName = User.GetUsername();
 
-            var result = await sender.Send(new AddEmployeeCommand(employeeDto, username));
+            var result = await sender.Send(new AddEmployeeCommand(employeeDto, userName));
 
             return result.IsSuccess ? CreatedAtAction(actionName: nameof(GetEmployeeById), new { employeeId = result.Value.Id }, value: result.Value) : NotFound(result.Error);
         }
@@ -49,9 +49,9 @@ namespace EMS.API.Controllers
                 return BadRequest(ModelState);
             }
 
-            var username = User.GetUsername();
+            var userName = User.GetUsername();
 
-            var result = await sender.Send(new AddEmployeeListCommand(employeeListsDto, username));
+            var result = await sender.Send(new AddEmployeeListCommand(employeeListsDto, userName));
 
             return result.IsSuccess ? CreatedAtAction(actionName: nameof(GetEmployeeListById), new { employeeListId = result.Value.Id }, value: result.Value) : NotFound(result.Error);
         }
@@ -63,9 +63,9 @@ namespace EMS.API.Controllers
         [ProducesResponseType(StatusCodes.Status403Forbidden)]
         public async Task<IActionResult> GetEmployeeById([FromRoute] Guid employeeId)
         {
-            var username = User.GetUsername();
+            var userName = User.GetUsername();
 
-            var result = await sender.Send(new GetEmployeeByIdQuery(employeeId, username));
+            var result = await sender.Send(new GetEmployeeByIdQuery(employeeId, userName));
 
             return result.IsSuccess ? Ok(result.Value) : NotFound(result.Error);
         }
@@ -77,9 +77,9 @@ namespace EMS.API.Controllers
         [ProducesResponseType(StatusCodes.Status403Forbidden)]
         public async Task<IActionResult> GetEmployeeListById([FromRoute] Guid employeeListId)
         {
-            var username = User.GetUsername();
+            var userName = User.GetUsername();
 
-            var result = await sender.Send(new GetEmployeeListByIdQuery(employeeListId, username));
+            var result = await sender.Send(new GetEmployeeListByIdQuery(employeeListId, userName));
 
             return result.IsSuccess ? Ok(result.Value) : NotFound(result.Error);
         }
@@ -91,9 +91,9 @@ namespace EMS.API.Controllers
         [ProducesResponseType(StatusCodes.Status403Forbidden)]
         public async Task<IActionResult> GetUserEmployeesAsync([FromQuery] int pageNumber, [FromQuery] int pageSize, [FromQuery] string searchTerm = null, [FromQuery] string sortOrder = null)
         {
-            var username = User.GetUsername();
+            var userName = User.GetUsername();
 
-            var result = await sender.Send(new GetUserEmployeesQuery(username, pageNumber, pageSize, searchTerm, sortOrder));
+            var result = await sender.Send(new GetUserEmployeesQuery(userName, pageNumber, pageSize, searchTerm, sortOrder));
 
             return result.IsSuccess ? Ok(result.Value) : NotFound(result.Error);
         }
@@ -115,17 +115,14 @@ namespace EMS.API.Controllers
         [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(IEnumerable<EmployeeListsGetDto>))]
         [ProducesResponseType(StatusCodes.Status401Unauthorized)]
         [ProducesResponseType(StatusCodes.Status403Forbidden)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
         public async Task<IActionResult> GetUserEmployeeListAsync([FromQuery] string searchTerm = null)
         {
-            var username = User.GetUsername();
+            var userName = User.GetUsername();
 
-            var appUser = await userManager.FindByNameAsync(username);
+            var result = await sender.Send(new GetUserEmployeeListsQuery(userName, searchTerm));
 
-            var result = await sender.Send(new GetUserEmployeeListsQuery(appUser.Id, searchTerm));
-
-            var listEmployeeGet = mapper.Map<IEnumerable<EmployeeListsGetDto>>(result);
-
-            return Ok(listEmployeeGet);
+            return result.IsSuccess ? Ok(result.Value) : NotFound(result.Error);
         }
 
         [HttpGet("UserEmployeeListForTaskAdd")]

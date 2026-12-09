@@ -76,7 +76,7 @@ const EmployeeList = () => {
       searchTerm,
       sortOrder,
     );
-    setEmployees(data.employeeGet);
+    setEmployees(data.items);
     setTotalEmployees(data.totalItems);
   };
 
