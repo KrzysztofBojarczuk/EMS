@@ -35,8 +35,6 @@ namespace EMS.TESTS.FeaturesTests.EmployeeTests.QueriesTests
                 UserName = "test-user"
             };
 
-            _mockUserManager.Setup(x => x.FindByNameAsync(user.UserName)).ReturnsAsync(user);
-
             var expectedEmployee = new EmployeeEntity
             {
                 Id = employeeId,
@@ -48,6 +46,8 @@ namespace EMS.TESTS.FeaturesTests.EmployeeTests.QueriesTests
                 EmploymentDate = new DateTime(2022, 1, 1),
                 MedicalCheckValidUntil = new DateTime(2025, 1, 1)
             };
+
+            _mockUserManager.Setup(x => x.FindByNameAsync(user.UserName)).ReturnsAsync(user);
 
             _mockEmployeeRepository.Setup(x => x.GetEmployeeByIdAsync(employeeId, user.Id))
                 .ReturnsAsync(expectedEmployee);
@@ -79,6 +79,7 @@ namespace EMS.TESTS.FeaturesTests.EmployeeTests.QueriesTests
             var userName = "missing-user";
 
             _mockUserManager.Setup(x => x.FindByNameAsync(userName)).ReturnsAsync((AppUserEntity)null);
+
             var query = new GetEmployeeByIdQuery(employeeId, userName);
 
             // Act
@@ -104,6 +105,7 @@ namespace EMS.TESTS.FeaturesTests.EmployeeTests.QueriesTests
             };
 
             _mockUserManager.Setup(x => x.FindByNameAsync(user.UserName)).ReturnsAsync(user);
+
             _mockEmployeeRepository.Setup(x => x.GetEmployeeByIdAsync(employeeId, user.Id))
                  .ReturnsAsync((EmployeeEntity)null);
 

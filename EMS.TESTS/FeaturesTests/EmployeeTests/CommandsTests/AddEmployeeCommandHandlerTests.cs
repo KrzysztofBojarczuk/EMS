@@ -35,7 +35,6 @@ namespace EMS.TESTS.Features.EmployeeTests.CommandsTests
                 UserName = "test-user"
             };
 
-            _mockUserManager.Setup(x => x.FindByNameAsync(user.UserName)).ReturnsAsync(user);
 
             var employeeDto = new EmployeeCreateDto
             {
@@ -50,6 +49,8 @@ namespace EMS.TESTS.Features.EmployeeTests.CommandsTests
             };
 
             var employeeId = Guid.NewGuid();
+
+            _mockUserManager.Setup(x => x.FindByNameAsync(user.UserName)).ReturnsAsync(user);
 
             _mockEmployeeRepository.Setup(x => x.AddEmployeeAsync(It.IsAny<EmployeeEntity>()))
                 .ReturnsAsync((EmployeeEntity employee) =>
