@@ -35,8 +35,6 @@ namespace EMS.TESTS.FeaturesTests.EmployeeTests.QueriesTests
                 UserName = "test-user"
             };
 
-            _mockUserManager.Setup(x => x.FindByNameAsync(user.UserName)).ReturnsAsync(user);
-
             var expectedEmployeeList = new EmployeeListsEntity
             {
                 Id = employeeListId,
@@ -45,7 +43,10 @@ namespace EMS.TESTS.FeaturesTests.EmployeeTests.QueriesTests
                 EmployeesEntities = new List<EmployeeEntity> { new EmployeeEntity { Id = Guid.NewGuid(), Name = "Employee" } }
             };
 
+            _mockUserManager.Setup(x => x.FindByNameAsync(user.UserName)).ReturnsAsync(user);
+
             _mockEmployeeRepository.Setup(x => x.GetEmployeeListByIdAsync(employeeListId, user.Id)).ReturnsAsync(expectedEmployeeList);
+
             var query = new GetEmployeeListByIdQuery(employeeListId, user.UserName);
 
             // Act
@@ -93,7 +94,9 @@ namespace EMS.TESTS.FeaturesTests.EmployeeTests.QueriesTests
                 Id = "user-id-123",
                 UserName = "test-user"
             };
+
             _mockUserManager.Setup(x => x.FindByNameAsync(user.UserName)).ReturnsAsync(user);
+
             _mockEmployeeRepository.Setup(x => x.GetEmployeeListByIdAsync(employeeListId, user.Id)).ReturnsAsync((EmployeeListsEntity)null);
 
             var query = new GetEmployeeListByIdQuery(employeeListId, user.UserName);

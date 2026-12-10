@@ -37,8 +37,6 @@ namespace EMS.TESTS.FeaturesTests.VehicleTests.CommandsTests
                 UserName = "test-user"
             };
 
-            _mockUserManager.Setup(x => x.FindByNameAsync(user.UserName)).ReturnsAsync(user);
-
             var vehicleDto = new VehicleCreateDto
             {
                 Brand = "Vehicle",
@@ -54,6 +52,8 @@ namespace EMS.TESTS.FeaturesTests.VehicleTests.CommandsTests
             };
 
             var vehicleId = Guid.NewGuid();
+
+            _mockUserManager.Setup(x => x.FindByNameAsync(user.UserName)).ReturnsAsync(user);
 
             _mockVehicleRepository.Setup(x => x.AddVehicleAsync(It.IsAny<VehicleEntity>()))
                 .ReturnsAsync((VehicleEntity vehicle) =>

@@ -35,7 +35,9 @@ namespace EMS.TESTS.FeaturesTests.BudgetTests.QueriesTests
                 AppUserId = appUser.Id,
                 Budget = 5000.00m,
             };
+
             _mockUserManager.Setup(x => x.FindByNameAsync(appUser.UserName)).ReturnsAsync(appUser);
+
             _mockBudgetRepository.Setup(x => x.GetUserBudgetAsync(appUser.Id)).ReturnsAsync(expectedBudget);
 
             var query = new GetUserBudgetQuery(appUser.UserName);
@@ -54,8 +56,14 @@ namespace EMS.TESTS.FeaturesTests.BudgetTests.QueriesTests
         public async Task Handle_Returns_Failure_When_BudgetDoesNotExist()
         {
             // Arrange
-            var appUser = new AppUserEntity { Id = "user-id-123", UserName = "test-user" };
+            var appUser = new AppUserEntity
+            {
+                Id = "user-id-123",
+                UserName = "test-user"
+            };
+
             _mockUserManager.Setup(x => x.FindByNameAsync(appUser.UserName)).ReturnsAsync(appUser);
+
             _mockBudgetRepository.Setup(x => x.GetUserBudgetAsync(appUser.Id)).ReturnsAsync((BudgetEntity)null);
 
             var query = new GetUserBudgetQuery(appUser.UserName);
