@@ -145,17 +145,14 @@ namespace EMS.API.Controllers
         [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(IEnumerable<EmployeeListsGetDto>))]
         [ProducesResponseType(StatusCodes.Status401Unauthorized)]
         [ProducesResponseType(StatusCodes.Status403Forbidden)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
         public async Task<IActionResult> GetUserEmployeeListForTaskUpdateAsync([FromRoute] Guid taskId, [FromQuery] string searchTerm = null)
         {
-            var username = User.GetUsername();
+            var userName = User.GetUsername();
 
-            var appUser = await userManager.FindByNameAsync(username);
+            var result = await sender.Send(new GetUserEmployeeListsForTaskUpdateQuery(userName, taskId, searchTerm));
 
-            var result = await sender.Send(new GetUserEmployeeListsForTaskUpdateQuery(appUser.Id, taskId, searchTerm));
-
-            var listEmployeeGet = mapper.Map<IEnumerable<EmployeeListsGetDto>>(result);
-
-            return Ok(listEmployeeGet);
+            return result.IsSuccess ? Ok(result.Value) : NotFound(result.Error);
         }
 
         [HttpGet("UserListAdd")]
