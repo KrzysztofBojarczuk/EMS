@@ -48,8 +48,10 @@ namespace EMS.TESTS.Features.EmployeeTests.QueriesTests
             _mockEmployeeRepository.Setup(x => x.GetUserEmployeesForListAddAsync(appUserId, null))
                 .ReturnsAsync(expectedEmployees);
 
+            var query = new GetUserEmployeesForListAddQuery(userName, null);
+
             // Act
-            var result = await _handler.Handle(new GetUserEmployeesForListAddQuery(userName, null), CancellationToken.None);
+            var result = await _handler.Handle(query, CancellationToken.None);
 
             // Assert
             Assert.IsTrue(result.IsSuccess);
@@ -83,8 +85,10 @@ namespace EMS.TESTS.Features.EmployeeTests.QueriesTests
             _mockEmployeeRepository.Setup(x => x.GetUserEmployeesForListAddAsync(appUserId, searchTerm))
                 .ReturnsAsync(expectedEmployees);
 
+            var query = new GetUserEmployeesForListAddQuery(userName, searchTerm);
+
             // Act
-            var result = await _handler.Handle(new GetUserEmployeesForListAddQuery(userName, searchTerm), CancellationToken.None);
+            var result = await _handler.Handle(query, CancellationToken.None);
 
             // Assert
             Assert.IsTrue(result.IsSuccess);
@@ -112,8 +116,10 @@ namespace EMS.TESTS.Features.EmployeeTests.QueriesTests
             _mockEmployeeRepository.Setup(x => x.GetUserEmployeesForListAddAsync(appUserId, searchTerm))
                 .ReturnsAsync(new List<EmployeeEntity>());
 
+            var query = new GetUserEmployeesForListAddQuery(userName, searchTerm);
+
             // Act
-            var result = await _handler.Handle(new GetUserEmployeesForListAddQuery(userName, searchTerm), CancellationToken.None);
+            var result = await _handler.Handle(query, CancellationToken.None);
 
             // Assert
             Assert.IsTrue(result.IsSuccess);
