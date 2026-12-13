@@ -177,15 +177,11 @@ namespace EMS.API.Controllers
         [ProducesResponseType(StatusCodes.Status403Forbidden)]
         public async Task<IActionResult> GetUserEmployeesForListUpdateAsync([FromRoute] Guid employeeListId, [FromQuery] string searchTerm = null)
         {
-            var username = User.GetUsername();
+            var userName = User.GetUsername();
 
-            var appUser = await userManager.FindByNameAsync(username);
+            var result = await sender.Send(new GetUserEmployeesForListUpdateQuery(userName, employeeListId, searchTerm));
 
-            var result = await sender.Send(new GetUserEmployeesForListUpdateQuery(appUser.Id, employeeListId, searchTerm));
-
-            var employeeGet = mapper.Map<IEnumerable<EmployeeGetDto>>(result);
-
-            return Ok(employeeGet);
+            return result.IsSuccess ? Ok(result.Value) : NotFound(result.Error);
         }
 
         [HttpGet("GetUserNumberOfEmployee")]
