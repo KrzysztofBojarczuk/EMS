@@ -1,5 +1,7 @@
 using EMS.APPLICATION.Features.Employee.Queries;
+using EMS.CORE.Entities;
 using EMS.CORE.Interfaces;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 
@@ -9,32 +11,37 @@ namespace EMS.TESTS.FeaturesTests.EmployeeTests.QueriesTests
     public class GetUserNumberOfEmployeesQueryHandlerTests
     {
         private Mock<IEmployeeRepository> _mockEmployeeRepository;
+        private Mock<UserManager<AppUserEntity>> _mockUserManager;
         private GetUserNumberOfEmployeesQueryHandler _handler;
 
         [TestInitialize]
         public void Setup()
         {
             _mockEmployeeRepository = new Mock<IEmployeeRepository>();
-            _handler = new GetUserNumberOfEmployeesQueryHandler(_mockEmployeeRepository.Object);
+            _mockUserManager = new Mock<UserManager<AppUserEntity>>(Mock.Of<IUserStore<AppUserEntity>>(), null, null, null, null, null, null, null, null);
+            _handler = new GetUserNumberOfEmployeesQueryHandler(_mockEmployeeRepository.Object, _mockUserManager.Object);
         }
 
         [TestMethod]
         public async Task Handle_Returns_NumberOfUserEmployees()
         {
             // Arrange
+            var userName = "test-user";
             var appUserId = "user-id-123";
             var expectedCount = 3;
+
+            _mockUserManager.Setup(x => x.FindByNameAsync(userName))
+                .ReturnsAsync(new AppUserEntity { Id = appUserId });
 
             _mockEmployeeRepository.Setup(x => x.GetUserNumberOfEmployeesAsync(appUserId))
                 .ReturnsAsync(expectedCount);
 
-            var query = new GetUserNumberOfEmployeesQuery(appUserId);
-
             // Act
-            var result = await _handler.Handle(query, CancellationToken.None);
+            var result = await _handler.Handle(new GetUserNumberOfEmployeesQuery(userName), CancellationToken.None);
 
             // Assert
-            Assert.AreEqual(expectedCount, result);
+            Assert.IsTrue(result.IsSuccess);
+            Assert.AreEqual(expectedCount, result.Value);
             _mockEmployeeRepository.Verify(x => x.GetUserNumberOfEmployeesAsync(appUserId), Times.Once);
         }
 
@@ -42,18 +49,21 @@ namespace EMS.TESTS.FeaturesTests.EmployeeTests.QueriesTests
         public async Task Handle_Returns_Zero_When_UserHasNoEmployees()
         {
             // Arrange
+            var userName = "test-user";
             var appUserId = "user-id-123";
+
+            _mockUserManager.Setup(x => x.FindByNameAsync(userName))
+                .ReturnsAsync(new AppUserEntity { Id = appUserId });
 
             _mockEmployeeRepository.Setup(x => x.GetUserNumberOfEmployeesAsync(appUserId))
                 .ReturnsAsync(0);
 
-            var query = new GetUserNumberOfEmployeesQuery(appUserId);
-
             // Act
-            var result = await _handler.Handle(query, CancellationToken.None);
+            var result = await _handler.Handle(new GetUserNumberOfEmployeesQuery(userName), CancellationToken.None);
 
             // Assert
-            Assert.AreEqual(0, result);
+            Assert.IsTrue(result.IsSuccess);
+            Assert.AreEqual(0, result.Value);
             _mockEmployeeRepository.Verify(x => x.GetUserNumberOfEmployeesAsync(appUserId), Times.Once);
         }
     }
