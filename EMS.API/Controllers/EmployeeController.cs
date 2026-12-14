@@ -191,13 +191,11 @@ namespace EMS.API.Controllers
         [ProducesResponseType(StatusCodes.Status403Forbidden)]
         public async Task<IActionResult> GetUserNumberOfEmployeesAsync()
         {
-            var username = User.GetUsername();
+            var userName = User.GetUsername();
 
-            var appUser = await userManager.FindByNameAsync(username);
+            var result = await sender.Send(new GetUserNumberOfEmployeesQuery(userName));
 
-            var result = await sender.Send(new GetUserNumberOfEmployeesQuery(appUser.Id));
-
-            return Ok(result);
+            return result.IsSuccess ? Ok(result.Value) : NotFound(result.Error);
         }
 
         [HttpGet("GetNumberOfEmployee")]
