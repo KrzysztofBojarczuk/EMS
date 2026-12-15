@@ -50,10 +50,11 @@ namespace EMS.TESTS.Features.AddressTests.CommandsTests
 
             var updatedAddress = new AddressEntity
             {
-                City = "Address",
-                Street = "Address",
-                Number = "1",
-                ZipCode = "00-001"
+                Id = addressId,
+                City = addressDto.City,
+                Street = addressDto.Street,
+                Number = addressDto.Number,
+                ZipCode = addressDto.ZipCode
             };
 
             _mockAddressRepository.Setup(x => x.UpdateAddressAsync(addressId, user.Id, It.IsAny<AddressEntity>()))

@@ -36,8 +36,10 @@ namespace EMS.TESTS.FeaturesTests.EmployeeTests.QueriesTests
             _mockEmployeeRepository.Setup(x => x.GetUserNumberOfEmployeesAsync(appUserId))
                 .ReturnsAsync(expectedCount);
 
+            var query = new GetUserNumberOfEmployeesQuery(userName);
+
             // Act
-            var result = await _handler.Handle(new GetUserNumberOfEmployeesQuery(userName), CancellationToken.None);
+            var result = await _handler.Handle(query, CancellationToken.None);
 
             // Assert
             Assert.IsTrue(result.IsSuccess);
@@ -58,8 +60,10 @@ namespace EMS.TESTS.FeaturesTests.EmployeeTests.QueriesTests
             _mockEmployeeRepository.Setup(x => x.GetUserNumberOfEmployeesAsync(appUserId))
                 .ReturnsAsync(0);
 
+            var query = new GetUserNumberOfEmployeesQuery(userName);
+
             // Act
-            var result = await _handler.Handle(new GetUserNumberOfEmployeesQuery(userName), CancellationToken.None);
+            var result = await _handler.Handle(query, CancellationToken.None);
 
             // Assert
             Assert.IsTrue(result.IsSuccess);
