@@ -223,17 +223,11 @@ namespace EMS.API.Controllers
                 return BadRequest(ModelState);
             }
 
-            var username = User.GetUsername();
+            var userName = User.GetUsername();
 
-            var appUser = await userManager.FindByNameAsync(username);
+            var result = await sender.Send(new UpdateEmployeeCommand(employeeId, userName, updateEmployeeDto));
 
-            var employeeEntity = mapper.Map<EmployeeEntity>(updateEmployeeDto);
-
-            var result = await sender.Send(new UpdateEmployeeCommand(employeeId, appUser.Id, employeeEntity));
-
-            var employeeGet = mapper.Map<EmployeeGetDto>(result);
-
-            return Ok(employeeGet);
+            return result.IsSuccess ? Ok(result.Value) : BadRequest(result.Error);
         }
 
         [HttpPut("EmployeeList/{employeeListId}")]

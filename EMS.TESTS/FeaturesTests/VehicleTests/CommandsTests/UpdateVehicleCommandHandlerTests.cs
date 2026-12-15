@@ -57,18 +57,17 @@ namespace EMS.TESTS.FeaturesTests.VehicleTests.CommandsTests
             var updatedVehicle = new VehicleEntity
             {
                 Id = vehicleId,
-                Brand = "Vehicle",
-                Model = "Vehicle",
-                Name = "Vehicle",
-                RegistrationNumber = "ABC1111",
-                Mileage = 2000,
-                VehicleType = VehicleType.Car,
-                DateOfProduction = new DateTime(2020, 1, 1),
-                InsuranceOcValidUntil = new DateTime(2020, 1, 1),
-                InsuranceOcCost = 2000,
-                TechnicalInspectionValidUntil = new DateTime(2020, 1, 1),
-                IsAvailable = true,
-                AppUserId = user.Id
+                Brand = vehicleDto.Brand,
+                Model = vehicleDto.Model,
+                Name = vehicleDto.Name,
+                RegistrationNumber = vehicleDto.RegistrationNumber,
+                Mileage = vehicleDto.Mileage,
+                VehicleType = vehicleDto.VehicleType,
+                DateOfProduction = vehicleDto.DateOfProduction,
+                InsuranceOcValidUntil = vehicleDto.InsuranceOcValidUntil,
+                InsuranceOcCost = vehicleDto.InsuranceOcCost,
+                TechnicalInspectionValidUntil = vehicleDto.TechnicalInspectionValidUntil,
+                IsAvailable = vehicleDto.IsAvailable,
             };
 
             _mockUserManager.Setup(x => x.FindByNameAsync(user.UserName)).ReturnsAsync(user);

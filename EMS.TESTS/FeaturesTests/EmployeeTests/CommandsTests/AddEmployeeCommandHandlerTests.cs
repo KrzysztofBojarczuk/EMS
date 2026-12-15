@@ -29,6 +29,7 @@ namespace EMS.TESTS.Features.EmployeeTests.CommandsTests
         [TestMethod]
         public async Task Handle_AddEmployee_And_Returns_Employee()
         {
+            // Arrange
             var user = new AppUserEntity
             {
                 Id = "user-id-123",
@@ -61,8 +62,10 @@ namespace EMS.TESTS.Features.EmployeeTests.CommandsTests
 
             var command = new AddEmployeeCommand(employeeDto, user.UserName);
 
+            // Act
             var result = await _handler.Handle(command, CancellationToken.None);
 
+            // Assert
             Assert.IsTrue(result.IsSuccess);
             Assert.AreEqual(employeeId, result.Value.Id);
             Assert.AreEqual(employeeDto.Name, result.Value.Name);
