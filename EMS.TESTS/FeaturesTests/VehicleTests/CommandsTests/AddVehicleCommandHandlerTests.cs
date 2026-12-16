@@ -77,8 +77,8 @@ namespace EMS.TESTS.FeaturesTests.VehicleTests.CommandsTests
             Assert.AreEqual(vehicleDto.Mileage, result.Value.Mileage);
             Assert.AreEqual(vehicleDto.VehicleType, result.Value.VehicleType);
             Assert.IsTrue(result.IsSuccess);
-            _mockVehicleRepository.Verify(x => x.AddVehicleAsync(It.IsAny<VehicleEntity>()), Times.Once);
             _mockUserManager.Verify(x => x.FindByNameAsync(user.UserName), Times.Once);
+            _mockVehicleRepository.Verify(x => x.AddVehicleAsync(It.IsAny<VehicleEntity>()), Times.Once);
         }
     }
 }

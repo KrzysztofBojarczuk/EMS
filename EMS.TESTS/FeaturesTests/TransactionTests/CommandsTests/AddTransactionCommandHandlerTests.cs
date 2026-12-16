@@ -73,8 +73,8 @@ namespace EMS.TESTS.FeaturesTests.TransactionTests.CommandsTests
             Assert.AreEqual(budgetId, savedTransaction.BudgetId);
             Assert.AreEqual(transactionDto.Name, savedTransaction.Name);
             Assert.AreEqual(transactionDto.Amount, savedTransaction.Amount);
-            _mockTransactionRepository.Verify(x => x.AddTransactionAsync(It.IsAny<TransactionEntity>()), Times.Once);
             _mockUserManager.Verify(x => x.FindByNameAsync(user.UserName), Times.Once);
+            _mockTransactionRepository.Verify(x => x.AddTransactionAsync(It.IsAny<TransactionEntity>()), Times.Once);
         }
     }
 }

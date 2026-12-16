@@ -1,26 +1,57 @@
+using EMS.APPLICATION.Dtos;
 using EMS.CORE.Common;
 using EMS.CORE.Entities;
 using EMS.CORE.Interfaces;
 using MediatR;
+using Microsoft.AspNetCore.Identity;
 
 namespace EMS.APPLICATION.Features.Employee.Commands
 {
-    public record UpdateEmployeeListCommand(Guid employeeListId, string appUserId, EmployeeListsEntity employeeList, List<Guid> employeeIds) : IRequest<Result<EmployeeListsEntity>>;
+    public record UpdateEmployeeListCommand(Guid employeeListId, string userName, EmployeeListsCreateDto employeeList) : IRequest<Result<EmployeeListsGetDto>>;
 
-    public class UpdateEmployeeListCommandHandler(IEmployeeRepository employeeRepository) : IRequestHandler<UpdateEmployeeListCommand, Result<EmployeeListsEntity>>
+    public class UpdateEmployeeListCommandHandler(IEmployeeRepository employeeRepository, UserManager<AppUserEntity> userManager, ILogsRepository logsRepository) : IRequestHandler<UpdateEmployeeListCommand, Result<EmployeeListsGetDto>>
     {
-        public async Task<Result<EmployeeListsEntity>> Handle(UpdateEmployeeListCommand request, CancellationToken cancellationToken)
+        public async Task<Result<EmployeeListsGetDto>> Handle(UpdateEmployeeListCommand request, CancellationToken cancellationToken)
         {
-            var exists = await employeeRepository.EmployeeListExistsForUpdateAsync(request.employeeList.Name, request.appUserId, request.employeeListId);
+            var appUser = await userManager.FindByNameAsync(request.userName);
+
+            if (appUser == null)
+            {
+                return Result<EmployeeListsGetDto>.Failure("User not found.");
+            }
+
+            var employeeList = new EmployeeListsEntity
+            {
+                Name = request.employeeList.Name
+            };
+
+            var exists = await employeeRepository.EmployeeListExistsForUpdateAsync(employeeList.Name, appUser.Id, request.employeeListId);
 
             if (exists)
             {
-                return Result<EmployeeListsEntity>.Failure("A list with that name already exists.");
+                return Result<EmployeeListsGetDto>.Failure("A list with that name already exists.");
             }
 
-            var updatedEmployeeList = await employeeRepository.UpdateEmployeeListAsync(request.employeeListId, request.appUserId, request.employeeList, request.employeeIds);
+            var result = await employeeRepository.UpdateEmployeeListAsync(request.employeeListId, appUser.Id, employeeList, request.employeeList.EmployeeIds);
 
-            return Result<EmployeeListsEntity>.Success(updatedEmployeeList);
+            await logsRepository.AddAsync(new LogEntity { UserId = appUser.Id, Username = appUser.UserName, Action = $"Updated employee list {result.Id}" });
+
+            return Result<EmployeeListsGetDto>.Success(new EmployeeListsGetDto
+            {
+                Id = result.Id,
+                Name = result.Name,
+                Employees = result.EmployeesEntities.Select(employee => new EmployeeGetDto
+                {
+                    Id = employee.Id,
+                    Name = employee.Name,
+                    Email = employee.Email,
+                    Phone = employee.Phone,
+                    Salary = employee.Salary,
+                    DateOfBirth = employee.DateOfBirth,
+                    EmploymentDate = employee.EmploymentDate,
+                    MedicalCheckValidUntil = employee.MedicalCheckValidUntil
+                }).ToList()
+            });
         }
     }
 }
