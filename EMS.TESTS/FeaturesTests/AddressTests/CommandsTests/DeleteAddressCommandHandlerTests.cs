@@ -53,6 +53,7 @@ namespace EMS.TESTS.Features.AddressTests.CommandsTests
 
             // Assert
             Assert.IsTrue(result);
+            _mockUserManager.Verify(x => x.FindByNameAsync(user.UserName), Times.Once);
             _mockAddressRepository.Verify(x => x.DeleteAddressAsync(addressId, appUserId), Times.Once);
         }
 
@@ -84,6 +85,7 @@ namespace EMS.TESTS.Features.AddressTests.CommandsTests
 
             // Assert
             Assert.IsFalse(result);
+            _mockUserManager.Verify(x => x.FindByNameAsync(user.UserName), Times.Once);
             _mockAddressRepository.Verify(x => x.DeleteAddressAsync(addressId, appUserId), Times.Once);
         }
     }

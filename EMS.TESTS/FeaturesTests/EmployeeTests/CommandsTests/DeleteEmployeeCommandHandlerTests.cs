@@ -53,6 +53,7 @@ namespace EMS.TESTS.FeaturesTests.EmployeeTests.CommandsTests
 
             // Assert
             Assert.IsTrue(result);
+            _mockUserManager.Verify(x => x.FindByNameAsync(user.UserName), Times.Once);
             _mockEmployeeRepository.Verify(x => x.DeleteEmployeeAsync(emplyeeId, appUserId), Times.Once);
         }
 
@@ -84,6 +85,7 @@ namespace EMS.TESTS.FeaturesTests.EmployeeTests.CommandsTests
 
             // Assert
             Assert.IsFalse(result);
+            _mockUserManager.Verify(x => x.FindByNameAsync(user.UserName), Times.Once);
             _mockEmployeeRepository.Verify(x => x.DeleteEmployeeAsync(emplyeeId, appUserId), Times.Once);
         }
     }

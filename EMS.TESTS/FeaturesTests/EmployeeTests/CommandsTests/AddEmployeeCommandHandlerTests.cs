@@ -75,8 +75,8 @@ namespace EMS.TESTS.Features.EmployeeTests.CommandsTests
             Assert.AreEqual(employeeDto.DateOfBirth, result.Value.DateOfBirth);
             Assert.AreEqual(employeeDto.EmploymentDate, result.Value.EmploymentDate);
             Assert.AreEqual(employeeDto.MedicalCheckValidUntil, result.Value.MedicalCheckValidUntil);
-            _mockEmployeeRepository.Verify(x => x.AddEmployeeAsync(It.IsAny<EmployeeEntity>()), Times.Once);
             _mockUserManager.Verify(x => x.FindByNameAsync(user.UserName), Times.Once);
+            _mockEmployeeRepository.Verify(x => x.AddEmployeeAsync(It.IsAny<EmployeeEntity>()), Times.Once);
         }
     }
 }

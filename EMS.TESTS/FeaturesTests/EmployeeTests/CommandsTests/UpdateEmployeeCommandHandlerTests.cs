@@ -38,8 +38,6 @@ namespace EMS.TESTS.FeaturesTests.EmployeeTests.CommandsTests
                 UserName = "test-user"
             };
 
-            _mockUserManager.Setup(x => x.FindByNameAsync(user.UserName)).ReturnsAsync(user);
-
             var employeeDto = new EmployeeCreateDto
             {
                 Name = "Employee",
@@ -63,6 +61,8 @@ namespace EMS.TESTS.FeaturesTests.EmployeeTests.CommandsTests
                 MedicalCheckValidUntil = employeeDto.MedicalCheckValidUntil,
             };
 
+            _mockUserManager.Setup(x => x.FindByNameAsync(user.UserName)).ReturnsAsync(user);
+
             _mockEmployeeRepository.Setup(x => x.UpdateEmployeeAsync(employeeId, user.Id, It.IsAny<EmployeeEntity>()))
                 .ReturnsAsync(updatedEmployee);
 
@@ -82,8 +82,8 @@ namespace EMS.TESTS.FeaturesTests.EmployeeTests.CommandsTests
             Assert.AreEqual(updatedEmployee.DateOfBirth, result.Value.DateOfBirth);
             Assert.AreEqual(updatedEmployee.EmploymentDate, result.Value.EmploymentDate);
             Assert.AreEqual(updatedEmployee.MedicalCheckValidUntil, result.Value.MedicalCheckValidUntil);
-            _mockEmployeeRepository.Verify(x => x.UpdateEmployeeAsync(employeeId, user.Id, It.IsAny<EmployeeEntity>()), Times.Once);
             _mockUserManager.Verify(x => x.FindByNameAsync(user.UserName), Times.Once);
+            _mockEmployeeRepository.Verify(x => x.UpdateEmployeeAsync(employeeId, user.Id, It.IsAny<EmployeeEntity>()), Times.Once);
         }
     }
 }

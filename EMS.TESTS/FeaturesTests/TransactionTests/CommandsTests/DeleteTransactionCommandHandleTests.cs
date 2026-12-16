@@ -53,6 +53,7 @@ namespace EMS.TESTS.FeaturesTests.TransactionTests.CommandsTests
 
             // Assert
             Assert.IsTrue(result);
+            _mockUserManager.Verify(x => x.FindByNameAsync(user.UserName), Times.Once);
             _mockTransactionRepository.Verify(x => x.DeleteTransactionsAsync(transactionId), Times.Once);
         }
 
@@ -84,6 +85,7 @@ namespace EMS.TESTS.FeaturesTests.TransactionTests.CommandsTests
 
             // Assert
             Assert.IsFalse(result);
+            _mockUserManager.Verify(x => x.FindByNameAsync(user.UserName), Times.Once);
             _mockTransactionRepository.Verify(x => x.DeleteTransactionsAsync(transactionId), Times.Once);
         }
     }

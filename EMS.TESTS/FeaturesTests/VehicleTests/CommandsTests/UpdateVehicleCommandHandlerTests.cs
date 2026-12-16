@@ -93,8 +93,8 @@ namespace EMS.TESTS.FeaturesTests.VehicleTests.CommandsTests
             Assert.AreEqual(updatedVehicle.VehicleType, result.Value.VehicleType);
             Assert.AreEqual(updatedVehicle.InsuranceOcCost, result.Value.InsuranceOcCost);
             Assert.AreEqual(updatedVehicle.IsAvailable, result.Value.IsAvailable);
-            _mockVehicleRepository.Verify(x => x.UpdateVehicleAsync(vehicleId, user.Id, It.IsAny<VehicleEntity>()), Times.Once);
             _mockUserManager.Verify(x => x.FindByNameAsync(user.UserName), Times.Once);
+            _mockVehicleRepository.Verify(x => x.UpdateVehicleAsync(vehicleId, user.Id, It.IsAny<VehicleEntity>()), Times.Once);
         }
     }
 }

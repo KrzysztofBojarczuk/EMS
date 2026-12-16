@@ -1,19 +1,16 @@
-using AutoMapper;
 using EMS.APPLICATION.Dtos;
 using EMS.APPLICATION.Extensions;
 using EMS.APPLICATION.Features.Employee.Commands;
 using EMS.APPLICATION.Features.Employee.Queries;
-using EMS.CORE.Entities;
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 
 namespace EMS.API.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    public class EmployeeController(ISender sender, UserManager<AppUserEntity> userManager, IMapper mapper) : ControllerBase
+    public class EmployeeController(ISender sender) : ControllerBase
     {
         [HttpPost()]
         [Authorize(Roles = "User")]
@@ -243,22 +240,11 @@ namespace EMS.API.Controllers
                 return BadRequest(ModelState);
             }
 
-            var username = User.GetUsername();
+            var userName = User.GetUsername();
 
-            var appUser = await userManager.FindByNameAsync(username);
+            var result = await sender.Send(new UpdateEmployeeListCommand(employeeListId, userName, employeeListsDto));
 
-            var employeeListsEntity = mapper.Map<EmployeeListsEntity>(employeeListsDto);
-
-            var result = await sender.Send(new UpdateEmployeeListCommand(employeeListId, appUser.Id, employeeListsEntity, employeeListsDto.EmployeeIds));
-
-            if (result.IsFailure)
-            {
-                return BadRequest(result.Error);
-            }
-
-            var employeeListsGet = mapper.Map<EmployeeListsGetDto>(result.Value);
-
-            return Ok(employeeListsGet);
+            return result.IsSuccess ? Ok(result.Value) : BadRequest(result.Error);
         }
 
         [HttpDelete("{employeeId}")]

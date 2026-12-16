@@ -69,8 +69,8 @@ namespace EMS.TESTS.Features.AddressTests.CommandsTests
             Assert.AreEqual(addressDto.Number, result.Value.Number);
             Assert.AreEqual(addressDto.ZipCode, result.Value.ZipCode);
             Assert.IsTrue(result.IsSuccess);
-            _mockAddressRepository.Verify(x => x.AddAddressAsync(It.IsAny<AddressEntity>()), Times.Once);
             _mockUserManager.Verify(x => x.FindByNameAsync(user.UserName), Times.Once);
+            _mockAddressRepository.Verify(x => x.AddAddressAsync(It.IsAny<AddressEntity>()), Times.Once);
         }
     }
 }
