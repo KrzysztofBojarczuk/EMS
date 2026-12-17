@@ -8,6 +8,7 @@ namespace EMS.INFRASTRUCTURE.Repositories
         Task<LocalEntity> AddLocalAsync(LocalEntity entity);
         Task<PaginatedList<LocalEntity>> GetUserLocalsAsync(string appUserId, int pageNumber, int pageSize, string searchTerm);
         Task<LocalEntity> GetLocalByIdAsync(Guid id);
+        Task<LocalEntity?> GetLocalByIdAsync(Guid id, string appUserId);
         Task<LocalEntity> UpdateLocalAsync(Guid localId, string appUserId, LocalEntity entity);
         Task<bool> DeleteLocalAsync(Guid localId, string appUserId);
     }

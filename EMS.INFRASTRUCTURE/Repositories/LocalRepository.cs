@@ -22,6 +22,11 @@ namespace EMS.INFRASTRUCTURE.Repositories
             return await dbContext.Locals.FirstOrDefaultAsync(x => x.Id == id);
         }
 
+        public async Task<LocalEntity?> GetLocalByIdAsync(Guid id, string appUserId)
+        {
+            return await dbContext.Locals.FirstOrDefaultAsync(x => x.Id == id && x.AppUserId == appUserId);
+        }
+
         public async Task<PaginatedList<LocalEntity>> GetUserLocalsAsync(string appUserId, int pageNumber, int pageSize, string searchTerm)
         {
             var query = dbContext.Locals.Include(x => x.ReservationsEntities).Where(x => x.AppUserId == appUserId);
