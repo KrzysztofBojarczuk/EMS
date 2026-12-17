@@ -17,7 +17,7 @@ namespace EMS.API.Controllers
     {
         [HttpPost()]
         [Authorize(Roles = "User")]
-        [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(LocalGetDto))]
+        [ProducesResponseType(StatusCodes.Status201Created, Type = typeof(LocalGetDto))]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
         [ProducesResponseType(StatusCodes.Status401Unauthorized)]
         [ProducesResponseType(StatusCodes.Status403Forbidden)]
@@ -28,19 +28,26 @@ namespace EMS.API.Controllers
                 return BadRequest(ModelState);
             }
 
-            var username = User.GetUsername();
+            var userName = User.GetUsername();
 
-            var appUser = await userManager.FindByNameAsync(username);
+            var result = await sender.Send(new AddLocalCommand(localDto, userName));
 
-            var localEntity = mapper.Map<LocalEntity>(localDto);
+            return result.IsSuccess ? CreatedAtAction(actionName: nameof(GetLocalById), new { localId = result.Value.Id }, value: result.Value) : NotFound(result.Error);
+        }
 
-            localEntity.AppUserId = appUser.Id;
+        [HttpGet("{localId}")]
+        [Authorize(Roles = "User")]
+        [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(LocalGetDto))]
+        [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+        [ProducesResponseType(StatusCodes.Status403Forbidden)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        public async Task<IActionResult> GetLocalById([FromRoute] Guid localId)
+        {
+            var userName = User.GetUsername();
 
-            var result = await sender.Send(new AddLocalCommand(localEntity));
+            var result = await sender.Send(new GetLocalByIdQuery(localId, userName));
 
-            var localGet = mapper.Map<LocalGetDto>(result);
-
-            return Ok(localGet);
+            return result.IsSuccess ? Ok(result.Value) : NotFound(result.Error);
         }
 
         [HttpGet()]

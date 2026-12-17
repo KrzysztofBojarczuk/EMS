@@ -54,7 +54,7 @@ namespace EMS.API.Controllers
         }
 
         [HttpGet("{employeeId}")]
-        [Authorize(Roles = "User, Admin")]
+        [Authorize(Roles = "User")]
         [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(EmployeeGetDto))]
         [ProducesResponseType(StatusCodes.Status401Unauthorized)]
         [ProducesResponseType(StatusCodes.Status403Forbidden)]
@@ -68,7 +68,7 @@ namespace EMS.API.Controllers
         }
 
         [HttpGet("EmployeeList/{employeeListId}")]
-        [Authorize(Roles = "User, Admin")]
+        [Authorize(Roles = "User")]
         [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(EmployeeListsGetDto))]
         [ProducesResponseType(StatusCodes.Status401Unauthorized)]
         [ProducesResponseType(StatusCodes.Status403Forbidden)]
