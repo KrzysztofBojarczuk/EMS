@@ -84,6 +84,7 @@ namespace EMS.TESTS.FeaturesTests.EmployeeTests.QueriesTests
             Assert.IsTrue(result.IsSuccess);
             var actualEmployeeLists = result.Value.ToList();
             Assert.AreEqual(expectedEmployeeLists.Count(), actualEmployeeLists.Count());
+            _mockUserManager.Verify(x => x.FindByNameAsync(userName), Times.Once);
             _mockEmployeeRepository.Verify(x => x.GetUserEmployeeListsAsync(appUserId, null), Times.Once);
         }
 
@@ -141,6 +142,7 @@ namespace EMS.TESTS.FeaturesTests.EmployeeTests.QueriesTests
             // Assert
             Assert.IsTrue(result.IsSuccess);
             Assert.AreEqual(expectedEmployeeLists.Count(), result.Value.Count());
+            _mockUserManager.Verify(x => x.FindByNameAsync(userName), Times.Once);
             _mockEmployeeRepository.Verify(x => x.GetUserEmployeeListsAsync(appUserId, searchTerm), Times.Once);
         }
 
@@ -172,6 +174,7 @@ namespace EMS.TESTS.FeaturesTests.EmployeeTests.QueriesTests
             // Assert
             Assert.IsTrue(result.IsSuccess);
             Assert.AreEqual(0, result.Value.Count());
+            _mockUserManager.Verify(x => x.FindByNameAsync(userName), Times.Once);
             _mockEmployeeRepository.Verify(x => x.GetUserEmployeeListsAsync(appUserId, searchTerm), Times.Once);
         }
     }

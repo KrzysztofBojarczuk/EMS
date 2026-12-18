@@ -82,7 +82,7 @@ const LocalReservation = () => {
 
   const fetchLocal = async (page: number, size: number) => {
     const data = await GetUserLocalsService(page, size, searchLocalTerm);
-    setLocals(data.localGet);
+    setLocals(data.items);
     setTotalLocals(data.totalItems);
   };
 

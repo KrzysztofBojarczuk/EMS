@@ -40,6 +40,7 @@ namespace EMS.TESTS.FeaturesTests.AddressTests.QueriesTests
             };
 
             _mockUserManager.Setup(x => x.FindByNameAsync(user.UserName)).ReturnsAsync(user);
+
             _mockAddressRepository.Setup(x => x.GetUserAddressesForTaskAsync(user.Id, null))
                 .ReturnsAsync(expectedAddresses);
 
@@ -53,6 +54,7 @@ namespace EMS.TESTS.FeaturesTests.AddressTests.QueriesTests
             Assert.IsTrue(result.IsSuccess);
             Assert.AreEqual(expectedAddresses.Count, result.Value.Count());
             Assert.AreEqual(expectedAddresses[0].City, result.Value.First().City);
+            _mockUserManager.Verify(x => x.FindByNameAsync(userName), Times.Once);
             _mockAddressRepository.Verify(x => x.GetUserAddressesForTaskAsync(user.Id, null), Times.Once);
         }
 
@@ -86,6 +88,7 @@ namespace EMS.TESTS.FeaturesTests.AddressTests.QueriesTests
             Assert.IsTrue(result.IsSuccess);
             Assert.AreEqual(expectedAddresses.Count, result.Value.Count());
             Assert.AreEqual(expectedAddresses[0].City, result.Value.First().City);
+            _mockUserManager.Verify(x => x.FindByNameAsync(userName), Times.Once);
             _mockAddressRepository.Verify(x => x.GetUserAddressesForTaskAsync(user.Id, searchTerm), Times.Once);
         }
 

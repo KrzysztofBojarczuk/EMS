@@ -32,7 +32,6 @@ namespace EMS.TESTS.FeaturesTests.AddressTests.QueriesTests
             var appUserId = "user-id-123";
             var pageNumber = 1;
             var pageSize = 10;
-            var searchTerm = "test";
 
             var appUser = new AppUserEntity
             {
@@ -50,6 +49,7 @@ namespace EMS.TESTS.FeaturesTests.AddressTests.QueriesTests
             var paginatedList = new PaginatedList<AddressEntity>(expectedAddresses, expectedAddresses.Count(), pageNumber, pageSize);
 
             _mockUserManager.Setup(x => x.FindByNameAsync(appUser.UserName)).ReturnsAsync(appUser);
+
             _mockAddressRepository.Setup(x => x.GetUserAddressesAsync(appUser.Id, pageNumber, pageSize, null))
                 .ReturnsAsync(paginatedList);
 
@@ -61,8 +61,9 @@ namespace EMS.TESTS.FeaturesTests.AddressTests.QueriesTests
             // Assert
             Assert.IsNotNull(result);
             Assert.IsTrue(result.IsSuccess);
-            Assert.AreEqual(expectedAddresses.Count(), result.Value.Items.Count);
+            Assert.AreEqual(expectedAddresses.Count(), result.Value.Items.Count());
             Assert.AreEqual(expectedAddresses[0].City, result.Value.Items[0].City);
+            _mockUserManager.Verify(x => x.FindByNameAsync(userName), Times.Once);
             _mockAddressRepository.Verify(x => x.GetUserAddressesAsync(appUserId, pageNumber, pageSize, null), Times.Once);
         }
 
@@ -102,8 +103,9 @@ namespace EMS.TESTS.FeaturesTests.AddressTests.QueriesTests
             // Assert
             Assert.IsNotNull(result);
             Assert.IsTrue(result.IsSuccess);
-            Assert.AreEqual(expectedAddresses.Count(), result.Value.Items.Count);
+            Assert.AreEqual(expectedAddresses.Count(), result.Value.Items.Count());
             Assert.AreEqual(expectedAddresses[0].City, result.Value.Items[0].City);
+            _mockUserManager.Verify(x => x.FindByNameAsync(userName), Times.Once);
             _mockAddressRepository.Verify(x => x.GetUserAddressesAsync(appUserId, pageNumber, pageSize, searchTerm), Times.Once);
         }
     }
