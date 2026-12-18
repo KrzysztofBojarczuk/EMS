@@ -57,21 +57,11 @@ namespace EMS.API.Controllers
         [ProducesResponseType(StatusCodes.Status403Forbidden)]
         public async Task<IActionResult> GetUserLocalsAsync([FromQuery] int pageNumber, [FromQuery] int pageSize, [FromQuery] string searchTerm = null)
         {
-            var username = User.GetUsername();
+            var userName = User.GetUsername();
 
-            var appUser = await userManager.FindByNameAsync(username);
+            var result = await sender.Send(new GetUserLocalsQuery(userName, pageNumber, pageSize, searchTerm));
 
-            var paginatedLocal = await sender.Send(new GetUserLocalsQuery(appUser.Id, pageNumber, pageSize, searchTerm));
-
-            var localGet = mapper.Map<IEnumerable<LocalGetDto>>(paginatedLocal.Items);
-
-            return Ok(new
-            {
-                LocalGet = localGet,
-                paginatedLocal.TotalItems,
-                paginatedLocal.TotalPages,
-                paginatedLocal.PageIndex
-            });
+            return result.IsSuccess ? Ok(result.Value) : NotFound(result.Error);
         }
 
         [HttpPut("{localId}")]

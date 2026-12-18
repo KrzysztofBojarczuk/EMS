@@ -1,9 +1,10 @@
-import { LocalPost, PaginatedLocalResponse } from "../Models/Local";
+import { LocalGet, LocalPost, PaginatedLocalResponse } from "../Models/Local";
 import axios from "axios";
 import {
   PaginatedReservationResponse,
   ReservationPost,
 } from "../Models/Reservation";
+import { PaginatedList } from "../Models/PaginatedList";
 
 const api = "https://localhost:7256/api/";
 
@@ -26,8 +27,8 @@ export const GetUserLocalsService = async (
   pageNumber: number,
   pageSize: number,
   searchTerm?: string,
-) => {
-  const response = await axios.get<PaginatedLocalResponse>(api + "Local", {
+): Promise<PaginatedList<LocalGet>> => {
+  const response = await axios.get<PaginatedList<LocalGet>>(api + "Local", {
     params: { pageNumber, pageSize, searchTerm },
   });
   return response.data;
