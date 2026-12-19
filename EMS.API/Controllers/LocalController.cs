@@ -1,19 +1,16 @@
-using AutoMapper;
 using EMS.APPLICATION.Dtos;
 using EMS.APPLICATION.Extensions;
 using EMS.APPLICATION.Features.Local.Commands;
 using EMS.APPLICATION.Features.Local.Queries;
-using EMS.CORE.Entities;
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 
 namespace EMS.API.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    public class LocalController(ISender sender, UserManager<AppUserEntity> userManager, IMapper mapper) : ControllerBase
+    public class LocalController(ISender sender) : ControllerBase
     {
         [HttpPost()]
         [Authorize(Roles = "User")]
@@ -77,17 +74,11 @@ namespace EMS.API.Controllers
                 return BadRequest(ModelState);
             }
 
-            var username = User.GetUsername();
+            var userName = User.GetUsername();
 
-            var appUser = await userManager.FindByNameAsync(username);
+            var result = await sender.Send(new UpdateLocalCommand(localId, userName, updateLocalDto));
 
-            var localEntity = mapper.Map<LocalEntity>(updateLocalDto);
-
-            var result = await sender.Send(new UpdateLocalCommand(localId, appUser.Id, localEntity));
-
-            var localGet = mapper.Map<LocalGetDto>(result);
-
-            return Ok(localGet);
+            return result.IsSuccess ? Ok(result.Value) : BadRequest(result.Error);
         }
 
         [HttpDelete("{localId}")]

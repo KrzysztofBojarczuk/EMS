@@ -1,16 +1,46 @@
+using EMS.APPLICATION.Dtos;
+using EMS.CORE.Common;
 using EMS.CORE.Entities;
+using EMS.CORE.Interfaces;
 using EMS.INFRASTRUCTURE.Repositories;
 using MediatR;
+using Microsoft.AspNetCore.Identity;
 
 namespace EMS.APPLICATION.Features.Local.Commands
 {
-    public record UpdateLocalCommand(Guid localId, string appUserId, LocalEntity Local) : IRequest<LocalEntity>;
+    public record UpdateLocalCommand(Guid localId, string userName, LocalCreateDto local) : IRequest<Result<LocalGetDto>>;
 
-    public class UpdateLocalCommandHandler(ILocalRepository localRepository) : IRequestHandler<UpdateLocalCommand, LocalEntity>
+    public class UpdateLocalCommandHandler(ILocalRepository localRepository, UserManager<AppUserEntity> userManager, ILogsRepository logsRepository) : IRequestHandler<UpdateLocalCommand, Result<LocalGetDto>>
     {
-        public async Task<LocalEntity> Handle(UpdateLocalCommand request, CancellationToken cancellationToken)
+        public async Task<Result<LocalGetDto>> Handle(UpdateLocalCommand request, CancellationToken cancellationToken)
         {
-            return await localRepository.UpdateLocalAsync(request.localId, request.appUserId, request.Local);
+            var appUser = await userManager.FindByNameAsync(request.userName);
+
+            if (appUser == null)
+            {
+                return Result<LocalGetDto>.Failure("User not found.");
+            }
+
+            var local = new LocalEntity
+            {
+                Description = request.local.Description,
+                LocalNumber = request.local.LocalNumber,
+                Surface = request.local.Surface,
+                NeedsRepair = request.local.NeedsRepair
+            };
+
+            var result = await localRepository.UpdateLocalAsync(request.localId, appUser.Id, local);
+
+            await logsRepository.AddAsync(new LogEntity { UserId = appUser.Id, Username = appUser.UserName, Action = $"Updated local {result.Id}" });
+
+            return Result<LocalGetDto>.Success(new LocalGetDto
+            {
+                Id = result.Id,
+                Description = result.Description,
+                LocalNumber = result.LocalNumber,
+                Surface = result.Surface,
+                NeedsRepair = result.NeedsRepair
+            });
         }
     }
 }
