@@ -28,7 +28,15 @@ namespace EMS.TESTS.FeaturesTests.BudgetTests.QueriesTests
         public async Task Handle_Returns_UserBudget()
         {
             // Arrange
-            var appUser = new AppUserEntity { Id = "user-id-123", UserName = "test-user" };
+            var userName = "test-user";
+            var appUserId = "user-id-123";
+
+            var appUser = new AppUserEntity
+            {
+                Id = appUserId,
+                UserName = userName
+            };
+
             var expectedBudget = new BudgetEntity
             {
                 Id = Guid.NewGuid(),
@@ -36,11 +44,11 @@ namespace EMS.TESTS.FeaturesTests.BudgetTests.QueriesTests
                 Budget = 5000.00m,
             };
 
-            _mockUserManager.Setup(x => x.FindByNameAsync(appUser.UserName)).ReturnsAsync(appUser);
+            _mockUserManager.Setup(x => x.FindByNameAsync(userName)).ReturnsAsync(appUser);
 
-            _mockBudgetRepository.Setup(x => x.GetUserBudgetAsync(appUser.Id)).ReturnsAsync(expectedBudget);
+            _mockBudgetRepository.Setup(x => x.GetUserBudgetAsync(appUserId)).ReturnsAsync(expectedBudget);
 
-            var query = new GetUserBudgetQuery(appUser.UserName);
+            var query = new GetUserBudgetQuery(userName);
 
             // Act
             var result = await _handler.Handle(query, CancellationToken.None);
@@ -49,24 +57,27 @@ namespace EMS.TESTS.FeaturesTests.BudgetTests.QueriesTests
             Assert.IsTrue(result.IsSuccess);
             Assert.AreEqual(expectedBudget.Id, result.Value.Id);
             Assert.AreEqual(expectedBudget.Budget, result.Value.Budget);
-            _mockBudgetRepository.Verify(x => x.GetUserBudgetAsync(appUser.Id), Times.Once);
+            _mockBudgetRepository.Verify(x => x.GetUserBudgetAsync(appUserId), Times.Once);
         }
 
         [TestMethod]
         public async Task Handle_Returns_Failure_When_BudgetDoesNotExist()
         {
             // Arrange
+            var userName = "test-user";
+            var appUserId = "user-id-123";
+
             var appUser = new AppUserEntity
             {
-                Id = "user-id-123",
-                UserName = "test-user"
+                Id = appUserId,
+                UserName = userName
             };
 
-            _mockUserManager.Setup(x => x.FindByNameAsync(appUser.UserName)).ReturnsAsync(appUser);
+            _mockUserManager.Setup(x => x.FindByNameAsync(userName)).ReturnsAsync(appUser);
 
-            _mockBudgetRepository.Setup(x => x.GetUserBudgetAsync(appUser.Id)).ReturnsAsync((BudgetEntity)null);
+            _mockBudgetRepository.Setup(x => x.GetUserBudgetAsync(appUserId)).ReturnsAsync((BudgetEntity)null);
 
-            var query = new GetUserBudgetQuery(appUser.UserName);
+            var query = new GetUserBudgetQuery(userName);
 
             // Act
             var result = await _handler.Handle(query, CancellationToken.None);
@@ -74,7 +85,7 @@ namespace EMS.TESTS.FeaturesTests.BudgetTests.QueriesTests
             // Assert
             Assert.IsTrue(result.IsFailure);
             Assert.AreEqual("Budget not found.", result.Error);
-            _mockBudgetRepository.Verify(x => x.GetUserBudgetAsync(appUser.Id), Times.Once);
+            _mockBudgetRepository.Verify(x => x.GetUserBudgetAsync(appUserId), Times.Once);
         }
     }
 }

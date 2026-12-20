@@ -31,10 +31,13 @@ namespace EMS.TESTS.FeaturesTests.LocalTests.CommandsTests
         public async Task Handle_AddLocal_And_Returns_Local()
         {
             // Arrange
-            var user = new AppUserEntity
+            var userName = "test-user";
+            var appUserId = "user-id-123";
+
+            var appUser = new AppUserEntity
             {
-                Id = "user-id-123",
-                UserName = "test-user"
+                Id = appUserId,
+                UserName = userName
             };
 
             var localDto = new LocalCreateDto
@@ -47,7 +50,7 @@ namespace EMS.TESTS.FeaturesTests.LocalTests.CommandsTests
 
             var localId = Guid.NewGuid();
 
-            _mockUserManager.Setup(x => x.FindByNameAsync(user.UserName)).ReturnsAsync(user);
+            _mockUserManager.Setup(x => x.FindByNameAsync(userName)).ReturnsAsync(appUser);
 
             _mockLocalRepository.Setup(x => x.AddLocalAsync(It.IsAny<LocalEntity>()))
                 .ReturnsAsync((LocalEntity local) =>
@@ -56,7 +59,7 @@ namespace EMS.TESTS.FeaturesTests.LocalTests.CommandsTests
                     return local;
                 });
 
-            var command = new AddLocalCommand(localDto, user.UserName);
+            var command = new AddLocalCommand(localDto, userName);
 
             // Act
             var result = await _handler.Handle(command, CancellationToken.None);
@@ -69,7 +72,7 @@ namespace EMS.TESTS.FeaturesTests.LocalTests.CommandsTests
             Assert.AreEqual(localDto.LocalNumber, result.Value.LocalNumber);
             Assert.AreEqual(localDto.Surface, result.Value.Surface);
             Assert.AreEqual(localDto.NeedsRepair, result.Value.NeedsRepair);
-            _mockUserManager.Verify(x => x.FindByNameAsync(user.UserName), Times.Once);
+            _mockUserManager.Verify(x => x.FindByNameAsync(userName), Times.Once);
             _mockLocalRepository.Verify(x => x.AddLocalAsync(It.IsAny<LocalEntity>()), Times.Once);
         }
     }

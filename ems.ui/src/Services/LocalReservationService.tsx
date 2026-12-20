@@ -2,6 +2,7 @@ import { LocalGet, LocalPost, PaginatedLocalResponse } from "../Models/Local";
 import axios from "axios";
 import {
   PaginatedReservationResponse,
+  ReservationGet,
   ReservationPost,
 } from "../Models/Reservation";
 import { PaginatedList } from "../Models/PaginatedList";
@@ -39,8 +40,8 @@ export const GetUserReservationsService = async (
   pageSize: number,
   searchTerm?: string,
   sortOrder?: string | null,
-) => {
-  const response = await axios.get<PaginatedReservationResponse>(
+): Promise<PaginatedList<ReservationGet>> => {
+  const response = await axios.get<PaginatedList<ReservationGet>>(
     api + "Reservation",
     {
       params: {

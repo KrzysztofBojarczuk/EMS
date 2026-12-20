@@ -31,10 +31,13 @@ namespace EMS.TESTS.FeaturesTests.VehicleTests.CommandsTests
         public async Task Handle_AddVehicle_Returns_VehicleGetDto()
         {
             // Arrange
-            var user = new AppUserEntity
+            var userName = "test-user";
+            var appUserId = "user-id-123";
+
+            var appUser = new AppUserEntity
             {
-                Id = "user-id-123",
-                UserName = "test-user"
+                Id = appUserId,
+                UserName = userName
             };
 
             var vehicleDto = new VehicleCreateDto
@@ -53,7 +56,7 @@ namespace EMS.TESTS.FeaturesTests.VehicleTests.CommandsTests
 
             var vehicleId = Guid.NewGuid();
 
-            _mockUserManager.Setup(x => x.FindByNameAsync(user.UserName)).ReturnsAsync(user);
+            _mockUserManager.Setup(x => x.FindByNameAsync(userName)).ReturnsAsync(appUser);
 
             _mockVehicleRepository.Setup(x => x.AddVehicleAsync(It.IsAny<VehicleEntity>()))
                 .ReturnsAsync((VehicleEntity vehicle) =>
@@ -62,7 +65,7 @@ namespace EMS.TESTS.FeaturesTests.VehicleTests.CommandsTests
                     return vehicle;
                 });
 
-            var command = new AddVehicleCommand(vehicleDto, user.UserName);
+            var command = new AddVehicleCommand(vehicleDto, userName);
 
             // Act
             var result = await _handler.Handle(command, CancellationToken.None);
@@ -77,7 +80,7 @@ namespace EMS.TESTS.FeaturesTests.VehicleTests.CommandsTests
             Assert.AreEqual(vehicleDto.Mileage, result.Value.Mileage);
             Assert.AreEqual(vehicleDto.VehicleType, result.Value.VehicleType);
             Assert.IsTrue(result.IsSuccess);
-            _mockUserManager.Verify(x => x.FindByNameAsync(user.UserName), Times.Once);
+            _mockUserManager.Verify(x => x.FindByNameAsync(userName), Times.Once);
             _mockVehicleRepository.Verify(x => x.AddVehicleAsync(It.IsAny<VehicleEntity>()), Times.Once);
         }
     }

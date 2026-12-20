@@ -40,10 +40,10 @@ namespace EMS.TESTS.FeaturesTests.BudgetTests.CommandsTests
                 UserName = userName
             };
 
-            _mockUserManager.Setup(x => x.FindByNameAsync(appUser.UserName))
+            _mockUserManager.Setup(x => x.FindByNameAsync(userName))
                 .ReturnsAsync(appUser);
 
-            _mockBudgetRepository.Setup(x => x.DeleteBudgetAsync(budgetId, appUser.Id))
+            _mockBudgetRepository.Setup(x => x.DeleteBudgetAsync(budgetId, appUserId))
                 .ReturnsAsync(expectedResult);
 
 
@@ -54,7 +54,7 @@ namespace EMS.TESTS.FeaturesTests.BudgetTests.CommandsTests
 
             // Assert
             Assert.IsTrue(result);
-            _mockBudgetRepository.Verify(x => x.DeleteBudgetAsync(budgetId, appUser.Id), Times.Once);
+            _mockBudgetRepository.Verify(x => x.DeleteBudgetAsync(budgetId, appUserId), Times.Once);
         }
 
         [TestMethod]
@@ -72,10 +72,9 @@ namespace EMS.TESTS.FeaturesTests.BudgetTests.CommandsTests
                 UserName = userName
             };
 
-            _mockUserManager.Setup(x => x.FindByNameAsync(appUser.UserName))
-                .ReturnsAsync(appUser);
+            _mockUserManager.Setup(x => x.FindByNameAsync(userName)).ReturnsAsync(appUser);
 
-            _mockBudgetRepository.Setup(x => x.DeleteBudgetAsync(budgetId, appUser.Id))
+            _mockBudgetRepository.Setup(x => x.DeleteBudgetAsync(budgetId, appUserId))
                 .ReturnsAsync(expectedResult);
 
 
@@ -86,7 +85,7 @@ namespace EMS.TESTS.FeaturesTests.BudgetTests.CommandsTests
 
             // Assert
             Assert.IsFalse(result);
-            _mockBudgetRepository.Verify(x => x.DeleteBudgetAsync(budgetId, appUser.Id), Times.Once);
+            _mockBudgetRepository.Verify(x => x.DeleteBudgetAsync(budgetId, appUserId), Times.Once);
         }
     }
 }

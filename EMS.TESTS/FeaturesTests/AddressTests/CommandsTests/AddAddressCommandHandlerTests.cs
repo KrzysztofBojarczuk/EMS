@@ -30,13 +30,14 @@ namespace EMS.TESTS.Features.AddressTests.CommandsTests
         public async Task Handle_AddAddress_And_Returns_Address()
         {
             // Arrange
-            var user = new AppUserEntity
-            {
-                Id = "user-id-123",
-                UserName = "test-user"
-            };
+            var userName = "test-user";
+            var appUserId = "user-id-123";
 
-            _mockUserManager.Setup(x => x.FindByNameAsync(user.UserName)).ReturnsAsync(user);
+            var appUser = new AppUserEntity
+            {
+                Id = appUserId,
+                UserName = userName
+            };
 
             var addressDto = new AddressCreateDto
             {
@@ -48,6 +49,8 @@ namespace EMS.TESTS.Features.AddressTests.CommandsTests
 
             var addressId = Guid.NewGuid();
 
+            _mockUserManager.Setup(x => x.FindByNameAsync(userName)).ReturnsAsync(appUser);
+
             _mockAddressRepository.Setup(x => x.AddAddressAsync(It.IsAny<AddressEntity>()))
                 .ReturnsAsync((AddressEntity address) =>
                 {
@@ -55,7 +58,7 @@ namespace EMS.TESTS.Features.AddressTests.CommandsTests
                     return address;
                 });
 
-            var command = new AddAddressCommand(addressDto, user.UserName);
+            var command = new AddAddressCommand(addressDto, userName);
 
             // Act
             var result = await _handler.Handle(command, CancellationToken.None);
@@ -69,7 +72,7 @@ namespace EMS.TESTS.Features.AddressTests.CommandsTests
             Assert.AreEqual(addressDto.Number, result.Value.Number);
             Assert.AreEqual(addressDto.ZipCode, result.Value.ZipCode);
             Assert.IsTrue(result.IsSuccess);
-            _mockUserManager.Verify(x => x.FindByNameAsync(user.UserName), Times.Once);
+            _mockUserManager.Verify(x => x.FindByNameAsync(userName), Times.Once);
             _mockAddressRepository.Verify(x => x.AddAddressAsync(It.IsAny<AddressEntity>()), Times.Once);
         }
     }

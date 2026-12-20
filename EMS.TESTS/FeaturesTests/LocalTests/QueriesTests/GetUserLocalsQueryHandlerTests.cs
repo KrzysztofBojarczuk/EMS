@@ -74,6 +74,7 @@ namespace EMS.TESTS.FeaturesTests.LocalTests.QueriesTests
             var result = await _handler.Handle(new GetUserLocalsQuery(userName, pageNumber, pageSize, null), CancellationToken.None);
 
             // Assert
+            Assert.IsNotNull(result);
             Assert.IsTrue(result.IsSuccess);
             Assert.AreEqual(expectedLocals.Count, result.Value.Items.Count());
             Assert.AreEqual(expectedLocals[0].Description, result.Value.Items[0].Description);

@@ -78,8 +78,7 @@ namespace EMS.TESTS.FeaturesTests.VehicleTests.QueriesTests
 
             var paginatedList = new PaginatedList<VehicleEntity>(expectedVehicles, expectedVehicles.Count(), pageNumber, pageSize);
 
-            _mockUserManager.Setup(x => x.FindByNameAsync(username))
-                .ReturnsAsync(appUser);
+            _mockUserManager.Setup(x => x.FindByNameAsync(username)).ReturnsAsync(appUser);
 
             _mockVehicleRepository.Setup(x => x.GetUserVehiclesAsync(appUserId, pageNumber, pageSize, null, null, null, null, null))
                 .ReturnsAsync(paginatedList);
@@ -92,9 +91,6 @@ namespace EMS.TESTS.FeaturesTests.VehicleTests.QueriesTests
             // Assert
             Assert.IsNotNull(result);
             Assert.IsTrue(result.IsSuccess);
-            Assert.IsFalse(result.IsFailure);
-            Assert.IsNull(result.Error);
-            Assert.IsNotNull(result.Value);
             Assert.AreEqual(expectedVehicles.Count(), result.Value.Items.Count());
             _mockUserManager.Verify(x => x.FindByNameAsync(username), Times.Once);
             _mockVehicleRepository.Verify(x => x.GetUserVehiclesAsync(appUserId, pageNumber, pageSize, null, null, null, null, null), Times.Once);
@@ -154,8 +150,7 @@ namespace EMS.TESTS.FeaturesTests.VehicleTests.QueriesTests
 
             var paginatedList = new PaginatedList<VehicleEntity>(expectedVehicles, expectedVehicles.Count(), pageNumber, pageSize);
 
-            _mockUserManager.Setup(x => x.FindByNameAsync(username))
-                .ReturnsAsync(appUser);
+            _mockUserManager.Setup(x => x.FindByNameAsync(username)).ReturnsAsync(appUser);
 
             _mockVehicleRepository.Setup(x => x.GetUserVehiclesAsync(appUserId, pageNumber, pageSize, searchTerm, null, null, null, null))
                 .ReturnsAsync(paginatedList);
@@ -168,9 +163,6 @@ namespace EMS.TESTS.FeaturesTests.VehicleTests.QueriesTests
             // Assert
             Assert.IsNotNull(result);
             Assert.IsTrue(result.IsSuccess);
-            Assert.IsFalse(result.IsFailure);
-            Assert.IsNull(result.Error);
-            Assert.IsNotNull(result.Value);
             Assert.AreEqual(expectedVehicles.Count(), result.Value.Items.Count());
             Assert.AreEqual(expectedVehicles[0].Brand, result.Value.Items[0].Brand);
             Assert.AreEqual(expectedVehicles[1].Brand, result.Value.Items[1].Brand);
@@ -184,8 +176,7 @@ namespace EMS.TESTS.FeaturesTests.VehicleTests.QueriesTests
             // Arrange
             var username = "unknown-user";
 
-            _mockUserManager.Setup(x => x.FindByNameAsync(username))
-                .ReturnsAsync((AppUserEntity)null);
+            _mockUserManager.Setup(x => x.FindByNameAsync(username)).ReturnsAsync((AppUserEntity)null);
 
             var query = new GetUserVehiclesQuery(username, 1, 10, null, null, null, null, null);
 

@@ -30,10 +30,13 @@ namespace EMS.TESTS.FeaturesTests.EmployeeTests.CommandsTests
         public async Task Handle_AddEmployeeList_When_ListAlreadyExists_Returns_Failure()
         {
             // Arrange
-            var user = new AppUserEntity
+            var userName = "test-user";
+            var appUserId = "user-id-123";
+
+            var appUser = new AppUserEntity
             {
-                Id = "user-id-123",
-                UserName = "test-user"
+                Id = appUserId,
+                UserName = userName
             };
 
             var employeeListDto = new EmployeeListsCreateDto
@@ -45,11 +48,11 @@ namespace EMS.TESTS.FeaturesTests.EmployeeTests.CommandsTests
                 }
             };
 
-            _mockUserManager.Setup(x => x.FindByNameAsync(user.UserName)).ReturnsAsync(user);
+            _mockUserManager.Setup(x => x.FindByNameAsync(userName)).ReturnsAsync(appUser);
 
-            _mockEmployeeRepository.Setup(x => x.EmployeeListExistsForAddAsync(employeeListDto.Name, user.Id)).ReturnsAsync(true);
+            _mockEmployeeRepository.Setup(x => x.EmployeeListExistsForAddAsync(employeeListDto.Name, appUserId)).ReturnsAsync(true);
 
-            var command = new AddEmployeeListCommand(employeeListDto, user.UserName);
+            var command = new AddEmployeeListCommand(employeeListDto, userName);
 
             // Act
             var result = await _handler.Handle(command, CancellationToken.None);
@@ -57,8 +60,8 @@ namespace EMS.TESTS.FeaturesTests.EmployeeTests.CommandsTests
             // Assert
             Assert.IsFalse(result.IsSuccess);
             Assert.AreEqual("A list with that name already exists.", result.Error);
-            _mockUserManager.Verify(x => x.FindByNameAsync(user.UserName), Times.Once);
-            _mockEmployeeRepository.Verify(x => x.EmployeeListExistsForAddAsync(employeeListDto.Name, user.Id), Times.Once);
+            _mockUserManager.Verify(x => x.FindByNameAsync(userName), Times.Once);
+            _mockEmployeeRepository.Verify(x => x.EmployeeListExistsForAddAsync(employeeListDto.Name, appUserId), Times.Once);
             _mockEmployeeRepository.Verify(x => x.AddEmployeeListsAsync(It.IsAny<EmployeeListsEntity>(), It.IsAny<List<Guid>>()), Times.Never);
         }
 
@@ -66,12 +69,14 @@ namespace EMS.TESTS.FeaturesTests.EmployeeTests.CommandsTests
         public async Task Handle_AddEmployeeList_And_Returns_EmployeeList_Successful_Result()
         {
             // Arrange
-            var user = new AppUserEntity
-            {
-                Id = "user-id-123",
-                UserName = "test-user"
-            };
+            var userName = "test-user";
+            var appUserId = "user-id-123";
 
+            var appUser = new AppUserEntity
+            {
+                Id = appUserId,
+                UserName = userName
+            };
 
             var employeeListDto = new EmployeeListsCreateDto
             {
@@ -85,9 +90,9 @@ namespace EMS.TESTS.FeaturesTests.EmployeeTests.CommandsTests
 
             var employeeListId = Guid.NewGuid();
 
-            _mockUserManager.Setup(x => x.FindByNameAsync(user.UserName)).ReturnsAsync(user);
+            _mockUserManager.Setup(x => x.FindByNameAsync(userName)).ReturnsAsync(appUser);
 
-            _mockEmployeeRepository.Setup(x => x.EmployeeListExistsForAddAsync(employeeListDto.Name, user.Id)).ReturnsAsync(false);
+            _mockEmployeeRepository.Setup(x => x.EmployeeListExistsForAddAsync(employeeListDto.Name, appUserId)).ReturnsAsync(false);
 
             _mockEmployeeRepository.Setup(x => x.AddEmployeeListsAsync(It.IsAny<EmployeeListsEntity>(), employeeListDto.EmployeeIds))
                 .ReturnsAsync((EmployeeListsEntity list, List<Guid> _) =>
@@ -96,7 +101,7 @@ namespace EMS.TESTS.FeaturesTests.EmployeeTests.CommandsTests
                     return list;
                 });
 
-            var command = new AddEmployeeListCommand(employeeListDto, user.UserName);
+            var command = new AddEmployeeListCommand(employeeListDto, userName);
 
             // Act
             var result = await _handler.Handle(command, CancellationToken.None);
@@ -105,8 +110,8 @@ namespace EMS.TESTS.FeaturesTests.EmployeeTests.CommandsTests
             Assert.IsTrue(result.IsSuccess);
             Assert.AreEqual(employeeListId, result.Value.Id);
             Assert.AreEqual(employeeListDto.Name, result.Value.Name);
-            _mockUserManager.Verify(x => x.FindByNameAsync(user.UserName), Times.Once);
-            _mockEmployeeRepository.Verify(x => x.EmployeeListExistsForAddAsync(employeeListDto.Name, user.Id), Times.Once);
+            _mockUserManager.Verify(x => x.FindByNameAsync(userName), Times.Once);
+            _mockEmployeeRepository.Verify(x => x.EmployeeListExistsForAddAsync(employeeListDto.Name, appUserId), Times.Once);
             _mockEmployeeRepository.Verify(x => x.AddEmployeeListsAsync(It.IsAny<EmployeeListsEntity>(), employeeListDto.EmployeeIds), Times.Once);
         }
     }

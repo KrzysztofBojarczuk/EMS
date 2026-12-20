@@ -32,11 +32,13 @@ namespace EMS.TESTS.FeaturesTests.LocalTests.CommandsTests
         {
             // Arrange
             var localId = Guid.NewGuid();
+            var userName = "test-user";
+            var appUserId = "user-id-123";
 
-            var user = new AppUserEntity
+            var appUser = new AppUserEntity
             {
-                Id = "user-id-123",
-                UserName = "test-user"
+                Id = appUserId,
+                UserName = userName
             };
 
             var updateDto = new LocalCreateDto
@@ -54,15 +56,15 @@ namespace EMS.TESTS.FeaturesTests.LocalTests.CommandsTests
                 LocalNumber = updateDto.LocalNumber,
                 Surface = updateDto.Surface,
                 NeedsRepair = updateDto.NeedsRepair,
-                AppUserId = user.Id
+                AppUserId = appUser.Id
             };
 
-            _mockUserManager.Setup(x => x.FindByNameAsync(user.UserName)).ReturnsAsync(user);
+            _mockUserManager.Setup(x => x.FindByNameAsync(userName)).ReturnsAsync(appUser);
 
-            _mockLocalRepository.Setup(x => x.UpdateLocalAsync(localId, user.Id, It.IsAny<LocalEntity>()))
+            _mockLocalRepository.Setup(x => x.UpdateLocalAsync(localId, appUser.Id, It.IsAny<LocalEntity>()))
                 .ReturnsAsync(updatedLocal);
 
-            var command = new UpdateLocalCommand(localId, user.UserName, updateDto);
+            var command = new UpdateLocalCommand(localId, userName, updateDto);
 
             // Act
             var result = await _handler.Handle(command, CancellationToken.None);
@@ -75,8 +77,8 @@ namespace EMS.TESTS.FeaturesTests.LocalTests.CommandsTests
             Assert.AreEqual(updatedLocal.LocalNumber, result.Value.LocalNumber);
             Assert.AreEqual(updatedLocal.Surface, result.Value.Surface);
             Assert.AreEqual(updatedLocal.NeedsRepair, result.Value.NeedsRepair);
-            _mockUserManager.Verify(x => x.FindByNameAsync(user.UserName), Times.Once);
-            _mockLocalRepository.Verify(x => x.UpdateLocalAsync(localId, user.Id, It.IsAny<LocalEntity>()), Times.Once);
+            _mockUserManager.Verify(x => x.FindByNameAsync(userName), Times.Once);
+            _mockLocalRepository.Verify(x => x.UpdateLocalAsync(localId, appUserId, It.IsAny<LocalEntity>()), Times.Once);
         }
     }
 }

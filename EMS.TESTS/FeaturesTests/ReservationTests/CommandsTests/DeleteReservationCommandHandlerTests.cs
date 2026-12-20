@@ -30,9 +30,9 @@ namespace EMS.TESTS.FeaturesTests.ReservationTests.CommandsTests
         {
             // Arrange
             var reservationId = Guid.NewGuid();
+            var expectedResult = true;
             var userName = "test-user";
             var appUserId = "user-id-123";
-            var expectedResult = true;
 
             var user = new AppUserEntity
             {
@@ -63,9 +63,9 @@ namespace EMS.TESTS.FeaturesTests.ReservationTests.CommandsTests
         {
             // Arrange
             var reservationId = Guid.NewGuid();
+            var expectedResult = false;
             var userName = "test-user";
             var appUserId = "user-id-123";
-            var expectedResult = false;
 
             var user = new AppUserEntity
             {

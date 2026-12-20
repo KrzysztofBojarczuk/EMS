@@ -35,14 +35,14 @@ namespace EMS.TESTS.FeaturesTests.TransactionTests.CommandsTests
         public async Task Handle_AddTransaction_Returns_TransactionGetDto()
         {
             // Arrange
-            var user = new AppUserEntity
-            {
-                Id = "user-id-123",
-                UserName = "test-user"
-            };
+            var userName = "test-user";
+            var appUserId = "user-id-123";
 
-            _mockUserManager.Setup(x => x.FindByNameAsync(user.UserName))
-                .ReturnsAsync(user);
+            var appUser = new AppUserEntity
+            {
+                Id = appUserId,
+                UserName = userName
+            };
 
             var transactionDto = new TransactionCreateDto
             {
@@ -55,9 +55,11 @@ namespace EMS.TESTS.FeaturesTests.TransactionTests.CommandsTests
 
             TransactionEntity savedTransaction = null;
 
+            _mockUserManager.Setup(x => x.FindByNameAsync(userName)).ReturnsAsync(appUser);
+
             _mockTransactionRepository.Setup(x => x.AddTransactionAsync(It.IsAny<TransactionEntity>())).Callback<TransactionEntity>(x => savedTransaction = x).ReturnsAsync((TransactionEntity x) => x);
 
-            var command = new AddTransactionCommand(transactionDto, budgetId, user.UserName);
+            var command = new AddTransactionCommand(transactionDto, budgetId, userName);
 
             // Act
             var result = await _handler.Handle(command, CancellationToken.None);
@@ -73,7 +75,7 @@ namespace EMS.TESTS.FeaturesTests.TransactionTests.CommandsTests
             Assert.AreEqual(budgetId, savedTransaction.BudgetId);
             Assert.AreEqual(transactionDto.Name, savedTransaction.Name);
             Assert.AreEqual(transactionDto.Amount, savedTransaction.Amount);
-            _mockUserManager.Verify(x => x.FindByNameAsync(user.UserName), Times.Once);
+            _mockUserManager.Verify(x => x.FindByNameAsync(userName), Times.Once);
             _mockTransactionRepository.Verify(x => x.AddTransactionAsync(It.IsAny<TransactionEntity>()), Times.Once);
         }
     }

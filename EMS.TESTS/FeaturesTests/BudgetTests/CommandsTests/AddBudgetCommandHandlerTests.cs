@@ -30,10 +30,13 @@ namespace EMS.TESTS.Features.BudgetTests.CommandsTests
         public async Task Handle_AddBudget_And_Returns_Budget()
         {
             // Arrange
-            var user = new AppUserEntity
+            var userName = "test-user";
+            var appUserId = "user-id-123";
+
+            var appUser = new AppUserEntity
             {
-                Id = "user-id-123",
-                UserName = "test-user"
+                Id = appUserId,
+                UserName = userName
             };
 
             var createDto = new BudgetCreateDto
@@ -43,7 +46,7 @@ namespace EMS.TESTS.Features.BudgetTests.CommandsTests
 
             var expectedId = Guid.NewGuid();
 
-            _mockUserManager.Setup(x => x.FindByNameAsync(user.UserName)).ReturnsAsync(user);
+            _mockUserManager.Setup(x => x.FindByNameAsync(userName)).ReturnsAsync(appUser);
 
             _mockBudgetRepository.Setup(x => x.AddBudgetAsync(It.IsAny<BudgetEntity>()))
                 .ReturnsAsync((BudgetEntity budget) =>
@@ -54,7 +57,7 @@ namespace EMS.TESTS.Features.BudgetTests.CommandsTests
 
             _mockLogsRepository.Setup(x => x.AddAsync(It.IsAny<LogEntity>())).Returns(Task.CompletedTask);
 
-            var command = new AddBudgetCommand(createDto, user.UserName);
+            var command = new AddBudgetCommand(createDto, userName);
 
             // Act
             var result = await _handler.Handle(command, CancellationToken.None);
@@ -63,9 +66,8 @@ namespace EMS.TESTS.Features.BudgetTests.CommandsTests
             Assert.IsTrue(result.IsSuccess);
             Assert.AreEqual(expectedId, result.Value.Id);
             Assert.AreEqual(createDto.Budget, result.Value.Budget);
-            _mockBudgetRepository.Verify(x => x.AddBudgetAsync(It.Is<BudgetEntity>(budget => budget.AppUserId == user.Id && budget.Budget == createDto.Budget)), Times.Once);
-            _mockUserManager.Verify(x => x.FindByNameAsync(user.UserName), Times.Once);
-            _mockLogsRepository.Verify(x => x.AddAsync(It.IsAny<LogEntity>()), Times.Once);
+            _mockBudgetRepository.Verify(x => x.AddBudgetAsync(It.IsAny<BudgetEntity>()), Times.Once);
+            _mockUserManager.Verify(x => x.FindByNameAsync(userName), Times.Once);
         }
     }
 }

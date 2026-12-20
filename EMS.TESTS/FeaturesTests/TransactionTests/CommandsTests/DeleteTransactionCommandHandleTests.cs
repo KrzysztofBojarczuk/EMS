@@ -30,18 +30,17 @@ namespace EMS.TESTS.FeaturesTests.TransactionTests.CommandsTests
         {
             // Arrange
             var transactionId = Guid.NewGuid();
+            var expectedResult = true;
             var userName = "test-user";
             var appUserId = "user-id-123";
-            var expectedResult = true;
 
-            var user = new AppUserEntity
+            var appUser = new AppUserEntity
             {
                 Id = appUserId,
                 UserName = userName
             };
 
-            _mockUserManager.Setup(x => x.FindByNameAsync(userName))
-                .ReturnsAsync(user);
+            _mockUserManager.Setup(x => x.FindByNameAsync(userName)).ReturnsAsync(appUser);
 
             _mockTransactionRepository.Setup(x => x.DeleteTransactionsAsync(transactionId))
                 .ReturnsAsync(expectedResult);
@@ -53,7 +52,7 @@ namespace EMS.TESTS.FeaturesTests.TransactionTests.CommandsTests
 
             // Assert
             Assert.IsTrue(result);
-            _mockUserManager.Verify(x => x.FindByNameAsync(user.UserName), Times.Once);
+            _mockUserManager.Verify(x => x.FindByNameAsync(userName), Times.Once);
             _mockTransactionRepository.Verify(x => x.DeleteTransactionsAsync(transactionId), Times.Once);
         }
 
@@ -62,18 +61,17 @@ namespace EMS.TESTS.FeaturesTests.TransactionTests.CommandsTests
         {
             // Arrange
             var transactionId = Guid.NewGuid();
+            var expectedResult = false;
             var userName = "test-user";
             var appUserId = "user-id-123";
-            var expectedResult = false;
 
-            var user = new AppUserEntity
+            var appUser = new AppUserEntity
             {
                 Id = appUserId,
                 UserName = userName
             };
 
-            _mockUserManager.Setup(x => x.FindByNameAsync(userName))
-                .ReturnsAsync(user);
+            _mockUserManager.Setup(x => x.FindByNameAsync(userName)).ReturnsAsync(appUser);
 
             _mockTransactionRepository.Setup(x => x.DeleteTransactionsAsync(transactionId))
                 .ReturnsAsync(expectedResult);
@@ -85,7 +83,7 @@ namespace EMS.TESTS.FeaturesTests.TransactionTests.CommandsTests
 
             // Assert
             Assert.IsFalse(result);
-            _mockUserManager.Verify(x => x.FindByNameAsync(user.UserName), Times.Once);
+            _mockUserManager.Verify(x => x.FindByNameAsync(userName), Times.Once);
             _mockTransactionRepository.Verify(x => x.DeleteTransactionsAsync(transactionId), Times.Once);
         }
     }

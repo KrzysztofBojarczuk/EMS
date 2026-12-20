@@ -32,11 +32,13 @@ namespace EMS.TESTS.FeaturesTests.VehicleTests.CommandsTests
         {
             // Arrange
             var vehicleId = Guid.NewGuid();
+            var userName = "test-user";
+            var appUserId = "user-id-123";
 
-            var user = new AppUserEntity
+            var appUser = new AppUserEntity
             {
-                Id = "user-id-123",
-                UserName = "test-user"
+                Id = appUserId,
+                UserName = userName
             };
 
             var vehicleDto = new VehicleCreateDto
@@ -70,12 +72,12 @@ namespace EMS.TESTS.FeaturesTests.VehicleTests.CommandsTests
                 IsAvailable = vehicleDto.IsAvailable,
             };
 
-            _mockUserManager.Setup(x => x.FindByNameAsync(user.UserName)).ReturnsAsync(user);
+            _mockUserManager.Setup(x => x.FindByNameAsync(userName)).ReturnsAsync(appUser);
 
-            _mockVehicleRepository.Setup(x => x.UpdateVehicleAsync(vehicleId, user.Id, It.IsAny<VehicleEntity>()))
+            _mockVehicleRepository.Setup(x => x.UpdateVehicleAsync(vehicleId, appUser.Id, It.IsAny<VehicleEntity>()))
                 .ReturnsAsync(updatedVehicle);
 
-            var command = new UpdateVehicleCommand(vehicleId, user.UserName, vehicleDto);
+            var command = new UpdateVehicleCommand(vehicleId, userName, vehicleDto);
 
             // Act
             var result = await _handler.Handle(command, CancellationToken.None);
@@ -93,8 +95,8 @@ namespace EMS.TESTS.FeaturesTests.VehicleTests.CommandsTests
             Assert.AreEqual(updatedVehicle.VehicleType, result.Value.VehicleType);
             Assert.AreEqual(updatedVehicle.InsuranceOcCost, result.Value.InsuranceOcCost);
             Assert.AreEqual(updatedVehicle.IsAvailable, result.Value.IsAvailable);
-            _mockUserManager.Verify(x => x.FindByNameAsync(user.UserName), Times.Once);
-            _mockVehicleRepository.Verify(x => x.UpdateVehicleAsync(vehicleId, user.Id, It.IsAny<VehicleEntity>()), Times.Once);
+            _mockUserManager.Verify(x => x.FindByNameAsync(userName), Times.Once);
+            _mockVehicleRepository.Verify(x => x.UpdateVehicleAsync(vehicleId, appUserId, It.IsAny<VehicleEntity>()), Times.Once);
         }
     }
 }
