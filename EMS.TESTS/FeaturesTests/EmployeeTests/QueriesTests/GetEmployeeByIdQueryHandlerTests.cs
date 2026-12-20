@@ -28,11 +28,13 @@ namespace EMS.TESTS.FeaturesTests.EmployeeTests.QueriesTests
         {
             // Arrange
             var employeeId = Guid.NewGuid();
+            var userName = "test-user";
+            var appUserId = "user-id-123";
 
-            var user = new AppUserEntity
+            var appUser = new AppUserEntity
             {
-                Id = "user-id-123",
-                UserName = "test-user"
+                Id = appUserId,
+                UserName = userName
             };
 
             var expectedEmployee = new EmployeeEntity
@@ -47,12 +49,12 @@ namespace EMS.TESTS.FeaturesTests.EmployeeTests.QueriesTests
                 MedicalCheckValidUntil = new DateTime(2025, 1, 1)
             };
 
-            _mockUserManager.Setup(x => x.FindByNameAsync(user.UserName)).ReturnsAsync(user);
+            _mockUserManager.Setup(x => x.FindByNameAsync(appUser.UserName)).ReturnsAsync(appUser);
 
-            _mockEmployeeRepository.Setup(x => x.GetEmployeeByIdAsync(employeeId, user.Id))
+            _mockEmployeeRepository.Setup(x => x.GetEmployeeByIdAsync(employeeId, appUser.Id))
                 .ReturnsAsync(expectedEmployee);
 
-            var query = new GetEmployeeByIdQuery(employeeId, user.UserName);
+            var query = new GetEmployeeByIdQuery(employeeId, userName);
 
             // Act
             var result = await _handler.Handle(query, CancellationToken.None);
@@ -67,8 +69,8 @@ namespace EMS.TESTS.FeaturesTests.EmployeeTests.QueriesTests
             Assert.AreEqual(expectedEmployee.DateOfBirth, result.Value.DateOfBirth);
             Assert.AreEqual(expectedEmployee.EmploymentDate, result.Value.EmploymentDate);
             Assert.AreEqual(expectedEmployee.MedicalCheckValidUntil, result.Value.MedicalCheckValidUntil);
-            _mockUserManager.Verify(x => x.FindByNameAsync(user.UserName), Times.Once);
-            _mockEmployeeRepository.Verify(x => x.GetEmployeeByIdAsync(employeeId, user.Id), Times.Once);
+            _mockUserManager.Verify(x => x.FindByNameAsync(userName), Times.Once);
+            _mockEmployeeRepository.Verify(x => x.GetEmployeeByIdAsync(employeeId, appUserId), Times.Once);
         }
 
         [TestMethod]
@@ -97,19 +99,21 @@ namespace EMS.TESTS.FeaturesTests.EmployeeTests.QueriesTests
         {
             // Arrange
             var employeeId = Guid.NewGuid();
+            var userName = "test-user";
+            var appUserId = "user-id-123";
 
-            var user = new AppUserEntity
+            var appUser = new AppUserEntity
             {
-                Id = "user-id-123",
-                UserName = "test-user"
+                Id = appUserId,
+                UserName = userName
             };
 
-            _mockUserManager.Setup(x => x.FindByNameAsync(user.UserName)).ReturnsAsync(user);
+            _mockUserManager.Setup(x => x.FindByNameAsync(appUser.UserName)).ReturnsAsync(appUser);
 
-            _mockEmployeeRepository.Setup(x => x.GetEmployeeByIdAsync(employeeId, user.Id))
+            _mockEmployeeRepository.Setup(x => x.GetEmployeeByIdAsync(employeeId, appUser.Id))
                  .ReturnsAsync((EmployeeEntity)null);
 
-            var query = new GetEmployeeByIdQuery(employeeId, user.UserName);
+            var query = new GetEmployeeByIdQuery(employeeId, appUser.UserName);
 
             // Act
             var result = await _handler.Handle(query, CancellationToken.None);
@@ -117,8 +121,8 @@ namespace EMS.TESTS.FeaturesTests.EmployeeTests.QueriesTests
             // Assert
             Assert.IsFalse(result.IsSuccess);
             Assert.AreEqual("Employee not found.", result.Error);
-            _mockUserManager.Verify(x => x.FindByNameAsync(user.UserName), Times.Once);
-            _mockEmployeeRepository.Verify(x => x.GetEmployeeByIdAsync(employeeId, user.Id), Times.Once);
+            _mockUserManager.Verify(x => x.FindByNameAsync(userName), Times.Once);
+            _mockEmployeeRepository.Verify(x => x.GetEmployeeByIdAsync(employeeId, appUserId), Times.Once);
         }
     }
 }

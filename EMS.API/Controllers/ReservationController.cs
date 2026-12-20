@@ -53,23 +53,14 @@ namespace EMS.API.Controllers
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status401Unauthorized)]
         [ProducesResponseType(StatusCodes.Status403Forbidden)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
         public async Task<IActionResult> GetUserReservationAsync([FromQuery] int pageNumber, [FromQuery] int pageSize, [FromQuery] string searchTerm = null, [FromQuery] string sortOrder = null)
         {
             var username = User.GetUsername();
 
-            var appUser = await userManager.FindByNameAsync(username);
+            var result = await sender.Send(new GetUserReservationsQuery(username, pageNumber, pageSize, searchTerm, sortOrder));
 
-            var paginatedReservation = await sender.Send(new GetUserReservationsQuery(appUser.Id, pageNumber, pageSize, searchTerm, sortOrder));
-
-            var reservationGet = mapper.Map<IEnumerable<ReservationGetDto>>(paginatedReservation.Items);
-
-            return Ok(new
-            {
-                ReservationGet = reservationGet,
-                paginatedReservation.TotalItems,
-                paginatedReservation.TotalPages,
-                paginatedReservation.PageIndex
-            });
+            return result.IsSuccess ? Ok(result.Value) : NotFound(result.Error);
         }
 
         [HttpDelete("{reservationId}")]

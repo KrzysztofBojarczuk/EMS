@@ -109,7 +109,7 @@ const LocalReservation = () => {
       searchReservationTerm,
       sortOrder,
     );
-    setReservations(data.reservationGet);
+    setReservations(data.items);
     setTotalReservations(data.totalItems);
   };
 

@@ -60,9 +60,6 @@ namespace EMS.TESTS.FeaturesTests.EmployeeTests.QueriesTests
             // Assert
             Assert.IsNotNull(result);
             Assert.IsTrue(result.IsSuccess);
-            Assert.IsFalse(result.IsFailure);
-            Assert.IsNull(result.Error);
-            Assert.IsNotNull(result.Value);
             Assert.AreEqual(expectedEmployees.Count(), result.Value.Items.Count());
             _mockUserManager.Verify(x => x.FindByNameAsync(userName), Times.Once);
             _mockEmployeeRepository.Verify(x => x.GetUserEmployeesAsync(appUserId, pageNumber, pageSize, null, null), Times.Once);
@@ -105,6 +102,7 @@ namespace EMS.TESTS.FeaturesTests.EmployeeTests.QueriesTests
 
             // Assert
             Assert.IsNotNull(result);
+            Assert.IsTrue(result.IsSuccess);
             Assert.AreEqual(expectedEmployees.Count(), result.Value.Items.Count());
             _mockUserManager.Verify(x => x.FindByNameAsync(userName), Times.Once);
             _mockEmployeeRepository.Verify(x => x.GetUserEmployeesAsync(appUserId, pageNumber, pageSize, searchTerm, null), Times.Once);
@@ -143,9 +141,6 @@ namespace EMS.TESTS.FeaturesTests.EmployeeTests.QueriesTests
             // Assert
             Assert.IsNotNull(result);
             Assert.IsTrue(result.IsSuccess);
-            Assert.IsFalse(result.IsFailure);
-            Assert.IsNull(result.Error);
-            Assert.IsNotNull(result.Value);
             Assert.AreEqual(0, result.Value.Items.Count());
             _mockUserManager.Verify(x => x.FindByNameAsync(userName), Times.Once);
             _mockEmployeeRepository.Verify(x => x.GetUserEmployeesAsync(appUserId, pageNumber, pageSize, searchTerm, null), Times.Once);
@@ -190,9 +185,6 @@ namespace EMS.TESTS.FeaturesTests.EmployeeTests.QueriesTests
             // Assert
             Assert.IsNotNull(result);
             Assert.IsTrue(result.IsSuccess);
-            Assert.IsFalse(result.IsFailure);
-            Assert.IsNull(result.Error);
-            Assert.IsNotNull(result.Value);
             Assert.AreEqual(expectedEmployees.Count(), result.Value.Items.Count());
             _mockUserManager.Verify(x => x.FindByNameAsync(userName), Times.Once);
             _mockEmployeeRepository.Verify(x => x.GetUserEmployeesAsync(appUserId, pageNumber, pageSize, null, sortOrder), Times.Once);
@@ -238,9 +230,6 @@ namespace EMS.TESTS.FeaturesTests.EmployeeTests.QueriesTests
             // Assert
             Assert.IsNotNull(result);
             Assert.IsTrue(result.IsSuccess);
-            Assert.IsFalse(result.IsFailure);
-            Assert.IsNull(result.Error);
-            Assert.IsNotNull(result.Value);
             Assert.AreEqual(expectedEmployees.Count(), result.Value.Items.Count());
             _mockUserManager.Verify(x => x.FindByNameAsync(userName), Times.Once);
             _mockEmployeeRepository.Verify(x => x.GetUserEmployeesAsync(appUserId, pageNumber, pageSize, null, sortOrder), Times.Once);
@@ -286,9 +275,6 @@ namespace EMS.TESTS.FeaturesTests.EmployeeTests.QueriesTests
             // Assert
             Assert.IsNotNull(result);
             Assert.IsTrue(result.IsSuccess);
-            Assert.IsFalse(result.IsFailure);
-            Assert.IsNull(result.Error);
-            Assert.IsNotNull(result.Value);
             Assert.AreEqual(expectedEmployees.Count(), result.Value.Items.Count());
             _mockUserManager.Verify(x => x.FindByNameAsync(userName), Times.Once);
             _mockEmployeeRepository.Verify(x => x.GetUserEmployeesAsync(appUserId, pageNumber, pageSize, null, sortOrder), Times.Once);
@@ -334,9 +320,6 @@ namespace EMS.TESTS.FeaturesTests.EmployeeTests.QueriesTests
             // Assert
             Assert.IsNotNull(result);
             Assert.IsTrue(result.IsSuccess);
-            Assert.IsFalse(result.IsFailure);
-            Assert.IsNull(result.Error);
-            Assert.IsNotNull(result.Value);
             Assert.AreEqual(expectedEmployees.Count(), result.Value.Items.Count());
             _mockUserManager.Verify(x => x.FindByNameAsync(userName), Times.Once);
             _mockEmployeeRepository.Verify(x => x.GetUserEmployeesAsync(appUserId, pageNumber, pageSize, null, sortOrder), Times.Once);
@@ -382,9 +365,6 @@ namespace EMS.TESTS.FeaturesTests.EmployeeTests.QueriesTests
             // Assert
             Assert.IsNotNull(result);
             Assert.IsTrue(result.IsSuccess);
-            Assert.IsFalse(result.IsFailure);
-            Assert.IsNull(result.Error);
-            Assert.IsNotNull(result.Value);
             Assert.AreEqual(expectedEmployees.Count(), result.Value.Items.Count());
             _mockUserManager.Verify(x => x.FindByNameAsync(userName), Times.Once);
             _mockEmployeeRepository.Verify(x => x.GetUserEmployeesAsync(appUserId, pageNumber, pageSize, null, sortOrder), Times.Once);
@@ -430,9 +410,6 @@ namespace EMS.TESTS.FeaturesTests.EmployeeTests.QueriesTests
             // Assert
             Assert.IsNotNull(result);
             Assert.IsTrue(result.IsSuccess);
-            Assert.IsFalse(result.IsFailure);
-            Assert.IsNull(result.Error);
-            Assert.IsNotNull(result.Value);
             Assert.AreEqual(expectedEmployees.Count(), result.Value.Items.Count());
             _mockUserManager.Verify(x => x.FindByNameAsync(userName), Times.Once);
             _mockEmployeeRepository.Verify(x => x.GetUserEmployeesAsync(appUserId, pageNumber, pageSize, null, sortOrder), Times.Once);
@@ -478,9 +455,6 @@ namespace EMS.TESTS.FeaturesTests.EmployeeTests.QueriesTests
             // Assert
             Assert.IsNotNull(result);
             Assert.IsTrue(result.IsSuccess);
-            Assert.IsFalse(result.IsFailure);
-            Assert.IsNull(result.Error);
-            Assert.IsNotNull(result.Value);
             Assert.AreEqual(expectedEmployees.Count(), result.Value.Items.Count());
             _mockUserManager.Verify(x => x.FindByNameAsync(userName), Times.Once);
             _mockEmployeeRepository.Verify(x => x.GetUserEmployeesAsync(appUserId, pageNumber, pageSize, null, sortOrder), Times.Once);
@@ -525,9 +499,6 @@ namespace EMS.TESTS.FeaturesTests.EmployeeTests.QueriesTests
             // Assert
             Assert.IsNotNull(result);
             Assert.IsTrue(result.IsSuccess);
-            Assert.IsFalse(result.IsFailure);
-            Assert.IsNull(result.Error);
-            Assert.IsNotNull(result.Value);
             Assert.AreEqual(expectedEmployees.Count(), result.Value.Items.Count());
             _mockUserManager.Verify(x => x.FindByNameAsync(userName), Times.Once);
             _mockEmployeeRepository.Verify(x => x.GetUserEmployeesAsync(appUserId, pageNumber, pageSize, null, sortOrder), Times.Once);
@@ -572,9 +543,6 @@ namespace EMS.TESTS.FeaturesTests.EmployeeTests.QueriesTests
             // Assert
             Assert.IsNotNull(result);
             Assert.IsTrue(result.IsSuccess);
-            Assert.IsFalse(result.IsFailure);
-            Assert.IsNull(result.Error);
-            Assert.IsNotNull(result.Value);
             Assert.AreEqual(expectedEmployees.Count(), result.Value.Items.Count());
             _mockUserManager.Verify(x => x.FindByNameAsync(userName), Times.Once);
             _mockEmployeeRepository.Verify(x => x.GetUserEmployeesAsync(appUserId, pageNumber, pageSize, null, sortOrder), Times.Once);

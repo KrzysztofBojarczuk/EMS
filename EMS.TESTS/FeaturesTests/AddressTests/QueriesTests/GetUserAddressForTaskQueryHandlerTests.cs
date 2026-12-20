@@ -30,7 +30,11 @@ namespace EMS.TESTS.FeaturesTests.AddressTests.QueriesTests
             var userName = "test-user";
             var appUserId = "user-id-123";
 
-            var user = new AppUserEntity { Id = appUserId, UserName = userName };
+            var appUser = new AppUserEntity
+            {
+                Id = appUserId,
+                UserName = userName
+            };
 
             var expectedAddresses = new List<AddressEntity>
             {
@@ -39,12 +43,12 @@ namespace EMS.TESTS.FeaturesTests.AddressTests.QueriesTests
                 new AddressEntity { Id = Guid.NewGuid(), City = "Address 3", Street = "Address", Number = "1", ZipCode = "00-001", AppUserId = appUserId }
             };
 
-            _mockUserManager.Setup(x => x.FindByNameAsync(user.UserName)).ReturnsAsync(user);
+            _mockUserManager.Setup(x => x.FindByNameAsync(userName)).ReturnsAsync(appUser);
 
-            _mockAddressRepository.Setup(x => x.GetUserAddressesForTaskAsync(user.Id, null))
+            _mockAddressRepository.Setup(x => x.GetUserAddressesForTaskAsync(appUserId, null))
                 .ReturnsAsync(expectedAddresses);
 
-            var query = new GetUserAddressesForTaskQuery(user.UserName, null);
+            var query = new GetUserAddressesForTaskQuery(userName, null);
 
             // Act
             var result = await _handler.Handle(query, CancellationToken.None);
@@ -55,7 +59,7 @@ namespace EMS.TESTS.FeaturesTests.AddressTests.QueriesTests
             Assert.AreEqual(expectedAddresses.Count, result.Value.Count());
             Assert.AreEqual(expectedAddresses[0].City, result.Value.First().City);
             _mockUserManager.Verify(x => x.FindByNameAsync(userName), Times.Once);
-            _mockAddressRepository.Verify(x => x.GetUserAddressesForTaskAsync(user.Id, null), Times.Once);
+            _mockAddressRepository.Verify(x => x.GetUserAddressesForTaskAsync(appUserId, null), Times.Once);
         }
 
         [TestMethod]
@@ -66,7 +70,11 @@ namespace EMS.TESTS.FeaturesTests.AddressTests.QueriesTests
             var appUserId = "user-id-123";
             var searchTerm = "test";
 
-            var user = new AppUserEntity { Id = appUserId, UserName = userName };
+            var appUser = new AppUserEntity
+            {
+                Id = appUserId,
+                UserName = userName
+            };
 
             var expectedAddresses = new List<AddressEntity>
             {
@@ -74,11 +82,13 @@ namespace EMS.TESTS.FeaturesTests.AddressTests.QueriesTests
                 new AddressEntity { Id = Guid.NewGuid(), City = "Address 2 Test", Street = "Address", Number = "1", ZipCode = "00-001", AppUserId = appUserId }
             };
 
-            _mockUserManager.Setup(x => x.FindByNameAsync(user.UserName)).ReturnsAsync(user);
-            _mockAddressRepository.Setup(x => x.GetUserAddressesForTaskAsync(user.Id, searchTerm))
+            _mockUserManager.Setup(x => x.FindByNameAsync(userName))
+                .ReturnsAsync(appUser);
+
+            _mockAddressRepository.Setup(x => x.GetUserAddressesForTaskAsync(appUserId, searchTerm))
                 .ReturnsAsync(expectedAddresses);
 
-            var query = new GetUserAddressesForTaskQuery(user.UserName, searchTerm);
+            var query = new GetUserAddressesForTaskQuery(userName, searchTerm);
 
             // Act
             var result = await _handler.Handle(query, CancellationToken.None);
@@ -89,7 +99,7 @@ namespace EMS.TESTS.FeaturesTests.AddressTests.QueriesTests
             Assert.AreEqual(expectedAddresses.Count, result.Value.Count());
             Assert.AreEqual(expectedAddresses[0].City, result.Value.First().City);
             _mockUserManager.Verify(x => x.FindByNameAsync(userName), Times.Once);
-            _mockAddressRepository.Verify(x => x.GetUserAddressesForTaskAsync(user.Id, searchTerm), Times.Once);
+            _mockAddressRepository.Verify(x => x.GetUserAddressesForTaskAsync(appUserId, searchTerm), Times.Once);
         }
 
     }

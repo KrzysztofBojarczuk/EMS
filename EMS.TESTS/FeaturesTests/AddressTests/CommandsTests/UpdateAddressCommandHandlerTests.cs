@@ -31,14 +31,14 @@ namespace EMS.TESTS.Features.AddressTests.CommandsTests
         {
             // Arrange
             var addressId = Guid.NewGuid();
+            var userName = "test-user";
+            var appUserId = "user-id-123";
 
-            var user = new AppUserEntity
+            var appUser = new AppUserEntity
             {
-                Id = "user-id-123",
-                UserName = "test-user"
+                Id = appUserId,
+                UserName = userName
             };
-
-            _mockUserManager.Setup(x => x.FindByNameAsync(user.UserName)).ReturnsAsync(user);
 
             var addressDto = new AddressCreateDto
             {
@@ -57,10 +57,12 @@ namespace EMS.TESTS.Features.AddressTests.CommandsTests
                 ZipCode = addressDto.ZipCode
             };
 
-            _mockAddressRepository.Setup(x => x.UpdateAddressAsync(addressId, user.Id, It.IsAny<AddressEntity>()))
+            _mockUserManager.Setup(x => x.FindByNameAsync(userName)).ReturnsAsync(appUser);
+
+            _mockAddressRepository.Setup(x => x.UpdateAddressAsync(addressId, appUserId, It.IsAny<AddressEntity>()))
                 .ReturnsAsync(updatedAddress);
 
-            var command = new UpdateAddressCommand(addressId, user.UserName, addressDto);
+            var command = new UpdateAddressCommand(addressId, userName, addressDto);
 
             // Act
             var result = await _handler.Handle(command, CancellationToken.None);
@@ -72,8 +74,8 @@ namespace EMS.TESTS.Features.AddressTests.CommandsTests
             Assert.AreEqual(updatedAddress.Street, result.Value.Street);
             Assert.AreEqual(updatedAddress.Number, result.Value.Number);
             Assert.AreEqual(updatedAddress.ZipCode, result.Value.ZipCode);
-            _mockUserManager.Verify(x => x.FindByNameAsync(user.UserName), Times.Once);
-            _mockAddressRepository.Verify(x => x.UpdateAddressAsync(addressId, user.Id, It.IsAny<AddressEntity>()), Times.Once);
+            _mockUserManager.Verify(x => x.FindByNameAsync(userName), Times.Once);
+            _mockAddressRepository.Verify(x => x.UpdateAddressAsync(addressId, appUserId, It.IsAny<AddressEntity>()), Times.Once);
         }
     }
 }

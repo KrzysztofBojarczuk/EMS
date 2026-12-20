@@ -48,12 +48,12 @@ namespace EMS.TESTS.FeaturesTests.AddressTests.QueriesTests
 
             var paginatedList = new PaginatedList<AddressEntity>(expectedAddresses, expectedAddresses.Count(), pageNumber, pageSize);
 
-            _mockUserManager.Setup(x => x.FindByNameAsync(appUser.UserName)).ReturnsAsync(appUser);
+            _mockUserManager.Setup(x => x.FindByNameAsync(userName)).ReturnsAsync(appUser);
 
-            _mockAddressRepository.Setup(x => x.GetUserAddressesAsync(appUser.Id, pageNumber, pageSize, null))
+            _mockAddressRepository.Setup(x => x.GetUserAddressesAsync(appUserId, pageNumber, pageSize, null))
                 .ReturnsAsync(paginatedList);
 
-            var query = new GetUserAddressesQuery(appUser.UserName, pageNumber, pageSize, null);
+            var query = new GetUserAddressesQuery(userName, pageNumber, pageSize, null);
 
             // Act
             var result = await _handler.Handle(query, CancellationToken.None);
@@ -91,11 +91,12 @@ namespace EMS.TESTS.FeaturesTests.AddressTests.QueriesTests
 
             var paginatedList = new PaginatedList<AddressEntity>(expectedAddresses, expectedAddresses.Count(), pageNumber, pageSize);
 
-            _mockUserManager.Setup(x => x.FindByNameAsync(appUser.UserName)).ReturnsAsync(appUser);
-            _mockAddressRepository.Setup(x => x.GetUserAddressesAsync(appUser.Id, pageNumber, pageSize, searchTerm))
+            _mockUserManager.Setup(x => x.FindByNameAsync(userName)).ReturnsAsync(appUser);
+
+            _mockAddressRepository.Setup(x => x.GetUserAddressesAsync(appUserId, pageNumber, pageSize, searchTerm))
                 .ReturnsAsync(paginatedList);
 
-            var query = new GetUserAddressesQuery(appUser.UserName, pageNumber, pageSize, searchTerm);
+            var query = new GetUserAddressesQuery(userName, pageNumber, pageSize, searchTerm);
 
             // Act
             var result = await _handler.Handle(query, CancellationToken.None);

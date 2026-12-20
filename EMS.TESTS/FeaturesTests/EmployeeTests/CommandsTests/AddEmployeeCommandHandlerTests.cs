@@ -30,12 +30,14 @@ namespace EMS.TESTS.Features.EmployeeTests.CommandsTests
         public async Task Handle_AddEmployee_And_Returns_Employee()
         {
             // Arrange
-            var user = new AppUserEntity
-            {
-                Id = "user-id-123",
-                UserName = "test-user"
-            };
+            var userName = "test-user";
+            var appUserId = "user-id-123";
 
+            var appUser = new AppUserEntity
+            {
+                Id = appUserId,
+                UserName = userName
+            };
 
             var employeeDto = new EmployeeCreateDto
             {
@@ -51,7 +53,7 @@ namespace EMS.TESTS.Features.EmployeeTests.CommandsTests
 
             var employeeId = Guid.NewGuid();
 
-            _mockUserManager.Setup(x => x.FindByNameAsync(user.UserName)).ReturnsAsync(user);
+            _mockUserManager.Setup(x => x.FindByNameAsync(userName)).ReturnsAsync(appUser);
 
             _mockEmployeeRepository.Setup(x => x.AddEmployeeAsync(It.IsAny<EmployeeEntity>()))
                 .ReturnsAsync((EmployeeEntity employee) =>
@@ -60,7 +62,7 @@ namespace EMS.TESTS.Features.EmployeeTests.CommandsTests
                     return employee;
                 });
 
-            var command = new AddEmployeeCommand(employeeDto, user.UserName);
+            var command = new AddEmployeeCommand(employeeDto, userName);
 
             // Act
             var result = await _handler.Handle(command, CancellationToken.None);
@@ -75,7 +77,7 @@ namespace EMS.TESTS.Features.EmployeeTests.CommandsTests
             Assert.AreEqual(employeeDto.DateOfBirth, result.Value.DateOfBirth);
             Assert.AreEqual(employeeDto.EmploymentDate, result.Value.EmploymentDate);
             Assert.AreEqual(employeeDto.MedicalCheckValidUntil, result.Value.MedicalCheckValidUntil);
-            _mockUserManager.Verify(x => x.FindByNameAsync(user.UserName), Times.Once);
+            _mockUserManager.Verify(x => x.FindByNameAsync(userName), Times.Once);
             _mockEmployeeRepository.Verify(x => x.AddEmployeeAsync(It.IsAny<EmployeeEntity>()), Times.Once);
         }
     }

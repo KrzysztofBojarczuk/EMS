@@ -30,18 +30,17 @@ namespace EMS.TESTS.FeaturesTests.VehicleTests.CommandsTests
         {
             // Arrange
             var vehicleId = Guid.NewGuid();
-            var userName = "John";
-            var appUserId = "user-id-123";
             var expectedResult = true;
+            var userName = "test-user";
+            var appUserId = "user-id-123";
 
-            var user = new AppUserEntity
+            var appUser = new AppUserEntity
             {
                 Id = appUserId,
                 UserName = userName
             };
 
-            _mockUserManager.Setup(x => x.FindByNameAsync(userName))
-                .ReturnsAsync(user);
+            _mockUserManager.Setup(x => x.FindByNameAsync(userName)).ReturnsAsync(appUser);
 
             _mockVehicleRepository.Setup(x => x.DeleteVehicleAsync(vehicleId, appUserId))
                 .ReturnsAsync(expectedResult);
@@ -53,7 +52,7 @@ namespace EMS.TESTS.FeaturesTests.VehicleTests.CommandsTests
 
             // Assert
             Assert.IsTrue(result);
-            _mockUserManager.Verify(x => x.FindByNameAsync(user.UserName), Times.Once);
+            _mockUserManager.Verify(x => x.FindByNameAsync(userName), Times.Once);
             _mockVehicleRepository.Verify(x => x.DeleteVehicleAsync(vehicleId, appUserId), Times.Once);
         }
 
@@ -62,18 +61,17 @@ namespace EMS.TESTS.FeaturesTests.VehicleTests.CommandsTests
         {
             // Arrange
             var vehicleId = Guid.NewGuid();
-            var userName = "John";
-            var appUserId = "user-id-123";
             var expectedResult = false;
+            var userName = "test-user";
+            var appUserId = "user-id-123";
 
-            var user = new AppUserEntity
+            var appUser = new AppUserEntity
             {
                 Id = appUserId,
                 UserName = userName
             };
 
-            _mockUserManager.Setup(x => x.FindByNameAsync(userName))
-                .ReturnsAsync(user);
+            _mockUserManager.Setup(x => x.FindByNameAsync(userName)).ReturnsAsync(appUser);
 
             _mockVehicleRepository.Setup(x => x.DeleteVehicleAsync(vehicleId, appUserId))
                 .ReturnsAsync(expectedResult);
@@ -85,7 +83,7 @@ namespace EMS.TESTS.FeaturesTests.VehicleTests.CommandsTests
 
             // Assert
             Assert.IsFalse(result);
-            _mockUserManager.Verify(x => x.FindByNameAsync(user.UserName), Times.Once);
+            _mockUserManager.Verify(x => x.FindByNameAsync(userName), Times.Once);
             _mockVehicleRepository.Verify(x => x.DeleteVehicleAsync(vehicleId, appUserId), Times.Once);
         }
     }

@@ -28,26 +28,28 @@ namespace EMS.TESTS.FeaturesTests.EmployeeTests.QueriesTests
         {
             // Arrange
             var employeeListId = Guid.NewGuid();
+            var userName = "test-user";
+            var appUserId = "user-id-123";
 
-            var user = new AppUserEntity
+            var appUser = new AppUserEntity
             {
-                Id = "user-id-123",
-                UserName = "test-user"
+                Id = appUserId,
+                UserName = userName
             };
 
             var expectedEmployeeList = new EmployeeListsEntity
             {
                 Id = employeeListId,
                 Name = "EmployeeList",
-                AppUserId = "user-id-123",
+                AppUserId = appUserId,
                 EmployeesEntities = new List<EmployeeEntity> { new EmployeeEntity { Id = Guid.NewGuid(), Name = "Employee" } }
             };
 
-            _mockUserManager.Setup(x => x.FindByNameAsync(user.UserName)).ReturnsAsync(user);
+            _mockUserManager.Setup(x => x.FindByNameAsync(userName)).ReturnsAsync(appUser);
 
-            _mockEmployeeRepository.Setup(x => x.GetEmployeeListByIdAsync(employeeListId, user.Id)).ReturnsAsync(expectedEmployeeList);
+            _mockEmployeeRepository.Setup(x => x.GetEmployeeListByIdAsync(employeeListId, appUser.Id)).ReturnsAsync(expectedEmployeeList);
 
-            var query = new GetEmployeeListByIdQuery(employeeListId, user.UserName);
+            var query = new GetEmployeeListByIdQuery(employeeListId, userName);
 
             // Act
             var result = await _handler.Handle(query, CancellationToken.None);
@@ -58,8 +60,8 @@ namespace EMS.TESTS.FeaturesTests.EmployeeTests.QueriesTests
             Assert.AreEqual(expectedEmployeeList.Name, result.Value.Name);
             Assert.AreEqual(1, result.Value.Employees.Count);
             Assert.AreEqual(expectedEmployeeList.EmployeesEntities.Single().Id, result.Value.Employees.Single().Id);
-            _mockUserManager.Verify(x => x.FindByNameAsync(user.UserName), Times.Once);
-            _mockEmployeeRepository.Verify(x => x.GetEmployeeListByIdAsync(employeeListId, user.Id), Times.Once);
+            _mockUserManager.Verify(x => x.FindByNameAsync(appUser.UserName), Times.Once);
+            _mockEmployeeRepository.Verify(x => x.GetEmployeeListByIdAsync(employeeListId, appUser.Id), Times.Once);
         }
 
         [TestMethod]
@@ -88,18 +90,20 @@ namespace EMS.TESTS.FeaturesTests.EmployeeTests.QueriesTests
         {
             // Arrange
             var employeeListId = Guid.NewGuid();
+            var userName = "test-user";
+            var appUserId = "user-id-123";
 
-            var user = new AppUserEntity
+            var appUser = new AppUserEntity
             {
-                Id = "user-id-123",
-                UserName = "test-user"
+                Id = appUserId,
+                UserName = userName
             };
 
-            _mockUserManager.Setup(x => x.FindByNameAsync(user.UserName)).ReturnsAsync(user);
+            _mockUserManager.Setup(x => x.FindByNameAsync(userName)).ReturnsAsync(appUser);
 
-            _mockEmployeeRepository.Setup(x => x.GetEmployeeListByIdAsync(employeeListId, user.Id)).ReturnsAsync((EmployeeListsEntity)null);
+            _mockEmployeeRepository.Setup(x => x.GetEmployeeListByIdAsync(employeeListId, appUser.Id)).ReturnsAsync((EmployeeListsEntity)null);
 
-            var query = new GetEmployeeListByIdQuery(employeeListId, user.UserName);
+            var query = new GetEmployeeListByIdQuery(employeeListId, userName);
 
             // Act
             var result = await _handler.Handle(query, CancellationToken.None);
@@ -107,8 +111,8 @@ namespace EMS.TESTS.FeaturesTests.EmployeeTests.QueriesTests
             // Assert
             Assert.IsFalse(result.IsSuccess);
             Assert.AreEqual("Employee list not found.", result.Error);
-            _mockUserManager.Verify(x => x.FindByNameAsync(user.UserName), Times.Once);
-            _mockEmployeeRepository.Verify(x => x.GetEmployeeListByIdAsync(employeeListId, user.Id), Times.Once);
+            _mockUserManager.Verify(x => x.FindByNameAsync(userName), Times.Once);
+            _mockEmployeeRepository.Verify(x => x.GetEmployeeListByIdAsync(employeeListId, appUserId), Times.Once);
         }
     }
 }

@@ -31,18 +31,17 @@ namespace EMS.TESTS.FeaturesTests.LocalTests.CommandsTests
         {
             // Arrange
             var localId = Guid.NewGuid();
+            var expectedResult = true;
             var userName = "test-user";
             var appUserId = "user-id-123";
-            var expectedResult = true;
 
-            var user = new AppUserEntity
+            var appUser = new AppUserEntity
             {
                 Id = appUserId,
                 UserName = userName
             };
 
-            _mockUserManager.Setup(x => x.FindByNameAsync(userName))
-             .ReturnsAsync(user);
+            _mockUserManager.Setup(x => x.FindByNameAsync(userName)).ReturnsAsync(appUser);
 
             _mockLocalRepository.Setup(x => x.DeleteLocalAsync(localId, appUserId))
                 .ReturnsAsync(expectedResult);
@@ -62,18 +61,17 @@ namespace EMS.TESTS.FeaturesTests.LocalTests.CommandsTests
         {
             // Arrange
             var localId = Guid.NewGuid();
+            var expectedResult = false;
             var userName = "test-user";
             var appUserId = "user-id-123";
-            var expectedResult = false;
 
-            var user = new AppUserEntity
+            var appUser = new AppUserEntity
             {
                 Id = appUserId,
                 UserName = userName
             };
 
-            _mockUserManager.Setup(x => x.FindByNameAsync(userName))
-               .ReturnsAsync(user);
+            _mockUserManager.Setup(x => x.FindByNameAsync(userName)).ReturnsAsync(appUser);
 
             _mockLocalRepository.Setup(x => x.DeleteLocalAsync(localId, appUserId))
                 .ReturnsAsync(expectedResult);
