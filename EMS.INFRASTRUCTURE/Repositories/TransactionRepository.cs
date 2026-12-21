@@ -21,14 +21,14 @@ namespace EMS.INFRASTRUCTURE.Repositories
             return entity;
         }
 
-        public async Task<TransactionEntity> GetTransactionByIdAsync(Guid id, Guid budgetId)
+        public async Task<TransactionEntity> GetTransactionByIdAsync(Guid transactionId, Guid budgetId)
         {
-            return await dbContext.Transactions.FirstOrDefaultAsync(x => x.Id == id && x.BudgetId == budgetId);
+            return await dbContext.Transactions.FirstOrDefaultAsync(x => x.Id == transactionId && x.BudgetId == budgetId);
         }
 
-        public async Task<IEnumerable<TransactionEntity>> GetTransactionsByBudgetIdAsync(Guid id, string searchTerm, List<CategoryType> category, DateTime? dateFrom, DateTime? dateTo, decimal? amountFrom, decimal? amountTo, string sortOrder)
+        public async Task<IEnumerable<TransactionEntity>> GetTransactionsByBudgetIdAsync(Guid budgetId, string searchTerm, List<CategoryType> category, DateTime? dateFrom, DateTime? dateTo, decimal? amountFrom, decimal? amountTo, string sortOrder)
         {
-            var query = dbContext.Transactions.Where(x => x.BudgetId == id);
+            var query = dbContext.Transactions.Where(x => x.BudgetId == budgetId);
 
             if (!string.IsNullOrWhiteSpace(searchTerm))
             {

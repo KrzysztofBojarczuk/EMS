@@ -46,8 +46,7 @@ namespace EMS.TESTS.FeaturesTests.EmployeeTests.QueriesTests
 
             var paginatedList = new PaginatedList<EmployeeEntity>(expectedEmployees, expectedEmployees.Count(), pageNumber, pageSize);
 
-            _mockUserManager.Setup(x => x.FindByNameAsync(userName))
-                .ReturnsAsync(appUser);
+            _mockUserManager.Setup(x => x.FindByNameAsync(userName)).ReturnsAsync(appUser);
 
             _mockEmployeeRepository.Setup(x => x.GetUserEmployeesAsync(appUserId, pageNumber, pageSize, null, null))
                 .ReturnsAsync(paginatedList);
@@ -89,8 +88,7 @@ namespace EMS.TESTS.FeaturesTests.EmployeeTests.QueriesTests
 
             var paginatedList = new PaginatedList<EmployeeEntity>(expectedEmployees, expectedEmployees.Count(), pageNumber, pageSize);
 
-            _mockUserManager.Setup(x => x.FindByNameAsync(userName))
-                .ReturnsAsync(appUser);
+            _mockUserManager.Setup(x => x.FindByNameAsync(userName)).ReturnsAsync(appUser);
 
             _mockEmployeeRepository.Setup(x => x.GetUserEmployeesAsync(appUserId, pageNumber, pageSize, searchTerm, null))
                 .ReturnsAsync(paginatedList);
@@ -127,8 +125,7 @@ namespace EMS.TESTS.FeaturesTests.EmployeeTests.QueriesTests
             var paginatedList = new PaginatedList<EmployeeEntity>(new List<EmployeeEntity>(), 0, pageNumber, pageSize);
 
 
-            _mockUserManager.Setup(x => x.FindByNameAsync(userName))
-                .ReturnsAsync(appUser);
+            _mockUserManager.Setup(x => x.FindByNameAsync(userName)).ReturnsAsync(appUser);
 
             _mockEmployeeRepository.Setup(x => x.GetUserEmployeesAsync(appUserId, pageNumber, pageSize, searchTerm, null))
                 .ReturnsAsync(paginatedList);
@@ -171,8 +168,7 @@ namespace EMS.TESTS.FeaturesTests.EmployeeTests.QueriesTests
 
             var paginatedList = new PaginatedList<EmployeeEntity>(expectedEmployees, expectedEmployees.Count(), pageNumber, pageSize);
 
-            _mockUserManager.Setup(x => x.FindByNameAsync(userName))
-                .ReturnsAsync(appUser);
+            _mockUserManager.Setup(x => x.FindByNameAsync(userName)).ReturnsAsync(appUser);
 
             _mockEmployeeRepository.Setup(x => x.GetUserEmployeesAsync(appUserId, pageNumber, pageSize, null, sortOrder))
                 .ReturnsAsync(paginatedList);
@@ -215,9 +211,7 @@ namespace EMS.TESTS.FeaturesTests.EmployeeTests.QueriesTests
 
             var paginatedList = new PaginatedList<EmployeeEntity>(expectedEmployees, expectedEmployees.Count(), pageNumber, pageSize);
 
-
-            _mockUserManager.Setup(x => x.FindByNameAsync(userName))
-                .ReturnsAsync(appUser);
+            _mockUserManager.Setup(x => x.FindByNameAsync(userName)).ReturnsAsync(appUser);
 
             _mockEmployeeRepository.Setup(x => x.GetUserEmployeesAsync(appUserId, pageNumber, pageSize, null, sortOrder))
                 .ReturnsAsync(paginatedList);
@@ -260,9 +254,7 @@ namespace EMS.TESTS.FeaturesTests.EmployeeTests.QueriesTests
 
             var paginatedList = new PaginatedList<EmployeeEntity>(expectedEmployees, expectedEmployees.Count(), pageNumber, pageSize);
 
-
-            _mockUserManager.Setup(x => x.FindByNameAsync(userName))
-                .ReturnsAsync(appUser);
+            _mockUserManager.Setup(x => x.FindByNameAsync(userName)).ReturnsAsync(appUser);
 
             _mockEmployeeRepository.Setup(x => x.GetUserEmployeesAsync(appUserId, pageNumber, pageSize, null, sortOrder))
                 .ReturnsAsync(paginatedList);
@@ -305,9 +297,7 @@ namespace EMS.TESTS.FeaturesTests.EmployeeTests.QueriesTests
 
             var paginatedList = new PaginatedList<EmployeeEntity>(expectedEmployees, expectedEmployees.Count(), pageNumber, pageSize);
 
-
-            _mockUserManager.Setup(x => x.FindByNameAsync(userName))
-                .ReturnsAsync(appUser);
+            _mockUserManager.Setup(x => x.FindByNameAsync(userName)).ReturnsAsync(appUser);
 
             _mockEmployeeRepository.Setup(x => x.GetUserEmployeesAsync(appUserId, pageNumber, pageSize, null, sortOrder))
                 .ReturnsAsync(paginatedList);
@@ -350,9 +340,7 @@ namespace EMS.TESTS.FeaturesTests.EmployeeTests.QueriesTests
 
             var paginatedList = new PaginatedList<EmployeeEntity>(expectedEmployees, expectedEmployees.Count(), pageNumber, pageSize);
 
-
-            _mockUserManager.Setup(x => x.FindByNameAsync(userName))
-                .ReturnsAsync(appUser);
+            _mockUserManager.Setup(x => x.FindByNameAsync(userName)).ReturnsAsync(appUser);
 
             _mockEmployeeRepository.Setup(x => x.GetUserEmployeesAsync(appUserId, pageNumber, pageSize, null, sortOrder))
                 .ReturnsAsync(paginatedList);
@@ -395,9 +383,7 @@ namespace EMS.TESTS.FeaturesTests.EmployeeTests.QueriesTests
 
             var paginatedList = new PaginatedList<EmployeeEntity>(expectedEmployees, expectedEmployees.Count(), pageNumber, pageSize);
 
-
-            _mockUserManager.Setup(x => x.FindByNameAsync(userName))
-                .ReturnsAsync(appUser);
+            _mockUserManager.Setup(x => x.FindByNameAsync(userName)).ReturnsAsync(appUser);
 
             _mockEmployeeRepository.Setup(x => x.GetUserEmployeesAsync(appUserId, pageNumber, pageSize, null, sortOrder))
                 .ReturnsAsync(paginatedList);
@@ -440,9 +426,7 @@ namespace EMS.TESTS.FeaturesTests.EmployeeTests.QueriesTests
 
             var paginatedList = new PaginatedList<EmployeeEntity>(expectedEmployees, expectedEmployees.Count(), pageNumber, pageSize);
 
-
-            _mockUserManager.Setup(x => x.FindByNameAsync(userName))
-                .ReturnsAsync(appUser);
+            _mockUserManager.Setup(x => x.FindByNameAsync(userName)).ReturnsAsync(appUser);
 
             _mockEmployeeRepository.Setup(x => x.GetUserEmployeesAsync(appUserId, pageNumber, pageSize, null, sortOrder))
                 .ReturnsAsync(paginatedList);
@@ -485,8 +469,7 @@ namespace EMS.TESTS.FeaturesTests.EmployeeTests.QueriesTests
 
             var paginatedList = new PaginatedList<EmployeeEntity>(expectedEmployees, expectedEmployees.Count(), pageNumber, pageSize);
 
-            _mockUserManager.Setup(x => x.FindByNameAsync(userName))
-                .ReturnsAsync(appUser);
+            _mockUserManager.Setup(x => x.FindByNameAsync(userName)).ReturnsAsync(appUser);
 
             _mockEmployeeRepository.Setup(x => x.GetUserEmployeesAsync(appUserId, pageNumber, pageSize, null, sortOrder))
                 .ReturnsAsync(paginatedList);
@@ -529,8 +512,7 @@ namespace EMS.TESTS.FeaturesTests.EmployeeTests.QueriesTests
 
             var paginatedList = new PaginatedList<EmployeeEntity>(expectedEmployees, expectedEmployees.Count(), pageNumber, pageSize);
 
-            _mockUserManager.Setup(x => x.FindByNameAsync(userName))
-                .ReturnsAsync(appUser);
+            _mockUserManager.Setup(x => x.FindByNameAsync(userName)).ReturnsAsync(appUser);
 
             _mockEmployeeRepository.Setup(x => x.GetUserEmployeesAsync(appUserId, pageNumber, pageSize, null, sortOrder))
                 .ReturnsAsync(paginatedList);

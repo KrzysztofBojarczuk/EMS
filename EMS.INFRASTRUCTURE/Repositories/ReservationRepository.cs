@@ -20,9 +20,9 @@ namespace EMS.INFRASTRUCTURE.Repositories
             return entity;
         }
 
-        public async Task<ReservationEntity> GetReservationByIdAsync(Guid id)
+        public async Task<ReservationEntity> GetReservationByIdAsync(Guid reservationId, string appUserId)
         {
-            return await dbContext.Reservations.FirstOrDefaultAsync(x => x.Id == id);
+            return await dbContext.Reservations.FirstOrDefaultAsync(x => x.Id == reservationId && x.AppUserId == appUserId);
         }
 
         public async Task<PaginatedList<ReservationEntity>> GetUserReservationsAsync(string appUserId, int pageNumber, int pageSize, string searchTerm, string sortOrder)

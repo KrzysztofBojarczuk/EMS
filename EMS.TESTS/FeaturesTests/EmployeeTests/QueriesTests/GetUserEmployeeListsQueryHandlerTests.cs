@@ -69,8 +69,7 @@ namespace EMS.TESTS.FeaturesTests.EmployeeTests.QueriesTests
                 }
             };
 
-            _mockUserManager.Setup(x => x.FindByNameAsync(userName))
-                .ReturnsAsync(appUser);
+            _mockUserManager.Setup(x => x.FindByNameAsync(userName)).ReturnsAsync(appUser);
 
             _mockEmployeeRepository.Setup(x => x.GetUserEmployeeListsAsync(appUserId, null))
                 .ReturnsAsync(expectedEmployeeLists);
@@ -128,8 +127,7 @@ namespace EMS.TESTS.FeaturesTests.EmployeeTests.QueriesTests
                 }
             };
 
-            _mockUserManager.Setup(x => x.FindByNameAsync(userName))
-                .ReturnsAsync(appUser);
+            _mockUserManager.Setup(x => x.FindByNameAsync(userName)).ReturnsAsync(appUser);
 
             _mockEmployeeRepository.Setup(x => x.GetUserEmployeeListsAsync(appUserId, searchTerm))
                 .ReturnsAsync(expectedEmployeeLists);
@@ -160,8 +158,7 @@ namespace EMS.TESTS.FeaturesTests.EmployeeTests.QueriesTests
                 UserName = userName
             };
 
-            _mockUserManager.Setup(x => x.FindByNameAsync(userName))
-                .ReturnsAsync(appUser);
+            _mockUserManager.Setup(x => x.FindByNameAsync(userName)).ReturnsAsync(appUser);
 
             _mockEmployeeRepository.Setup(x => x.GetUserEmployeeListsAsync(appUserId, searchTerm))
                 .ReturnsAsync(new List<EmployeeListsEntity>());

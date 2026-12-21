@@ -58,6 +58,7 @@ namespace EMS.API.Controllers
         [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(EmployeeGetDto))]
         [ProducesResponseType(StatusCodes.Status401Unauthorized)]
         [ProducesResponseType(StatusCodes.Status403Forbidden)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
         public async Task<IActionResult> GetEmployeeById([FromRoute] Guid employeeId)
         {
             var userName = User.GetUsername();
@@ -72,6 +73,7 @@ namespace EMS.API.Controllers
         [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(EmployeeListsGetDto))]
         [ProducesResponseType(StatusCodes.Status401Unauthorized)]
         [ProducesResponseType(StatusCodes.Status403Forbidden)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
         public async Task<IActionResult> GetEmployeeListById([FromRoute] Guid employeeListId)
         {
             var userName = User.GetUsername();

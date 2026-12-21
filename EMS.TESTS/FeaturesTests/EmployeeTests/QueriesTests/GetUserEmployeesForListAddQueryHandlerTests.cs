@@ -42,8 +42,7 @@ namespace EMS.TESTS.Features.EmployeeTests.QueriesTests
                 new EmployeeEntity { Id = Guid.NewGuid(), Name = "Employee 3", Email = "employee3@example.com", Phone = "123-456-789", Salary = 5000, DateOfBirth = new DateTime(1992, 1, 1), EmploymentDate = new DateTime(2022, 3, 3), MedicalCheckValidUntil = new DateTime(2025, 3, 3) }
             };
 
-            _mockUserManager.Setup(x => x.FindByNameAsync(userName))
-                .ReturnsAsync(appUser);
+            _mockUserManager.Setup(x => x.FindByNameAsync(userName)).ReturnsAsync(appUser);
 
             _mockEmployeeRepository.Setup(x => x.GetUserEmployeesForListAddAsync(appUserId, null))
                 .ReturnsAsync(expectedEmployees);
@@ -80,8 +79,7 @@ namespace EMS.TESTS.Features.EmployeeTests.QueriesTests
                 new EmployeeEntity { Id = Guid.NewGuid(), Name = "Employee 2 Test", Email = "employee2@example.com", Phone = "123-456-789", Salary = 5000, DateOfBirth = new DateTime(1991, 1, 1), EmploymentDate = new DateTime(2022, 2, 2), MedicalCheckValidUntil = new DateTime(2025, 2, 2) }
             };
 
-            _mockUserManager.Setup(x => x.FindByNameAsync(userName))
-                .ReturnsAsync(appUser);
+            _mockUserManager.Setup(x => x.FindByNameAsync(userName)).ReturnsAsync(appUser);
 
             _mockEmployeeRepository.Setup(x => x.GetUserEmployeesForListAddAsync(appUserId, searchTerm))
                 .ReturnsAsync(expectedEmployees);
@@ -112,8 +110,7 @@ namespace EMS.TESTS.Features.EmployeeTests.QueriesTests
                 UserName = userName
             };
 
-            _mockUserManager.Setup(x => x.FindByNameAsync(userName))
-                .ReturnsAsync(appUser);
+            _mockUserManager.Setup(x => x.FindByNameAsync(userName)).ReturnsAsync(appUser);
 
             _mockEmployeeRepository.Setup(x => x.GetUserEmployeesForListAddAsync(appUserId, searchTerm))
                 .ReturnsAsync(new List<EmployeeEntity>());

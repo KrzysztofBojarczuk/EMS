@@ -48,6 +48,21 @@ namespace EMS.API.Controllers
             return Ok(reservationGet);
         }
 
+        [HttpGet("{reservationId}")]
+        [Authorize(Roles = "User")]
+        [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(ReservationGetDto))]
+        [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+        [ProducesResponseType(StatusCodes.Status403Forbidden)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        public async Task<IActionResult> GetReservationByIdAsync([FromRoute] Guid reservationId)
+        {
+            var userName = User.GetUsername();
+
+            var result = await sender.Send(new GetReservationByIdQuery(reservationId, userName));
+
+            return result.IsSuccess ? Ok(result.Value) : NotFound(result.Error);
+        }
+
         [HttpGet]
         [Authorize(Roles = "User")]
         [ProducesResponseType(StatusCodes.Status200OK)]
