@@ -7,8 +7,8 @@ namespace EMS.CORE.Interfaces
     {
         Task<EmployeeEntity> AddEmployeeAsync(EmployeeEntity entity);
         Task<EmployeeListsEntity> AddEmployeeListsAsync(EmployeeListsEntity entity, List<Guid> employeeIds);
-        Task<EmployeeEntity> GetEmployeeByIdAsync(Guid id, string appUserId);
-        Task<EmployeeListsEntity> GetEmployeeListByIdAsync(Guid id, string appUserId);
+        Task<EmployeeEntity> GetEmployeeByIdAsync(Guid employeeId, string appUserId);
+        Task<EmployeeListsEntity> GetEmployeeListByIdAsync(Guid employeeListId, string appUserId);
         Task<PaginatedList<EmployeeEntity>> GetUserEmployeesAsync(string appUserId, int pageNumber, int pageSize, string searchTerm, string sortOrder);
         Task<PaginatedList<EmployeeEntity>> GetAllEmployeesAsync(int pageNumber, int pageSize, string searchTerm, string sortOrder);
         Task<IEnumerable<EmployeeListsEntity>> GetUserEmployeeListsAsync(string appUserId, string searchTerm);

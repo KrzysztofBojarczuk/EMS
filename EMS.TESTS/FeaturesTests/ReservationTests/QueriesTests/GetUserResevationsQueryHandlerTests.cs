@@ -47,8 +47,7 @@ namespace EMS.TESTS.FeaturesTests.ReservationTests.QueriesTests
 
             var paginatedList = new PaginatedList<ReservationEntity>(expectedReservations, expectedReservations.Count(), pageNumber, pageSize);
 
-            _mockUserManager.Setup(x => x.FindByNameAsync(userName))
-                .ReturnsAsync(appUser);
+            _mockUserManager.Setup(x => x.FindByNameAsync(userName)).ReturnsAsync(appUser);
 
             _mockReservationRepository.Setup(x => x.GetUserReservationsAsync(appUserId, pageNumber, pageSize, null, null))
                 .ReturnsAsync(paginatedList);
@@ -91,8 +90,7 @@ namespace EMS.TESTS.FeaturesTests.ReservationTests.QueriesTests
 
             var paginatedList = new PaginatedList<ReservationEntity>(expectedReservations, expectedReservations.Count(), pageNumber, pageSize);
 
-            _mockUserManager.Setup(x => x.FindByNameAsync(userName))
-                .ReturnsAsync(appUser);
+            _mockUserManager.Setup(x => x.FindByNameAsync(userName)).ReturnsAsync(appUser);
 
             _mockReservationRepository.Setup(x => x.GetUserReservationsAsync(appUserId, pageNumber, pageSize, searchTerm, null))
                 .ReturnsAsync(paginatedList);
@@ -128,8 +126,7 @@ namespace EMS.TESTS.FeaturesTests.ReservationTests.QueriesTests
 
             var paginatedList = new PaginatedList<ReservationEntity>(new List<ReservationEntity>(), 0, pageNumber, pageSize);
 
-            _mockUserManager.Setup(x => x.FindByNameAsync(userName))
-                .ReturnsAsync(appUser);
+            _mockUserManager.Setup(x => x.FindByNameAsync(userName)).ReturnsAsync(appUser);
 
             _mockReservationRepository.Setup(x => x.GetUserReservationsAsync(appUserId, pageNumber, pageSize, searchTerm, null))
                 .ReturnsAsync(paginatedList);
@@ -170,8 +167,7 @@ namespace EMS.TESTS.FeaturesTests.ReservationTests.QueriesTests
 
             var paginatedList = new PaginatedList<ReservationEntity>(expectedReservations, expectedReservations.Count(), pageNumber, pageSize);
 
-            _mockUserManager.Setup(x => x.FindByNameAsync(userName))
-                .ReturnsAsync(appUser);
+            _mockUserManager.Setup(x => x.FindByNameAsync(userName)).ReturnsAsync(appUser);
 
             _mockReservationRepository.Setup(x => x.GetUserReservationsAsync(appUserId, pageNumber, pageSize, null, sortOrder))
                 .ReturnsAsync(paginatedList);
@@ -214,8 +210,7 @@ namespace EMS.TESTS.FeaturesTests.ReservationTests.QueriesTests
 
             var paginatedList = new PaginatedList<ReservationEntity>(expectedReservations, expectedReservations.Count(), pageNumber, pageSize);
 
-            _mockUserManager.Setup(x => x.FindByNameAsync(userName))
-                .ReturnsAsync(appUser);
+            _mockUserManager.Setup(x => x.FindByNameAsync(userName)).ReturnsAsync(appUser);
 
             _mockReservationRepository.Setup(x => x.GetUserReservationsAsync(appUserId, pageNumber, pageSize, null, sortOrder))
                 .ReturnsAsync(paginatedList);
@@ -258,8 +253,7 @@ namespace EMS.TESTS.FeaturesTests.ReservationTests.QueriesTests
 
             var paginatedList = new PaginatedList<ReservationEntity>(expectedReservations, expectedReservations.Count(), pageNumber, pageSize);
 
-            _mockUserManager.Setup(x => x.FindByNameAsync(userName))
-                .ReturnsAsync(appUser);
+            _mockUserManager.Setup(x => x.FindByNameAsync(userName)).ReturnsAsync(appUser);
 
             _mockReservationRepository.Setup(x => x.GetUserReservationsAsync(appUserId, pageNumber, pageSize, null, sortOrder))
                 .ReturnsAsync(paginatedList);
@@ -302,8 +296,7 @@ namespace EMS.TESTS.FeaturesTests.ReservationTests.QueriesTests
 
             var paginatedList = new PaginatedList<ReservationEntity>(expectedReservations, expectedReservations.Count(), pageNumber, pageSize);
 
-            _mockUserManager.Setup(x => x.FindByNameAsync(userName))
-                .ReturnsAsync(appUser);
+            _mockUserManager.Setup(x => x.FindByNameAsync(userName)).ReturnsAsync(appUser);
 
             _mockReservationRepository.Setup(x => x.GetUserReservationsAsync(appUserId, pageNumber, pageSize, null, sortOrder))
                 .ReturnsAsync(paginatedList);
@@ -346,8 +339,7 @@ namespace EMS.TESTS.FeaturesTests.ReservationTests.QueriesTests
 
             var paginatedList = new PaginatedList<ReservationEntity>(expectedReservations, expectedReservations.Count(), pageNumber, pageSize);
 
-            _mockUserManager.Setup(x => x.FindByNameAsync(userName))
-                .ReturnsAsync(appUser);
+            _mockUserManager.Setup(x => x.FindByNameAsync(userName)).ReturnsAsync(appUser);
 
             _mockReservationRepository.Setup(x => x.GetUserReservationsAsync(appUserId, pageNumber, pageSize, null, sortOrder))
                 .ReturnsAsync(paginatedList);

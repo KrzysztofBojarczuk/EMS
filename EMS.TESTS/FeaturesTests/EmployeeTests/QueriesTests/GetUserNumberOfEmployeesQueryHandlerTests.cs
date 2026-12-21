@@ -26,12 +26,17 @@ namespace EMS.TESTS.FeaturesTests.EmployeeTests.QueriesTests
         public async Task Handle_Returns_NumberOfUserEmployees()
         {
             // Arrange
+            var expectedCount = 3;
             var userName = "test-user";
             var appUserId = "user-id-123";
-            var expectedCount = 3;
 
-            _mockUserManager.Setup(x => x.FindByNameAsync(userName))
-                .ReturnsAsync(new AppUserEntity { Id = appUserId });
+            var appUser = new AppUserEntity
+            {
+                Id = appUserId,
+                UserName = userName
+            };
+
+            _mockUserManager.Setup(x => x.FindByNameAsync(userName)).ReturnsAsync(appUser);
 
             _mockEmployeeRepository.Setup(x => x.GetUserNumberOfEmployeesAsync(appUserId))
                 .ReturnsAsync(expectedCount);
@@ -55,8 +60,13 @@ namespace EMS.TESTS.FeaturesTests.EmployeeTests.QueriesTests
             var userName = "test-user";
             var appUserId = "user-id-123";
 
-            _mockUserManager.Setup(x => x.FindByNameAsync(userName))
-                .ReturnsAsync(new AppUserEntity { Id = appUserId });
+            var appUser = new AppUserEntity
+            {
+                Id = appUserId,
+                UserName = userName
+            };
+
+            _mockUserManager.Setup(x => x.FindByNameAsync(userName)).ReturnsAsync(appUser);
 
             _mockEmployeeRepository.Setup(x => x.GetUserNumberOfEmployeesAsync(appUserId))
                 .ReturnsAsync(0);
