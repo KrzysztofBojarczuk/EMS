@@ -57,6 +57,7 @@ namespace EMS.TESTS.RepositoriesTests
         {
             // Arrange
             var localId = Guid.NewGuid();
+            var appUserId = "user-id-123";
 
             var local = new LocalEntity
             {
@@ -65,14 +66,14 @@ namespace EMS.TESTS.RepositoriesTests
                 LocalNumber = 1,
                 Surface = 100.0,
                 NeedsRepair = false,
-                AppUserId = "user-id-123"
+                AppUserId = appUserId
             };
 
             _context.Locals.Add(local);
             await _context.SaveChangesAsync();
 
             // Act
-            var result = await _repository.GetLocalByIdAsync(localId);
+            var result = await _repository.GetLocalByIdAsync(localId, appUserId);
 
             // Assert
             Assert.IsNotNull(result);
@@ -87,8 +88,11 @@ namespace EMS.TESTS.RepositoriesTests
         [TestMethod]
         public async Task GetLocalByIdAsync_When_LocalDoesNotExist_Returns_Null()
         {
+            // Arrange
+            var appUserId = "user-id-123";
+
             // Act
-            var result = await _repository.GetLocalByIdAsync(Guid.NewGuid());
+            var result = await _repository.GetLocalByIdAsync(Guid.NewGuid(), appUserId);
 
             // Assert
             Assert.IsNull(result);
