@@ -17,11 +17,6 @@ namespace EMS.INFRASTRUCTURE.Repositories
             return entity;
         }
 
-        public async Task<LocalEntity> GetLocalByIdAsync(Guid id)
-        {
-            return await dbContext.Locals.FirstOrDefaultAsync(x => x.Id == id);
-        }
-
         public async Task<LocalEntity?> GetLocalByIdAsync(Guid localId, string appUserId)
         {
             return await dbContext.Locals.FirstOrDefaultAsync(x => x.Id == localId && x.AppUserId == appUserId);

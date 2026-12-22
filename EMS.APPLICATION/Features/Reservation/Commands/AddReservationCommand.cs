@@ -1,39 +1,63 @@
+using EMS.APPLICATION.Dtos;
 using EMS.CORE.Common;
 using EMS.CORE.Entities;
 using EMS.CORE.Interfaces;
 using EMS.INFRASTRUCTURE.Repositories;
 using MediatR;
+using Microsoft.AspNetCore.Identity;
 
 namespace EMS.APPLICATION.Features.Reservation.Commands
 {
-    public record AddReservationCommand(ReservationEntity reservation) : IRequest<Result<ReservationEntity>>;
+    public record AddReservationCommand(ReservationCreateDto reservation, string userName) : IRequest<Result<ReservationGetDto>>;
 
-    public class AddReservationCommandHandler(IReservationRepository reservationRepository, ILocalRepository localRepository) : IRequestHandler<AddReservationCommand, Result<ReservationEntity>>
+    public class AddReservationCommandHandler(IReservationRepository reservationRepository, ILocalRepository localRepository, UserManager<AppUserEntity> userManager) : IRequestHandler<AddReservationCommand, Result<ReservationGetDto>>
     {
-        public async Task<Result<ReservationEntity>> Handle(AddReservationCommand request, CancellationToken cancellationToken)
+        public async Task<Result<ReservationGetDto>> Handle(AddReservationCommand request, CancellationToken cancellationToken)
         {
-            var local = await localRepository.GetLocalByIdAsync(request.reservation.LocalId);
+            var appUser = await userManager.FindByNameAsync(request.userName);
+
+            if (appUser == null)
+            {
+                return Result<ReservationGetDto>.Failure("User not found.");
+            }
+
+            var reservation = new ReservationEntity
+            {
+                Description = request.reservation.Description,
+                CheckInDate = request.reservation.CheckInDate,
+                CheckOutDate = request.reservation.CheckOutDate,
+                LocalId = request.reservation.LocalId,
+                AppUserId = appUser.Id
+            };
+
+            var local = await localRepository.GetLocalByIdAsync(reservation.LocalId, appUser.Id);
 
             if (local == null)
             {
-                return Result<ReservationEntity>.Failure("Local not found.");
+                return Result<ReservationGetDto>.Failure("Local not found.");
             }
 
             if (local.NeedsRepair)
             {
-                return Result<ReservationEntity>.Failure("Local is under repair.");
+                return Result<ReservationGetDto>.Failure("Local is under repair.");
             }
 
-            var isBusy = await reservationRepository.IsLocalBusyAsync(request.reservation.LocalId, request.reservation.CheckInDate.ToLocalTime(), request.reservation.CheckOutDate.ToLocalTime());
+            var isBusy = await reservationRepository.IsLocalBusyAsync(reservation.LocalId, reservation.CheckInDate.ToLocalTime(), reservation.CheckOutDate.ToLocalTime());
 
             if (isBusy)
             {
-                return Result<ReservationEntity>.Failure("Local is already reserved in the given time period.");
+                return Result<ReservationGetDto>.Failure("Local is already reserved in the given time period.");
             }
 
-            var savedReservation = await reservationRepository.AddReservationAsync(request.reservation);
+            var savedReservation = await reservationRepository.AddReservationAsync(reservation);
 
-            return Result<ReservationEntity>.Success(savedReservation);
+            return Result<ReservationGetDto>.Success(new ReservationGetDto
+            {
+                Id = savedReservation.Id,
+                Description = savedReservation.Description,
+                CheckInDate = savedReservation.CheckInDate,
+                CheckOutDate = savedReservation.CheckOutDate
+            });
         }
     }
 }

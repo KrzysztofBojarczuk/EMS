@@ -1,26 +1,24 @@
-using AutoMapper;
 using EMS.APPLICATION.Dtos;
 using EMS.APPLICATION.Extensions;
 using EMS.APPLICATION.Features.Reservation.Commands;
 using EMS.APPLICATION.Features.Reservation.Queries;
-using EMS.CORE.Entities;
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 
 namespace EMS.API.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    public class ReservationController(ISender sender, UserManager<AppUserEntity> userManager, IMapper mapper) : ControllerBase
+    public class ReservationController(ISender sender) : ControllerBase
     {
         [HttpPost]
         [Authorize(Roles = "User")]
-        [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(ReservationGetDto))]
+        [ProducesResponseType(StatusCodes.Status201Created, Type = typeof(ReservationGetDto))]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
         [ProducesResponseType(StatusCodes.Status401Unauthorized)]
         [ProducesResponseType(StatusCodes.Status403Forbidden)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
         public async Task<IActionResult> AddReservationAsync([FromBody] ReservationCreateDto reservationDto)
         {
             if (!ModelState.IsValid)
@@ -28,24 +26,11 @@ namespace EMS.API.Controllers
                 return BadRequest(ModelState);
             }
 
-            var username = User.GetUsername();
+            var userName = User.GetUsername();
 
-            var appUser = await userManager.FindByNameAsync(username);
+            var result = await sender.Send(new AddReservationCommand(reservationDto, userName));
 
-            var reservationEntity = mapper.Map<ReservationEntity>(reservationDto);
-
-            reservationEntity.AppUserId = appUser.Id;
-
-            var result = await sender.Send(new AddReservationCommand(reservationEntity));
-
-            if (result.IsFailure)
-            {
-                return BadRequest(result.Error);
-            }
-
-            var reservationGet = mapper.Map<ReservationGetDto>(result.Value);
-
-            return Ok(reservationGet);
+            return result.IsSuccess ? CreatedAtAction(actionName: nameof(GetReservationById), new { reservationId = result.Value.Id }, value: result.Value) : NotFound(result.Error);
         }
 
         [HttpGet("{reservationId}")]
@@ -54,7 +39,7 @@ namespace EMS.API.Controllers
         [ProducesResponseType(StatusCodes.Status401Unauthorized)]
         [ProducesResponseType(StatusCodes.Status403Forbidden)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
-        public async Task<IActionResult> GetReservationByIdAsync([FromRoute] Guid reservationId)
+        public async Task<IActionResult> GetReservationById([FromRoute] Guid reservationId)
         {
             var userName = User.GetUsername();
 
