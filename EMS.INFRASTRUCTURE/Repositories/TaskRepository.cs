@@ -131,7 +131,7 @@ namespace EMS.INFRASTRUCTURE.Repositories
 
         public async Task<TaskEntity> UpdateTaskAsync(Guid id, string appUserId, TaskEntity entity, List<Guid> employeeListIds, List<Guid> vehicleIds)
         {
-            var task = await dbContext.Tasks.Include(x => x.EmployeeListsEntities).Include(x => x.VehicleEntities).FirstOrDefaultAsync(x => x.Id == id && x.AppUserId == appUserId);
+            var task = await dbContext.Tasks.Include(x => x.AddressEntity).Include(x => x.EmployeeListsEntities).Include(x => x.VehicleEntities).FirstOrDefaultAsync(x => x.Id == id && x.AppUserId == appUserId);
 
             if (task is not null)
             {
