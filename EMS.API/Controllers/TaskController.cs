@@ -116,11 +116,9 @@ namespace EMS.API.Controllers
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         public async Task<IActionResult> UpdateTaskStatusAsync([FromRoute] Guid taskId, [FromBody] StatusOfTask newStatus)
         {
-            var username = User.GetUsername();
+            var userName = User.GetUsername();
 
-            var appUser = await userManager.FindByNameAsync(username);
-
-            var result = await sender.Send(new UpdateTaskStatusCommand(taskId, appUser.Id, newStatus));
+            var result = await sender.Send(new UpdateTaskStatusCommand(taskId, userName, newStatus));
 
             return result ? Ok(result) : NotFound(result);
         }
