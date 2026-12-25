@@ -177,7 +177,7 @@ const AdministrationPanel = () => {
       statusOfTask,
       sortOrderTask,
     );
-    setTasks(data.taskGet);
+    setTasks(data.items);
     setTotalTasks(data.totalItems);
   };
 
