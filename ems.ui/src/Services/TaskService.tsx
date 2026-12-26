@@ -1,5 +1,5 @@
 import axios from "axios";
-import { PaginatedTaskResponse, TaskGet, TaskPost } from "../Models/Task";
+import { TaskGet, TaskPost } from "../Models/Task";
 import { StatusOfTask } from "../Enum/StatusOfTask";
 import { PaginatedList } from "../Models/PaginatedList";
 
@@ -16,7 +16,7 @@ export const GetUserTasksService = async (
   searchTerm?: string,
   statusOfTask?: string[],
   sortOrder?: string | null,
-): Promise<PaginatedTaskResponse> => {
+): Promise<PaginatedList<TaskGet>> => {
   const params = new URLSearchParams();
 
   params.append("pageNumber", pageNumber.toString());
@@ -31,7 +31,7 @@ export const GetUserTasksService = async (
 
   if (sortOrder) params.append("sortOrder", sortOrder);
 
-  const response = await axios.get<PaginatedTaskResponse>(
+  const response = await axios.get<PaginatedList<TaskGet>>(
     `${api}Task/User?${params.toString()}`,
   );
   return response.data;

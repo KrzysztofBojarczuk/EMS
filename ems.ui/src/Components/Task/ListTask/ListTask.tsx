@@ -82,7 +82,7 @@ const ListTask = () => {
       statusOfTask,
       sortOrder,
     );
-    setTasks(data.taskGet);
+    setTasks(data.items);
     setTotalTasks(data.totalItems);
   };
 
