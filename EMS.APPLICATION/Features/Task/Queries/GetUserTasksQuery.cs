@@ -19,7 +19,7 @@ namespace EMS.APPLICATION.Features.Task.Queries
 
             if (appUser == null)
             {
-                return Result<PaginatedList<TaskGetDto>>.Failure("User not found.");
+                return Result<PaginatedList<TaskGetDto>>.Failure("User not found.", ErrorType.NotFound);
             }
 
             var result = await taskRepository.GetUserTasksAsync(appUser.Id, request.pageNumber, request.pageSize, request.searchTerm, request.statusOfTask, request.sortOrder);

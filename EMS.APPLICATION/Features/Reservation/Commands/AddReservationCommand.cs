@@ -18,7 +18,7 @@ namespace EMS.APPLICATION.Features.Reservation.Commands
 
             if (appUser == null)
             {
-                return Result<ReservationGetDto>.Failure("User not found.");
+                return Result<ReservationGetDto>.Failure("User not found.", ErrorType.NotFound);
             }
 
             var reservation = new ReservationEntity
@@ -34,19 +34,19 @@ namespace EMS.APPLICATION.Features.Reservation.Commands
 
             if (local == null)
             {
-                return Result<ReservationGetDto>.Failure("Local not found.");
+                return Result<ReservationGetDto>.Failure("Local not found.", ErrorType.NotFound);
             }
 
             if (local.NeedsRepair)
             {
-                return Result<ReservationGetDto>.Failure("Local is under repair.");
+                return Result<ReservationGetDto>.Failure("Local is under repair.", ErrorType.BadRequest);
             }
 
             var isBusy = await reservationRepository.IsLocalBusyAsync(reservation.LocalId, reservation.CheckInDate.ToLocalTime(), reservation.CheckOutDate.ToLocalTime());
 
             if (isBusy)
             {
-                return Result<ReservationGetDto>.Failure("Local is already reserved in the given time period.");
+                return Result<ReservationGetDto>.Failure("Local is already reserved in the given time period.", ErrorType.BadRequest);
             }
 
             var savedReservation = await reservationRepository.AddReservationAsync(reservation);

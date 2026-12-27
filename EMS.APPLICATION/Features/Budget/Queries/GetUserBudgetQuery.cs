@@ -17,14 +17,14 @@ namespace EMS.APPLICATION.Features.Budget.Queries
 
             if (appUser == null)
             {
-                return Result<BudgetGetDto>.Failure("User not found.");
+                return Result<BudgetGetDto>.Failure("User not found.", ErrorType.NotFound);
             }
 
             var result = await budgetRepository.GetUserBudgetAsync(appUser.Id);
 
             if (result == null)
             {
-                return Result<BudgetGetDto>.Failure("Budget not found.");
+                return Result<BudgetGetDto>.Success(null);
             }
 
             return Result<BudgetGetDto>.Success(new BudgetGetDto

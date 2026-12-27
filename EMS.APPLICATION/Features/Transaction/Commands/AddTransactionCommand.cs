@@ -17,7 +17,7 @@ namespace EMS.APPLICATION.Features.Transaction.Commands
 
             if (appUser == null)
             {
-                return Result<TransactionGetDto>.Failure("User not found.");
+                return Result<TransactionGetDto>.Failure("User not found.", ErrorType.NotFound);
             }
 
             var transaction = new TransactionEntity

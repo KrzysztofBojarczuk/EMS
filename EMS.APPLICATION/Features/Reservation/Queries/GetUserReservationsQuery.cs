@@ -18,7 +18,7 @@ namespace EMS.APPLICATION.Features.Reservation.Queries
 
             if (appUser == null)
             {
-                return Result<PaginatedList<ReservationGetDto>>.Failure("User not found.");
+                return Result<PaginatedList<ReservationGetDto>>.Failure("User not found.", ErrorType.NotFound);
             }
 
             var result = await reservationRepository.GetUserReservationsAsync(appUser.Id, request.pageNumber, request.pageSize, request.searchTerm, request.sortOrder);

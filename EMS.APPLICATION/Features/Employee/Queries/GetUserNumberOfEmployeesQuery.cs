@@ -16,7 +16,7 @@ namespace EMS.APPLICATION.Features.Employee.Queries
 
             if (appUser == null)
             {
-                return Result<int>.Failure("User not found.");
+                return Result<int>.Failure("User not found.", ErrorType.NotFound);
             }
 
             var count = await employeeRepository.GetUserNumberOfEmployeesAsync(appUser.Id);

@@ -17,7 +17,7 @@ namespace EMS.APPLICATION.Features.Employee.Queries
 
             if (appUser == null)
             {
-                return Result<IEnumerable<EmployeeGetDto>>.Failure("User not found.");
+                return Result<IEnumerable<EmployeeGetDto>>.Failure("User not found.", ErrorType.NotFound);
             }
 
             var employees = await employeeRepository.GetUserEmployeesForListUpdateAsync(appUser.Id, request.employeeListId, request.searchTerm);

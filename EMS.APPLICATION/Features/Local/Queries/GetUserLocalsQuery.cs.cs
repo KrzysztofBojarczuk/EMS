@@ -18,7 +18,7 @@ namespace EMS.APPLICATION.Features.Local.Queries
 
             if (appUser == null)
             {
-                return Result<PaginatedList<LocalGetDto>>.Failure("User not found.");
+                return Result<PaginatedList<LocalGetDto>>.Failure("User not found.", ErrorType.NotFound);
             }
 
             var result = await localRepository.GetUserLocalsAsync(appUser.Id, request.pageNumber, request.pageSize, request.searchTerm);

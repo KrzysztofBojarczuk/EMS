@@ -83,8 +83,8 @@ namespace EMS.TESTS.FeaturesTests.BudgetTests.QueriesTests
             var result = await _handler.Handle(query, CancellationToken.None);
 
             // Assert
-            Assert.IsTrue(result.IsFailure);
-            Assert.AreEqual("Budget not found.", result.Error);
+            Assert.IsTrue(result.IsSuccess);
+            Assert.AreEqual(null, result.Error);
             _mockBudgetRepository.Verify(x => x.GetUserBudgetAsync(appUserId), Times.Once);
         }
     }

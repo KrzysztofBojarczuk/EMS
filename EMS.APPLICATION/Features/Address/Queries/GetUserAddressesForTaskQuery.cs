@@ -17,7 +17,7 @@ namespace EMS.APPLICATION.Features.Address.Queries
 
             if (appUser == null)
             {
-                return Result<IEnumerable<AddressGetDto>>.Failure("User not found.");
+                return Result<IEnumerable<AddressGetDto>>.Failure("User not found.", ErrorType.NotFound);
             }
 
             var result = await addressRepository.GetUserAddressesForTaskAsync(appUser.Id, request.searchTerm);

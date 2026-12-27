@@ -18,7 +18,7 @@ namespace EMS.APPLICATION.Features.Local.Commands
 
             if (appUser == null)
             {
-                return Result<LocalGetDto>.Failure("User not found.");
+                return Result<LocalGetDto>.Failure("User not found.", ErrorType.NotFound);
             }
 
             var local = new LocalEntity

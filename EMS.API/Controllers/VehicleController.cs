@@ -126,7 +126,7 @@ namespace EMS.API.Controllers
 
             var result = await sender.Send(new UpdateVehicleCommand(vehicleId, userName, vehicleDto));
 
-            return result.IsSuccess ? Ok(result.Value) : BadRequest(result.Error);
+            return result.IsSuccess ? Ok(result.Value) : NotFound(result.Error);
         }
 
         [HttpDelete("{vehicleId}")]

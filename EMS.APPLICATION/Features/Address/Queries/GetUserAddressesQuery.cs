@@ -18,7 +18,7 @@ namespace EMS.APPLICATION.Features.Address.Queries
 
             if (appUser == null)
             {
-                return Result<PaginatedList<AddressGetDto>>.Failure("User not found.");
+                return Result<PaginatedList<AddressGetDto>>.Failure("User not found.", ErrorType.NotFound);
             }
 
             var result = await addressRepository.GetUserAddressesAsync(appUser.Id, request.pageNumber, request.pageSize, request.searchTerm);

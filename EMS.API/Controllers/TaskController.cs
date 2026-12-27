@@ -88,7 +88,7 @@ namespace EMS.API.Controllers
 
             var result = await sender.Send(new UpdateTaskCommand(taskId, userName, updateTaskDto));
 
-            return result.IsSuccess ? Ok(result.Value) : BadRequest(result.Error);
+            return result.IsSuccess ? Ok(result.Value) : NotFound(result.Error);
         }
 
         [HttpPatch("{taskId}/status")]

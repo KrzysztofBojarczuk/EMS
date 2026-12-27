@@ -17,8 +17,7 @@ namespace EMS.APPLICATION.Features.Vehicle.Queries
 
             if (appUser == null)
             {
-                return Result<IEnumerable<VehicleGetDto>>
-                    .Failure("User not found.");
+                return Result<IEnumerable<VehicleGetDto>>.Failure("User not found.", ErrorType.NotFound);
             }
 
             var result = await vehicleRepository.GetUserVehiclesForTaskUpdateAsync(appUser.Id, request.taskId, request.searchTerm);
