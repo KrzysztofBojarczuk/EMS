@@ -17,7 +17,7 @@ namespace EMS.APPLICATION.Features.Employee.Commands
 
             if (appUser == null)
             {
-                return Result<EmployeeGetDto>.Failure("User not found.");
+                return Result<EmployeeGetDto>.Failure("User not found.", ErrorType.NotFound);
             }
 
             var employee = new EmployeeEntity

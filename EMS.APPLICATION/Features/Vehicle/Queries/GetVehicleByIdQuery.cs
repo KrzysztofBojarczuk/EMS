@@ -17,14 +17,14 @@ namespace EMS.APPLICATION.Features.Vehicle.Queries
 
             if (appUser == null)
             {
-                return Result<VehicleGetDto>.Failure("User not found.");
+                return Result<VehicleGetDto>.Failure("User not found.", ErrorType.NotFound);
             }
 
             var result = await vehicleRepository.GetVehicleByIdAsync(request.vehicleId, appUser.Id);
 
             if (result == null)
             {
-                return Result<VehicleGetDto>.Failure("Vehicle not found.");
+                return Result<VehicleGetDto>.Failure("Vehicle not found.", ErrorType.NotFound);
             }
 
             return Result<VehicleGetDto>.Success(new VehicleGetDto

@@ -17,7 +17,7 @@ namespace EMS.APPLICATION.Features.Task.Commands
 
             if (appUser == null)
             {
-                return Result<TaskGetDto>.Failure("User not found.");
+                return Result<TaskGetDto>.Failure("User not found.", ErrorType.NotFound);
             }
 
             var task = new TaskEntity

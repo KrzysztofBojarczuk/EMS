@@ -17,14 +17,14 @@ namespace EMS.APPLICATION.Features.Reservation.Queries
 
             if (appUser == null)
             {
-                return Result<ReservationGetDto>.Failure("User not found.");
+                return Result<ReservationGetDto>.Failure("User not found.", ErrorType.NotFound);
             }
 
             var reservation = await reservationRepository.GetReservationByIdAsync(request.reservationId, appUser.Id);
 
             if (reservation == null)
             {
-                return Result<ReservationGetDto>.Failure("Reservation not found.");
+                return Result<ReservationGetDto>.Failure("Reservation not found.", ErrorType.NotFound);
             }
 
             return Result<ReservationGetDto>.Success(new ReservationGetDto

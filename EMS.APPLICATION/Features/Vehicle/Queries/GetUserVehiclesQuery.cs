@@ -19,7 +19,7 @@ namespace EMS.APPLICATION.Features.Vehicle.Queries
 
             if (appUser == null)
             {
-                return Result<PaginatedList<VehicleGetDto>>.Failure("User not found.");
+                return Result<PaginatedList<VehicleGetDto>>.Failure("User not found.", ErrorType.NotFound);
             }
 
             var result = await vehicleRepository.GetUserVehiclesAsync(appUser.Id, request.pageNumber, request.pageSize, request.searchTerm, request.vehicleType, request.dateFrom, request.dateTo, request.sortOrder);

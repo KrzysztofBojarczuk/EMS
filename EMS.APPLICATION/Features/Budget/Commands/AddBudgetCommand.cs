@@ -17,7 +17,7 @@ namespace EMS.APPLICATION.Features.Budget.Commands
 
             if (appUser == null)
             {
-                return Result<BudgetGetDto>.Failure("User not found.");
+                return Result<BudgetGetDto>.Failure("User not found.", ErrorType.NotFound);
             }
 
             var budget = new BudgetEntity

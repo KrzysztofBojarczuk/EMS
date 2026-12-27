@@ -17,7 +17,7 @@ namespace EMS.APPLICATION.Features.Vehicle.Commands
 
             if (appUser == null)
             {
-                return Result<VehicleGetDto>.Failure("User not found.");
+                return Result<VehicleGetDto>.Failure("User not found.", ErrorType.NotFound);
             }
 
             var vehicle = new VehicleEntity

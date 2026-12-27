@@ -15,7 +15,7 @@ namespace EMS.APPLICATION.Features.Transaction.Queries
 
             if (result == null)
             {
-                return Result<TransactionGetDto>.Failure("Transaction not found.");
+                return Result<TransactionGetDto>.Failure("Transaction not found.", ErrorType.NotFound);
             }
 
             return Result<TransactionGetDto>.Success(new TransactionGetDto

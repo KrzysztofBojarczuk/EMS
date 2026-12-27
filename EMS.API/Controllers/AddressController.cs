@@ -94,7 +94,7 @@ namespace EMS.API.Controllers
 
             var result = await sender.Send(new UpdateAddressCommand(addressId, userName, updateAddressDto));
 
-            return result.IsSuccess ? Ok(result.Value) : BadRequest(result.Error);
+            return result.IsSuccess ? Ok(result.Value) : NotFound(result.Error);
         }
 
         [HttpDelete("{addressId}")]

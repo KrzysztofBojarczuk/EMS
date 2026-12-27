@@ -17,7 +17,7 @@ namespace EMS.APPLICATION.Features.Employee.Commands
 
             if (appUser == null)
             {
-                return Result<EmployeeListsGetDto>.Failure("User not found.");
+                return Result<EmployeeListsGetDto>.Failure("User not found.", ErrorType.NotFound);
             }
 
             var employeeList = new EmployeeListsEntity
@@ -30,7 +30,7 @@ namespace EMS.APPLICATION.Features.Employee.Commands
 
             if (exists)
             {
-                return Result<EmployeeListsGetDto>.Failure("A list with that name already exists.");
+                return Result<EmployeeListsGetDto>.Failure("A list with that name already exists.", ErrorType.BadRequest);
             }
 
             var result = await employeeRepository.AddEmployeeListsAsync(employeeList, request.employeeList.EmployeeIds);

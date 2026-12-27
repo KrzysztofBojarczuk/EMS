@@ -1,3 +1,4 @@
+using EMS.API.Extensions;
 using EMS.APPLICATION.Dtos;
 using EMS.APPLICATION.Extensions;
 using EMS.APPLICATION.Features.Employee.Commands;
@@ -50,7 +51,12 @@ namespace EMS.API.Controllers
 
             var result = await sender.Send(new AddEmployeeListCommand(employeeListsDto, userName));
 
-            return result.IsSuccess ? CreatedAtAction(actionName: nameof(GetEmployeeListById), new { employeeListId = result.Value.Id }, value: result.Value) : NotFound(result.Error);
+            if (result.IsSuccess)
+            {
+                return CreatedAtAction(nameof(GetEmployeeListById), new { employeeListId = result.Value.Id }, result.Value);
+            }
+
+            return ResultToActionResultConverter.Convert(result);
         }
 
         [HttpGet("{employeeId}")]
@@ -227,7 +233,7 @@ namespace EMS.API.Controllers
 
             var result = await sender.Send(new UpdateEmployeeCommand(employeeId, userName, updateEmployeeDto));
 
-            return result.IsSuccess ? Ok(result.Value) : BadRequest(result.Error);
+            return result.IsSuccess ? Ok(result.Value) : NotFound(result.Error);
         }
 
         [HttpPut("EmployeeList/{employeeListId}")]
@@ -247,7 +253,12 @@ namespace EMS.API.Controllers
 
             var result = await sender.Send(new UpdateEmployeeListCommand(employeeListId, userName, employeeListsDto));
 
-            return result.IsSuccess ? Ok(result.Value) : BadRequest(result.Error);
+            if (result.IsSuccess)
+            {
+                Ok(result.Value);
+            }
+
+            return ResultToActionResultConverter.Convert(result);
         }
 
         [HttpDelete("{employeeId}")]

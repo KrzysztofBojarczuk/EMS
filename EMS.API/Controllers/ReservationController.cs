@@ -1,3 +1,4 @@
+using EMS.API.Extensions;
 using EMS.APPLICATION.Dtos;
 using EMS.APPLICATION.Extensions;
 using EMS.APPLICATION.Features.Reservation.Commands;
@@ -30,7 +31,12 @@ namespace EMS.API.Controllers
 
             var result = await sender.Send(new AddReservationCommand(reservationDto, userName));
 
-            return result.IsSuccess ? CreatedAtAction(actionName: nameof(GetReservationById), new { reservationId = result.Value.Id }, value: result.Value) : NotFound(result.Error);
+            if (result.IsSuccess)
+            {
+                return CreatedAtAction(actionName: nameof(GetReservationById), new { reservationId = result.Value.Id }, value: result.Value);
+            }
+
+            return ResultToActionResultConverter.Convert(result);
         }
 
         [HttpGet("{reservationId}")]

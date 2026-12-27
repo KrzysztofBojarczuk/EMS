@@ -30,7 +30,22 @@ namespace EMS.API.Controllers
 
             var result = await sender.Send(new AddBudgetCommand(createDto, userName));
 
-            return result.IsSuccess ? CreatedAtAction(nameof(GetBudgetByIdAsync), new { budgetId = result.Value.Id }, result.Value) : NotFound(result.Error);
+            return result.IsSuccess ? CreatedAtAction(nameof(GetBudgetById), new { budgetId = result.Value.Id }, result.Value) : NotFound(result.Error);
+        }
+
+        [HttpGet("{budgetId}")]
+        [Authorize(Roles = "User")]
+        [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(BudgetGetDto))]
+        [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+        [ProducesResponseType(StatusCodes.Status403Forbidden)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        public async Task<IActionResult> GetBudgetById([FromRoute] Guid budgetId)
+        {
+            var userName = User.GetUsername();
+
+            var result = await sender.Send(new GetBudgetByIdQuery(budgetId, userName));
+
+            return result.IsSuccess ? Ok(result.Value) : NotFound(result.Error);
         }
 
         [HttpGet("User")]
@@ -44,21 +59,6 @@ namespace EMS.API.Controllers
             var userName = User.GetUsername();
 
             var result = await sender.Send(new GetUserBudgetQuery(userName));
-
-            return result.IsSuccess ? Ok(result.Value) : NotFound(result.Error);
-        }
-
-        [HttpGet("{budgetId:guid}")]
-        [Authorize(Roles = "User")]
-        [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(BudgetGetDto))]
-        [ProducesResponseType(StatusCodes.Status401Unauthorized)]
-        [ProducesResponseType(StatusCodes.Status403Forbidden)]
-        [ProducesResponseType(StatusCodes.Status404NotFound)]
-        public async Task<IActionResult> GetBudgetByIdAsync([FromRoute] Guid budgetId)
-        {
-            var userName = User.GetUsername();
-
-            var result = await sender.Send(new GetBudgetByIdQuery(budgetId, userName));
 
             return result.IsSuccess ? Ok(result.Value) : NotFound(result.Error);
         }

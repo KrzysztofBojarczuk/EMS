@@ -17,7 +17,7 @@ namespace EMS.APPLICATION.Features.Address.Commands
 
             if (appUser == null)
             {
-                return Result<AddressGetDto>.Failure("User not found.");
+                return Result<AddressGetDto>.Failure("User not found.", ErrorType.NotFound);
             }
 
             var address = new AddressEntity
