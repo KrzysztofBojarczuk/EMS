@@ -7,11 +7,11 @@ using Microsoft.AspNetCore.Identity;
 
 namespace EMS.APPLICATION.Features.Vehicle.Queries
 {
-    public record GetVehicleByIdQuery(Guid vehicleId, string userName) : IRequest<Result<VehicleGetDto>>;
+    public record GetUserVehicleByIdQuery(Guid vehicleId, string userName) : IRequest<Result<VehicleGetDto>>;
 
-    public class GetVehicleByIdQueryHandler(IVehicleRepository vehicleRepository, UserManager<AppUserEntity> userManager) : IRequestHandler<GetVehicleByIdQuery, Result<VehicleGetDto>>
+    public class GetUserVehicleByIdQueryHandler(IVehicleRepository vehicleRepository, UserManager<AppUserEntity> userManager) : IRequestHandler<GetUserVehicleByIdQuery, Result<VehicleGetDto>>
     {
-        public async Task<Result<VehicleGetDto>> Handle(GetVehicleByIdQuery request, CancellationToken cancellationToken)
+        public async Task<Result<VehicleGetDto>> Handle(GetUserVehicleByIdQuery request, CancellationToken cancellationToken)
         {
             var appUser = await userManager.FindByNameAsync(request.userName);
 
@@ -20,7 +20,7 @@ namespace EMS.APPLICATION.Features.Vehicle.Queries
                 return Result<VehicleGetDto>.Failure("User not found.", ErrorType.NotFound);
             }
 
-            var result = await vehicleRepository.GetVehicleByIdAsync(request.vehicleId, appUser.Id);
+            var result = await vehicleRepository.GetUserVehicleByIdAsync(request.vehicleId, appUser.Id);
 
             if (result == null)
             {

@@ -19,7 +19,7 @@ namespace EMS.INFRASTRUCTURE.Repositories
             return entity;
         }
 
-        public async Task<VehicleEntity> GetVehicleByIdAsync(Guid vehicleId, string appUserId)
+        public async Task<VehicleEntity> GetUserVehicleByIdAsync(Guid vehicleId, string appUserId)
         {
             return await dbContext.Vehicles.FirstOrDefaultAsync(x => x.Id == vehicleId && x.AppUserId == appUserId);
         }

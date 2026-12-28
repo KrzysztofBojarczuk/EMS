@@ -29,7 +29,7 @@ namespace EMS.API.Controllers
 
             var result = await sender.Send(new AddAddressCommand(addressDto, userName));
 
-            return result.IsSuccess ? CreatedAtAction(actionName: nameof(GetAddressById), new { addressId = result.Value.Id }, value: result.Value) : NotFound(result.Error);
+            return result.IsSuccess ? CreatedAtAction(actionName: nameof(GetUserAddressById), new { addressId = result.Value.Id }, value: result.Value) : NotFound(result.Error);
         }
 
         [HttpGet("{addressId}")]
@@ -38,11 +38,11 @@ namespace EMS.API.Controllers
         [ProducesResponseType(StatusCodes.Status401Unauthorized)]
         [ProducesResponseType(StatusCodes.Status403Forbidden)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
-        public async Task<IActionResult> GetAddressById([FromRoute] Guid addressId)
+        public async Task<IActionResult> GetUserAddressById([FromRoute] Guid addressId)
         {
             var userName = User.GetUsername();
 
-            var result = await sender.Send(new GetAddressByIdQuery(addressId, userName));
+            var result = await sender.Send(new GetUserAddressByIdQuery(addressId, userName));
 
             return result.IsSuccess ? Ok(result.Value) : NotFound(result.Error);
         }

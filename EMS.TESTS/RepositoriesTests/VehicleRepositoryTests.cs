@@ -69,7 +69,7 @@ namespace EMS.TESTS.RepositoriesTests
         }
 
         [TestMethod]
-        public async Task GetVehicleByIdAsync_When_VehicleExists_Returns_Vehicle()
+        public async Task GetUserVehicleByIdAsync_When_VehicleExists_Returns_Vehicle()
         {
             // Arrange
             var vehicleId = Guid.NewGuid();
@@ -96,7 +96,7 @@ namespace EMS.TESTS.RepositoriesTests
             await _context.SaveChangesAsync();
 
             // Act
-            var result = await _repository.GetVehicleByIdAsync(vehicleId, userId);
+            var result = await _repository.GetUserVehicleByIdAsync(vehicleId, userId);
 
             // Assert
             Assert.IsNotNull(result);
@@ -122,7 +122,7 @@ namespace EMS.TESTS.RepositoriesTests
             var userId = "user-id-123";
 
             // Act
-            var result = await _repository.GetVehicleByIdAsync(vehicleId, userId);
+            var result = await _repository.GetUserVehicleByIdAsync(vehicleId, userId);
 
             // Assert
             Assert.IsNull(result);

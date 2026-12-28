@@ -31,7 +31,7 @@ namespace EMS.API.Controllers
 
             var result = await sender.Send(new AddEmployeeCommand(employeeDto, userName));
 
-            return result.IsSuccess ? CreatedAtAction(actionName: nameof(GetEmployeeById), new { employeeId = result.Value.Id }, value: result.Value) : NotFound(result.Error);
+            return result.IsSuccess ? CreatedAtAction(actionName: nameof(GetUserEmployeeById), new { employeeId = result.Value.Id }, value: result.Value) : NotFound(result.Error);
         }
 
         [HttpPost("AddEmployeeList")]
@@ -53,7 +53,7 @@ namespace EMS.API.Controllers
 
             if (result.IsSuccess)
             {
-                return CreatedAtAction(nameof(GetEmployeeListById), new { employeeListId = result.Value.Id }, result.Value);
+                return CreatedAtAction(nameof(GetUserEmployeeListById), new { employeeListId = result.Value.Id }, result.Value);
             }
 
             return ResultToActionResultConverter.Convert(result);
@@ -65,11 +65,11 @@ namespace EMS.API.Controllers
         [ProducesResponseType(StatusCodes.Status401Unauthorized)]
         [ProducesResponseType(StatusCodes.Status403Forbidden)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
-        public async Task<IActionResult> GetEmployeeById([FromRoute] Guid employeeId)
+        public async Task<IActionResult> GetUserEmployeeById([FromRoute] Guid employeeId)
         {
             var userName = User.GetUsername();
 
-            var result = await sender.Send(new GetEmployeeByIdQuery(employeeId, userName));
+            var result = await sender.Send(new GetUserEmployeeByIdQuery(employeeId, userName));
 
             return result.IsSuccess ? Ok(result.Value) : NotFound(result.Error);
         }
@@ -80,11 +80,11 @@ namespace EMS.API.Controllers
         [ProducesResponseType(StatusCodes.Status401Unauthorized)]
         [ProducesResponseType(StatusCodes.Status403Forbidden)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
-        public async Task<IActionResult> GetEmployeeListById([FromRoute] Guid employeeListId)
+        public async Task<IActionResult> GetUserEmployeeListById([FromRoute] Guid employeeListId)
         {
             var userName = User.GetUsername();
 
-            var result = await sender.Send(new GetEmployeeListByIdQuery(employeeListId, userName));
+            var result = await sender.Send(new GetUserEmployeeListByIdQuery(employeeListId, userName));
 
             return result.IsSuccess ? Ok(result.Value) : NotFound(result.Error);
         }

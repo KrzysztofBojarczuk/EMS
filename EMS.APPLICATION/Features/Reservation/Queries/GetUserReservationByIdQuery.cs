@@ -7,11 +7,11 @@ using Microsoft.AspNetCore.Identity;
 
 namespace EMS.APPLICATION.Features.Reservation.Queries
 {
-    public record GetReservationByIdQuery(Guid reservationId, string userName) : IRequest<Result<ReservationGetDto>>;
+    public record GetUserReservationByIdQuery(Guid reservationId, string userName) : IRequest<Result<ReservationGetDto>>;
 
-    public class GetReservationByIdQueryHandler(IReservationRepository reservationRepository, UserManager<AppUserEntity> userManager) : IRequestHandler<GetReservationByIdQuery, Result<ReservationGetDto>>
+    public class GetUserReservationByIdQueryHandler(IReservationRepository reservationRepository, UserManager<AppUserEntity> userManager) : IRequestHandler<GetUserReservationByIdQuery, Result<ReservationGetDto>>
     {
-        public async Task<Result<ReservationGetDto>> Handle(GetReservationByIdQuery request, CancellationToken cancellationToken)
+        public async Task<Result<ReservationGetDto>> Handle(GetUserReservationByIdQuery request, CancellationToken cancellationToken)
         {
             var appUser = await userManager.FindByNameAsync(request.userName);
 
@@ -20,7 +20,7 @@ namespace EMS.APPLICATION.Features.Reservation.Queries
                 return Result<ReservationGetDto>.Failure("User not found.", ErrorType.NotFound);
             }
 
-            var reservation = await reservationRepository.GetReservationByIdAsync(request.reservationId, appUser.Id);
+            var reservation = await reservationRepository.GetUserReservationByIdAsync(request.reservationId, appUser.Id);
 
             if (reservation == null)
             {

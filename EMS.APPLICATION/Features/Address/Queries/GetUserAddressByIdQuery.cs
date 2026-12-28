@@ -7,11 +7,11 @@ using Microsoft.AspNetCore.Identity;
 
 namespace EMS.APPLICATION.Features.Address.Queries
 {
-    public record GetAddressByIdQuery(Guid addressId, string userName) : IRequest<Result<AddressGetDto>>;
+    public record GetUserAddressByIdQuery(Guid addressId, string userName) : IRequest<Result<AddressGetDto>>;
 
-    public class GetAddressByIdQueryHandler(IAddressRepository addressRepository, UserManager<AppUserEntity> userManager) : IRequestHandler<GetAddressByIdQuery, Result<AddressGetDto>>
+    public class GetUserAddressByIdQueryHandler(IAddressRepository addressRepository, UserManager<AppUserEntity> userManager) : IRequestHandler<GetUserAddressByIdQuery, Result<AddressGetDto>>
     {
-        public async Task<Result<AddressGetDto>> Handle(GetAddressByIdQuery request, CancellationToken cancellationToken)
+        public async Task<Result<AddressGetDto>> Handle(GetUserAddressByIdQuery request, CancellationToken cancellationToken)
         {
             var appUser = await userManager.FindByNameAsync(request.userName);
 
@@ -20,7 +20,7 @@ namespace EMS.APPLICATION.Features.Address.Queries
                 return Result<AddressGetDto>.Failure("User not found.", ErrorType.NotFound);
             }
 
-            var result = await addressRepository.GetAddressByIdAsync(request.addressId, appUser.Id);
+            var result = await addressRepository.GetUserAddressByIdAsync(request.addressId, appUser.Id);
 
             if (result == null)
             {

@@ -7,11 +7,11 @@ using Microsoft.AspNetCore.Identity;
 
 namespace EMS.APPLICATION.Features.Budget.Queries
 {
-    public record GetBudgetByIdQuery(Guid budgetId, string userName) : IRequest<Result<BudgetGetDto>>;
+    public record GetUserBudgetByIdQuery(Guid budgetId, string userName) : IRequest<Result<BudgetGetDto>>;
 
-    public class GetBudgetByIdQueryHandler(IBudgetRepository budgetRepository, UserManager<AppUserEntity> userManager) : IRequestHandler<GetBudgetByIdQuery, Result<BudgetGetDto>>
+    public class GetUserBudgetByIdQueryHandler(IBudgetRepository budgetRepository, UserManager<AppUserEntity> userManager) : IRequestHandler<GetUserBudgetByIdQuery, Result<BudgetGetDto>>
     {
-        public async Task<Result<BudgetGetDto>> Handle(GetBudgetByIdQuery request, CancellationToken cancellationToken)
+        public async Task<Result<BudgetGetDto>> Handle(GetUserBudgetByIdQuery request, CancellationToken cancellationToken)
         {
             var appUser = await userManager.FindByNameAsync(request.userName);
 
@@ -20,7 +20,7 @@ namespace EMS.APPLICATION.Features.Budget.Queries
                 return Result<BudgetGetDto>.Failure("User not found.", ErrorType.NotFound);
             }
 
-            var result = await budgetRepository.GetBudgetByIdAsync(request.budgetId, appUser.Id);
+            var result = await budgetRepository.GetUserBudgetByIdAsync(request.budgetId, appUser.Id);
 
             if (result == null)
             {

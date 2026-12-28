@@ -29,7 +29,7 @@ namespace EMS.API.Controllers
 
             var result = await sender.Send(new AddLocalCommand(localDto, userName));
 
-            return result.IsSuccess ? CreatedAtAction(actionName: nameof(GetLocalById), new { localId = result.Value.Id }, value: result.Value) : NotFound(result.Error);
+            return result.IsSuccess ? CreatedAtAction(actionName: nameof(GetUserLocalById), new { localId = result.Value.Id }, value: result.Value) : NotFound(result.Error);
         }
 
         [HttpGet("{localId}")]
@@ -38,11 +38,11 @@ namespace EMS.API.Controllers
         [ProducesResponseType(StatusCodes.Status401Unauthorized)]
         [ProducesResponseType(StatusCodes.Status403Forbidden)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
-        public async Task<IActionResult> GetLocalById([FromRoute] Guid localId)
+        public async Task<IActionResult> GetUserLocalById([FromRoute] Guid localId)
         {
             var userName = User.GetUsername();
 
-            var result = await sender.Send(new GetLocalByIdQuery(localId, userName));
+            var result = await sender.Send(new GetUserLocalByIdQuery(localId, userName));
 
             return result.IsSuccess ? Ok(result.Value) : NotFound(result.Error);
         }
