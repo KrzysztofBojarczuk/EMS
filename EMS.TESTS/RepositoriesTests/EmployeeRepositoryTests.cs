@@ -108,7 +108,7 @@ namespace EMS.TESTS.RepositoriesTests
         }
 
         [TestMethod]
-        public async Task GetEmployeeByIdAsync_Returns_Employee()
+        public async Task GetUserEmployeeByIdAsync_Returns_Employee()
         {
             // Arrange
             var employeeId = Guid.NewGuid();
@@ -130,7 +130,7 @@ namespace EMS.TESTS.RepositoriesTests
             await _context.SaveChangesAsync();
 
             // Act
-            var result = await _repository.GetEmployeeByIdAsync(employeeId, "user-id-123");
+            var result = await _repository.GetUserEmployeeByIdAsync(employeeId, "user-id-123");
 
             // Assert
             Assert.IsNotNull(result);
@@ -143,17 +143,17 @@ namespace EMS.TESTS.RepositoriesTests
         }
 
         [TestMethod]
-        public async Task GetEmployeeByIdAsync_When_EmployeeDoesNotExist_Returns_Null()
+        public async Task GetUserEmployeeByIdAsync_When_EmployeeDoesNotExist_Returns_Null()
         {
             // Act
-            var result = await _repository.GetEmployeeByIdAsync(Guid.NewGuid(), "user-id-123");
+            var result = await _repository.GetUserEmployeeByIdAsync(Guid.NewGuid(), "user-id-123");
 
             // Assert
             Assert.IsNull(result);
         }
 
         [TestMethod]
-        public async Task GetEmployeeByIdAsync_When_EmployeeBelongsToAnotherUser_Returns_Null()
+        public async Task GetUserEmployeeByIdAsync_When_EmployeeBelongsToAnotherUser_Returns_Null()
         {
             // Arrange
             var employeeId = Guid.NewGuid();
@@ -168,14 +168,14 @@ namespace EMS.TESTS.RepositoriesTests
             await _context.SaveChangesAsync();
 
             // Act
-            var result = await _repository.GetEmployeeByIdAsync(employeeId, "different-user-id");
+            var result = await _repository.GetUserEmployeeByIdAsync(employeeId, "different-user-id");
 
             // Assert
             Assert.IsNull(result);
         }
 
         [TestMethod]
-        public async Task GetEmployeeListByIdAsync_Returns_EmployeeListWithEmployees()
+        public async Task GetUserEmployeeListByIdAsync_Returns_EmployeeListWithEmployees()
         {
             // Arrange
             var employeeListId = Guid.NewGuid();
@@ -204,7 +204,7 @@ namespace EMS.TESTS.RepositoriesTests
             await _context.SaveChangesAsync();
 
             // Act
-            var result = await _repository.GetEmployeeListByIdAsync(employeeListId, "user-id-123");
+            var result = await _repository.GetUserEmployeeListByIdAsync(employeeListId, "user-id-123");
 
             // Assert
             Assert.IsNotNull(result);
@@ -215,17 +215,17 @@ namespace EMS.TESTS.RepositoriesTests
         }
 
         [TestMethod]
-        public async Task GetEmployeeListByIdAsync_When_ListDoesNotExist_Returns_Null()
+        public async Task GetUserEmployeeListByIdAsync_When_ListDoesNotExist_Returns_Null()
         {
             // Act
-            var result = await _repository.GetEmployeeListByIdAsync(Guid.NewGuid(), "user-id-123");
+            var result = await _repository.GetUserEmployeeListByIdAsync(Guid.NewGuid(), "user-id-123");
 
             // Assert
             Assert.IsNull(result);
         }
 
         [TestMethod]
-        public async Task GetEmployeeListByIdAsync_When_ListBelongsToAnotherUser_Returns_Null()
+        public async Task GetUserEmployeeListByIdAsync_When_ListBelongsToAnotherUser_Returns_Null()
         {
             // Arrange
             var employeeListId = Guid.NewGuid();
@@ -239,7 +239,7 @@ namespace EMS.TESTS.RepositoriesTests
             await _context.SaveChangesAsync();
 
             // Act
-            var result = await _repository.GetEmployeeListByIdAsync(employeeListId, "different-user-id");
+            var result = await _repository.GetUserEmployeeListByIdAsync(employeeListId, "different-user-id");
 
             // Assert
             Assert.IsNull(result);

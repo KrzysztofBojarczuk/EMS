@@ -33,7 +33,7 @@ namespace EMS.API.Controllers
 
             if (result.IsSuccess)
             {
-                return CreatedAtAction(actionName: nameof(GetReservationById), new { reservationId = result.Value.Id }, value: result.Value);
+                return CreatedAtAction(actionName: nameof(GetUserReservationById), new { reservationId = result.Value.Id }, value: result.Value);
             }
 
             return ResultToActionResultConverter.Convert(result);
@@ -45,11 +45,11 @@ namespace EMS.API.Controllers
         [ProducesResponseType(StatusCodes.Status401Unauthorized)]
         [ProducesResponseType(StatusCodes.Status403Forbidden)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
-        public async Task<IActionResult> GetReservationById([FromRoute] Guid reservationId)
+        public async Task<IActionResult> GetUserReservationById([FromRoute] Guid reservationId)
         {
             var userName = User.GetUsername();
 
-            var result = await sender.Send(new GetReservationByIdQuery(reservationId, userName));
+            var result = await sender.Send(new GetUserReservationByIdQuery(reservationId, userName));
 
             return result.IsSuccess ? Ok(result.Value) : NotFound(result.Error);
         }

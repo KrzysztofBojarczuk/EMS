@@ -36,7 +36,7 @@ namespace EMS.INFRASTRUCTURE.Repositories
             return entity;
         }
 
-        public async Task<TaskEntity> GetTaskByIdAsync(Guid taskId, string appUserId)
+        public async Task<TaskEntity> GetUserTaskByIdAsync(Guid taskId, string appUserId)
         {
             return await dbContext.Tasks.Include(x => x.AddressEntity).Include(x => x.EmployeeListsEntities).ThenInclude(x => x.EmployeesEntities).Include(x => x.VehicleEntities).FirstOrDefaultAsync(x => x.Id == taskId && x.AppUserId == appUserId);
         }

@@ -18,7 +18,7 @@ namespace EMS.INFRASTRUCTURE.Repositories
             return entity;
         }
 
-        public async Task<AddressEntity?> GetAddressByIdAsync(Guid addressId, string appUserId)
+        public async Task<AddressEntity> GetUserAddressByIdAsync(Guid addressId, string appUserId)
         {
             return await dbContext.Address.FirstOrDefaultAsync(x => x.Id == addressId && x.AppUserId == appUserId);
         }

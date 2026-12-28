@@ -54,7 +54,7 @@ namespace EMS.TESTS.FeaturesTests.ReservationTests.CommandsTests
 
             _mockUserManager.Setup(x => x.FindByNameAsync(userName)).ReturnsAsync(appUser);
 
-            _mockLocalRepository.Setup(x => x.GetLocalByIdAsync(localId, appUserId))
+            _mockLocalRepository.Setup(x => x.GetUserLocalByIdAsync(localId, appUserId))
                 .ReturnsAsync((LocalEntity)null);
 
             var command = new AddReservationCommand(reservationDto, userName);
@@ -67,7 +67,7 @@ namespace EMS.TESTS.FeaturesTests.ReservationTests.CommandsTests
             Assert.IsFalse(result.IsSuccess);
             Assert.AreEqual(expectedFailureMessage, result.Error);
             _mockUserManager.Verify(x => x.FindByNameAsync(userName), Times.Once);
-            _mockLocalRepository.Verify(x => x.GetLocalByIdAsync(localId, appUserId), Times.Once);
+            _mockLocalRepository.Verify(x => x.GetUserLocalByIdAsync(localId, appUserId), Times.Once);
             _mockReservationRepository.Verify(x => x.IsLocalBusyAsync(It.IsAny<Guid>(), It.IsAny<DateTime>(), It.IsAny<DateTime>()), Times.Never);
             _mockReservationRepository.Verify(x => x.AddReservationAsync(It.IsAny<ReservationEntity>()), Times.Never);
         }
@@ -104,7 +104,7 @@ namespace EMS.TESTS.FeaturesTests.ReservationTests.CommandsTests
 
             _mockUserManager.Setup(x => x.FindByNameAsync(userName)).ReturnsAsync(appUser);
 
-            _mockLocalRepository.Setup(x => x.GetLocalByIdAsync(localId, appUserId)).ReturnsAsync(local);
+            _mockLocalRepository.Setup(x => x.GetUserLocalByIdAsync(localId, appUserId)).ReturnsAsync(local);
 
             var command = new AddReservationCommand(reservationDto, userName);
 
@@ -116,7 +116,7 @@ namespace EMS.TESTS.FeaturesTests.ReservationTests.CommandsTests
             Assert.IsFalse(result.IsSuccess);
             Assert.AreEqual(expectedFailureMessage, result.Error);
             _mockUserManager.Verify(x => x.FindByNameAsync(userName), Times.Once);
-            _mockLocalRepository.Verify(x => x.GetLocalByIdAsync(localId, appUserId), Times.Once);
+            _mockLocalRepository.Verify(x => x.GetUserLocalByIdAsync(localId, appUserId), Times.Once);
             _mockReservationRepository.Verify(x => x.IsLocalBusyAsync(It.IsAny<Guid>(), It.IsAny<DateTime>(), It.IsAny<DateTime>()), Times.Never);
             _mockReservationRepository.Verify(x => x.AddReservationAsync(It.IsAny<ReservationEntity>()), Times.Never);
         }
@@ -153,7 +153,7 @@ namespace EMS.TESTS.FeaturesTests.ReservationTests.CommandsTests
 
             _mockUserManager.Setup(x => x.FindByNameAsync(userName)).ReturnsAsync(appUser);
 
-            _mockLocalRepository.Setup(x => x.GetLocalByIdAsync(localId, appUserId)).ReturnsAsync(local);
+            _mockLocalRepository.Setup(x => x.GetUserLocalByIdAsync(localId, appUserId)).ReturnsAsync(local);
 
             _mockReservationRepository.Setup(x => x.IsLocalBusyAsync(localId, It.IsAny<DateTime>(), It.IsAny<DateTime>()))
                 .ReturnsAsync(true);
@@ -168,7 +168,7 @@ namespace EMS.TESTS.FeaturesTests.ReservationTests.CommandsTests
             Assert.IsFalse(result.IsSuccess);
             Assert.AreEqual(expectedFailureMessage, result.Error);
             _mockUserManager.Verify(x => x.FindByNameAsync(userName), Times.Once);
-            _mockLocalRepository.Verify(x => x.GetLocalByIdAsync(localId, appUserId), Times.Once);
+            _mockLocalRepository.Verify(x => x.GetUserLocalByIdAsync(localId, appUserId), Times.Once);
             _mockReservationRepository.Verify(x => x.IsLocalBusyAsync(localId, It.IsAny<DateTime>(), It.IsAny<DateTime>()), Times.Once);
             _mockReservationRepository.Verify(x => x.AddReservationAsync(It.IsAny<ReservationEntity>()), Times.Never);
         }
@@ -203,7 +203,7 @@ namespace EMS.TESTS.FeaturesTests.ReservationTests.CommandsTests
 
             _mockUserManager.Setup(x => x.FindByNameAsync(userName)).ReturnsAsync(appUser);
 
-            _mockLocalRepository.Setup(x => x.GetLocalByIdAsync(localId, appUserId)).ReturnsAsync(local);
+            _mockLocalRepository.Setup(x => x.GetUserLocalByIdAsync(localId, appUserId)).ReturnsAsync(local);
 
             _mockReservationRepository.Setup(x => x.IsLocalBusyAsync(localId, It.IsAny<DateTime>(), It.IsAny<DateTime>()))
                     .ReturnsAsync(false);
@@ -228,7 +228,7 @@ namespace EMS.TESTS.FeaturesTests.ReservationTests.CommandsTests
             Assert.AreEqual(reservationDto.CheckOutDate, result.Value.CheckOutDate);
             Assert.AreNotEqual(Guid.Empty, result.Value.Id);
             _mockUserManager.Verify(x => x.FindByNameAsync(userName), Times.Once);
-            _mockLocalRepository.Verify(x => x.GetLocalByIdAsync(localId, appUserId), Times.Once);
+            _mockLocalRepository.Verify(x => x.GetUserLocalByIdAsync(localId, appUserId), Times.Once);
             _mockReservationRepository.Verify(x => x.IsLocalBusyAsync(localId, It.IsAny<DateTime>(), It.IsAny<DateTime>()), Times.Once);
             _mockReservationRepository.Verify(x => x.AddReservationAsync(It.Is<ReservationEntity>(savedReservation => savedReservation.AppUserId == "user-id-123")), Times.Once);
         }

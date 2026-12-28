@@ -53,7 +53,7 @@ namespace EMS.TESTS.RepositoriesTests
         }
 
         [TestMethod]
-        public async Task GetReservationByIdAsync_When_ReservationExists_Returns_Reservation()
+        public async Task GetUserReservationByIdAsync_When_ReservationExists_Returns_Reservation()
         {
             // Arrange
             var reservationId = Guid.NewGuid();
@@ -73,7 +73,7 @@ namespace EMS.TESTS.RepositoriesTests
             await _context.SaveChangesAsync();
 
             // Act
-            var result = await _repository.GetReservationByIdAsync(reservationId, userId);
+            var result = await _repository.GetUserReservationByIdAsync(reservationId, userId);
 
             // Assert
             Assert.IsNotNull(result);
@@ -85,14 +85,14 @@ namespace EMS.TESTS.RepositoriesTests
         }
 
         [TestMethod]
-        public async Task GetReservationByIdAsync_When_ReservationDoesNotExist_Returns_Null()
+        public async Task GetUserReservationByIdAsync_When_ReservationDoesNotExist_Returns_Null()
         {
             // Arrange
             var reservationId = Guid.NewGuid();
             var userId = "user-id-123";
 
             // Act
-            var result = await _repository.GetReservationByIdAsync(reservationId, userId);
+            var result = await _repository.GetUserReservationByIdAsync(reservationId, userId);
 
             // Assert
             Assert.IsNull(result);

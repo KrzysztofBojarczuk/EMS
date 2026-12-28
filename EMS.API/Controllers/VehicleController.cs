@@ -33,7 +33,7 @@ namespace EMS.API.Controllers
 
             var result = await sender.Send(new AddVehicleCommand(vehicleDto, userName));
 
-            return result.IsSuccess ? CreatedAtAction(nameof(GetVehicleById), new { vehicleId = result.Value.Id }, result.Value) : NotFound(result.Error);
+            return result.IsSuccess ? CreatedAtAction(nameof(GetUserVehicleById), new { vehicleId = result.Value.Id }, result.Value) : NotFound(result.Error);
         }
 
         [HttpGet("{vehicleId}")]
@@ -42,11 +42,11 @@ namespace EMS.API.Controllers
         [ProducesResponseType(StatusCodes.Status401Unauthorized)]
         [ProducesResponseType(StatusCodes.Status403Forbidden)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
-        public async Task<IActionResult> GetVehicleById(Guid vehicleId)
+        public async Task<IActionResult> GetUserVehicleById(Guid vehicleId)
         {
             var userName = User.GetUsername();
 
-            var result = await sender.Send(new GetVehicleByIdQuery(vehicleId, userName));
+            var result = await sender.Send(new GetUserVehicleByIdQuery(vehicleId, userName));
 
             return result.IsSuccess ? Ok(result.Value) : NotFound(result.Error);
         }

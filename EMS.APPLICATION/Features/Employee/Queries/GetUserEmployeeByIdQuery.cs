@@ -7,11 +7,11 @@ using Microsoft.AspNetCore.Identity;
 
 namespace EMS.APPLICATION.Features.Employee.Queries
 {
-    public record GetEmployeeByIdQuery(Guid employeeId, string userName) : IRequest<Result<EmployeeGetDto>>;
+    public record GetUserEmployeeByIdQuery(Guid employeeId, string userName) : IRequest<Result<EmployeeGetDto>>;
 
-    public class GetEmployeeByIdQueryHandler(IEmployeeRepository employeeRepository, UserManager<AppUserEntity> userManager) : IRequestHandler<GetEmployeeByIdQuery, Result<EmployeeGetDto>>
+    public class GetUserEmployeeByIdQueryHandler(IEmployeeRepository employeeRepository, UserManager<AppUserEntity> userManager) : IRequestHandler<GetUserEmployeeByIdQuery, Result<EmployeeGetDto>>
     {
-        public async Task<Result<EmployeeGetDto>> Handle(GetEmployeeByIdQuery request, CancellationToken cancellationToken)
+        public async Task<Result<EmployeeGetDto>> Handle(GetUserEmployeeByIdQuery request, CancellationToken cancellationToken)
         {
             var appUser = await userManager.FindByNameAsync(request.userName);
 
@@ -20,7 +20,7 @@ namespace EMS.APPLICATION.Features.Employee.Queries
                 return Result<EmployeeGetDto>.Failure("User not found.", ErrorType.NotFound);
             }
 
-            var result = await employeeRepository.GetEmployeeByIdAsync(request.employeeId, appUser.Id);
+            var result = await employeeRepository.GetUserEmployeeByIdAsync(request.employeeId, appUser.Id);
 
             if (result == null)
             {

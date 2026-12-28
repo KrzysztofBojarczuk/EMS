@@ -30,7 +30,7 @@ namespace EMS.APPLICATION.Features.Reservation.Commands
                 AppUserId = appUser.Id
             };
 
-            var local = await localRepository.GetLocalByIdAsync(reservation.LocalId, appUser.Id);
+            var local = await localRepository.GetUserLocalByIdAsync(reservation.LocalId, appUser.Id);
 
             if (local == null)
             {

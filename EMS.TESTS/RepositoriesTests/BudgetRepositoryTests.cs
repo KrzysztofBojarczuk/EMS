@@ -84,7 +84,7 @@ namespace EMS.TESTS.RepositoriesTests
         }
 
         [TestMethod]
-        public async Task GetBudgetByIdAsync_Returns_BudgetOnlyForOwner()
+        public async Task GetUserBudgetByIdAsync_Returns_BudgetOnlyForOwner()
         {
             // Arrange
             var ownerId = "owner-id";
@@ -98,8 +98,8 @@ namespace EMS.TESTS.RepositoriesTests
             await _context.SaveChangesAsync();
 
             // Act
-            var result = await _repository.GetBudgetByIdAsync(budget.Id, ownerId);
-            var resultForOtherUser = await _repository.GetBudgetByIdAsync(budget.Id, "other-user-id");
+            var result = await _repository.GetUserBudgetByIdAsync(budget.Id, ownerId);
+            var resultForOtherUser = await _repository.GetUserBudgetByIdAsync(budget.Id, "other-user-id");
 
             // Assert
             Assert.IsNotNull(result);

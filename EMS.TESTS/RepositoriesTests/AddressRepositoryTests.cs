@@ -54,7 +54,7 @@ namespace EMS.TESTS.RepositoriesTests
         }
 
         [TestMethod]
-        public async Task GetAddressByIdAsync_When_AddressExists_Returns_Address()
+        public async Task GetUserAddressByIdAsync_When_AddressExists_Returns_Address()
         {
             // Arrange
             var addressId = Guid.NewGuid();
@@ -74,7 +74,7 @@ namespace EMS.TESTS.RepositoriesTests
             await _context.SaveChangesAsync();
 
             // Act
-            var result = await _repository.GetAddressByIdAsync(addressId, userId);
+            var result = await _repository.GetUserAddressByIdAsync(addressId, userId);
 
             // Assert
             Assert.IsNotNull(result);
@@ -87,14 +87,14 @@ namespace EMS.TESTS.RepositoriesTests
         }
 
         [TestMethod]
-        public async Task GetAddressByIdAsync_When_AddressDoesNotExist_Returns_Null()
+        public async Task GetUserAddressByIdAsync_When_AddressDoesNotExist_Returns_Null()
         {
             // Arrange
             var addressId = Guid.NewGuid();
             var userId = "user-id-123";
 
             // Act
-            var result = await _repository.GetAddressByIdAsync(addressId, userId);
+            var result = await _repository.GetUserAddressByIdAsync(addressId, userId);
 
             // Assert
             Assert.IsNull(result);

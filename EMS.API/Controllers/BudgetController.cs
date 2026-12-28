@@ -30,7 +30,7 @@ namespace EMS.API.Controllers
 
             var result = await sender.Send(new AddBudgetCommand(createDto, userName));
 
-            return result.IsSuccess ? CreatedAtAction(nameof(GetBudgetById), new { budgetId = result.Value.Id }, result.Value) : NotFound(result.Error);
+            return result.IsSuccess ? CreatedAtAction(nameof(GetUserBudgetById), new { budgetId = result.Value.Id }, result.Value) : NotFound(result.Error);
         }
 
         [HttpGet("{budgetId}")]
@@ -39,11 +39,11 @@ namespace EMS.API.Controllers
         [ProducesResponseType(StatusCodes.Status401Unauthorized)]
         [ProducesResponseType(StatusCodes.Status403Forbidden)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
-        public async Task<IActionResult> GetBudgetById([FromRoute] Guid budgetId)
+        public async Task<IActionResult> GetUserBudgetById([FromRoute] Guid budgetId)
         {
             var userName = User.GetUsername();
 
-            var result = await sender.Send(new GetBudgetByIdQuery(budgetId, userName));
+            var result = await sender.Send(new GetUserBudgetByIdQuery(budgetId, userName));
 
             return result.IsSuccess ? Ok(result.Value) : NotFound(result.Error);
         }

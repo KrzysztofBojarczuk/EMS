@@ -7,11 +7,11 @@ using Microsoft.AspNetCore.Identity;
 
 namespace EMS.APPLICATION.Features.Local.Queries
 {
-    public record GetLocalByIdQuery(Guid localId, string userName) : IRequest<Result<LocalGetDto>>;
+    public record GetUserLocalByIdQuery(Guid localId, string userName) : IRequest<Result<LocalGetDto>>;
 
-    public class GetLocalByIdQueryHandler(ILocalRepository localRepository, UserManager<AppUserEntity> userManager) : IRequestHandler<GetLocalByIdQuery, Result<LocalGetDto>>
+    public class GetUserLocalByIdQueryHandler(ILocalRepository localRepository, UserManager<AppUserEntity> userManager) : IRequestHandler<GetUserLocalByIdQuery, Result<LocalGetDto>>
     {
-        public async Task<Result<LocalGetDto>> Handle(GetLocalByIdQuery request, CancellationToken cancellationToken)
+        public async Task<Result<LocalGetDto>> Handle(GetUserLocalByIdQuery request, CancellationToken cancellationToken)
         {
             var appUser = await userManager.FindByNameAsync(request.userName);
 
@@ -20,7 +20,7 @@ namespace EMS.APPLICATION.Features.Local.Queries
                 return Result<LocalGetDto>.Failure("User not found.", ErrorType.NotFound);
             }
 
-            var local = await localRepository.GetLocalByIdAsync(request.localId, appUser.Id);
+            var local = await localRepository.GetUserLocalByIdAsync(request.localId, appUser.Id);
 
             if (local == null)
             {
