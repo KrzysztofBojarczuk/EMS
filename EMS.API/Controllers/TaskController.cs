@@ -44,6 +44,21 @@ namespace EMS.API.Controllers
             return Ok(taskGet);
         }
 
+        [HttpGet("{taskId}")]
+        [Authorize(Roles = "User")]
+        [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(TaskGetDto))]
+        [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+        [ProducesResponseType(StatusCodes.Status403Forbidden)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        public async Task<IActionResult> GetUserTaskById([FromRoute] Guid taskId)
+        {
+            var userName = User.GetUsername();
+
+            var result = await sender.Send(new GetUserTaskByIdQuery(taskId, userName));
+
+            return result.IsSuccess ? Ok(result.Value) : NotFound(result.Error);
+        }
+
         [HttpGet("User")]
         [Authorize(Roles = "User")]
         [ProducesResponseType(StatusCodes.Status200OK)]
