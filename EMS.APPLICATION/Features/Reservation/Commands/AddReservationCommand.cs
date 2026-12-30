@@ -16,7 +16,7 @@ namespace EMS.APPLICATION.Features.Reservation.Commands
         {
             var appUser = await userManager.FindByNameAsync(request.userName);
 
-            if (appUser == null)
+            if (appUser is null)
             {
                 return Result<ReservationGetDto>.Failure("User not found.", ErrorType.NotFound);
             }
@@ -32,7 +32,7 @@ namespace EMS.APPLICATION.Features.Reservation.Commands
 
             var local = await localRepository.GetUserLocalByIdAsync(reservation.LocalId, appUser.Id);
 
-            if (local == null)
+            if (local is null)
             {
                 return Result<ReservationGetDto>.Failure("Local not found.", ErrorType.NotFound);
             }

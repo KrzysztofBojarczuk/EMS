@@ -13,6 +13,11 @@ namespace EMS.APPLICATION.Features.Vehicle.Commands
         {
             var appUser = await userManager.FindByNameAsync(request.userName);
 
+            if (appUser is null)
+            {
+                return false;
+            }
+
             var result = await vehicleRepository.DeleteVehicleAsync(request.vehicleId, appUser.Id);
 
             await logsRepository.AddAsync(new LogEntity { UserId = appUser.Id, Username = appUser.UserName, Action = $"Deleted vehicle {request.vehicleId}" });

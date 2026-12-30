@@ -14,6 +14,11 @@ namespace EMS.APPLICATION.Features.Task.Commands
         {
             var appUser = await userManager.FindByNameAsync(request.userName);
 
+            if (appUser is null)
+            {
+                return false;
+            }
+
             var result = await taskRepository.UpdateTaskStatusAsync(request.taskId, appUser.Id, request.newStatus);
 
             await logsRepository.AddAsync(new LogEntity { UserId = appUser.Id, Username = appUser.UserName, Action = $"Updated task {request.taskId} status to {request.newStatus}" });

@@ -15,14 +15,14 @@ namespace EMS.APPLICATION.Features.Address.Queries
         {
             var appUser = await userManager.FindByNameAsync(request.userName);
 
-            if (appUser == null)
+            if (appUser is null)
             {
                 return Result<AddressGetDto>.Failure("User not found.", ErrorType.NotFound);
             }
 
             var result = await addressRepository.GetUserAddressByIdAsync(request.addressId, appUser.Id);
 
-            if (result == null)
+            if (result is null)
             {
                 return Result<AddressGetDto>.Failure("Address not found.", ErrorType.NotFound);
             }

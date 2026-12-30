@@ -14,7 +14,7 @@ namespace EMS.APPLICATION.Features.Local.Commands
         {
             var appUser = await userManager.FindByNameAsync(request.userName);
 
-            if (appUser == null)
+            if (appUser is null)
             {
                 return false;
             }

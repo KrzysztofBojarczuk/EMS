@@ -15,7 +15,7 @@ namespace EMS.INFRASTRUCTURE.Repositories
             entity.StartDate = entity.StartDate.ToLocalTime();
             entity.EndDate = entity.EndDate.ToLocalTime();
 
-            var employeeLists = await dbContext.EmployeeLists.Where(x => EmployeeListIds.Contains(x.Id)).ToListAsync();
+            var employeeLists = await dbContext.EmployeeLists.Where(x => EmployeeListIds.Contains(x.Id)).Include(x => x.EmployeesEntities).ToListAsync();
 
             foreach (var employeeList in employeeLists)
             {

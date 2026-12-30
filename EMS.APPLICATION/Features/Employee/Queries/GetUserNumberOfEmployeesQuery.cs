@@ -14,7 +14,7 @@ namespace EMS.APPLICATION.Features.Employee.Queries
         {
             var appUser = await userManager.FindByNameAsync(request.userName);
 
-            if (appUser == null)
+            if (appUser is null)
             {
                 return Result<int>.Failure("User not found.", ErrorType.NotFound);
             }

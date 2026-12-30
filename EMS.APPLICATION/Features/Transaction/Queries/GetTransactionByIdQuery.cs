@@ -13,7 +13,7 @@ namespace EMS.APPLICATION.Features.Transaction.Queries
         {
             var result = await transactionRepository.GetTransactionByIdAsync(request.transactionId, request.budgetId);
 
-            if (result == null)
+            if (result is null)
             {
                 return Result<TransactionGetDto>.Failure("Transaction not found.", ErrorType.NotFound);
             }

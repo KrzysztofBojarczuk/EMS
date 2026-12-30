@@ -15,14 +15,14 @@ namespace EMS.APPLICATION.Features.Task.Queries
         {
             var appUser = await userManager.FindByNameAsync(request.userName);
 
-            if (appUser == null)
+            if (appUser is null)
             {
                 return Result<TaskGetDto>.Failure("User not found.", ErrorType.NotFound);
             }
 
             var result = await taskRepository.GetUserTaskByIdAsync(request.taskId, appUser.Id);
 
-            if (result == null)
+            if (result is null)
             {
                 return Result<TaskGetDto>.Failure("Task not found.", ErrorType.NotFound);
             }
