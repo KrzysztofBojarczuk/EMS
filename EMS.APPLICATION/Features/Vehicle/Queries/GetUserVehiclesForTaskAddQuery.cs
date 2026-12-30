@@ -11,13 +11,11 @@ namespace EMS.APPLICATION.Features.Vehicle.Queries
 
     public class GetUserVehiclesForTaskAddQueryHandler(IVehicleRepository vehicleRepository, UserManager<AppUserEntity> userManager) : IRequestHandler<GetUserVehiclesForTaskAddQuery, Result<IEnumerable<VehicleGetDto>>>
     {
-        public async Task<Result<IEnumerable<VehicleGetDto>>> Handle(
-            GetUserVehiclesForTaskAddQuery request,
-            CancellationToken cancellationToken)
+        public async Task<Result<IEnumerable<VehicleGetDto>>> Handle(GetUserVehiclesForTaskAddQuery request, CancellationToken cancellationToken)
         {
             var appUser = await userManager.FindByNameAsync(request.userName);
 
-            if (appUser == null)
+            if (appUser is null)
             {
                 return Result<IEnumerable<VehicleGetDto>>.Failure("User not found.", ErrorType.NotFound);
             }

@@ -15,14 +15,14 @@ namespace EMS.APPLICATION.Features.Local.Queries
         {
             var appUser = await userManager.FindByNameAsync(request.userName);
 
-            if (appUser == null)
+            if (appUser is null)
             {
                 return Result<LocalGetDto>.Failure("User not found.", ErrorType.NotFound);
             }
 
             var local = await localRepository.GetUserLocalByIdAsync(request.localId, appUser.Id);
 
-            if (local == null)
+            if (local is null)
             {
                 return Result<LocalGetDto>.Failure("Local not found.", ErrorType.NotFound);
             }

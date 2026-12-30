@@ -13,6 +13,11 @@ namespace EMS.APPLICATION.Features.Task.Commands
         {
             var appUser = await userManager.FindByNameAsync(request.userName);
 
+            if (appUser is null)
+            {
+                return false;
+            }
+
             var result = await taskRepository.DeleteTaskAsync(request.taskId, appUser.Id);
 
             await logsRepository.AddAsync(new LogEntity { UserId = appUser.Id, Username = appUser.UserName, Action = $"Deleted task {request.taskId}" });

@@ -15,14 +15,14 @@ namespace EMS.APPLICATION.Features.Budget.Queries
         {
             var appUser = await userManager.FindByNameAsync(request.userName);
 
-            if (appUser == null)
+            if (appUser is null)
             {
                 return Result<BudgetGetDto>.Failure("User not found.", ErrorType.NotFound);
             }
 
             var result = await budgetRepository.GetUserBudgetByIdAsync(request.budgetId, appUser.Id);
 
-            if (result == null)
+            if (result is null)
             {
                 return Result<BudgetGetDto>.Failure("Budget not found.", ErrorType.NotFound);
             }

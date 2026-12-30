@@ -13,6 +13,11 @@ namespace EMS.APPLICATION.Features.Reservation.Commands
         {
             var appUser = await userManager.FindByNameAsync(request.userName);
 
+            if (appUser is null)
+            {
+                return false;
+            }
+
             var result = await reservationRepositor.DeleteReservationAsync(request.reservationId, appUser.Id);
 
             await logsRepository.AddAsync(new LogEntity { UserId = appUser.Id, Username = appUser.UserName, Action = $"Deleted reservation {request.reservationId}" });

@@ -13,6 +13,11 @@ namespace EMS.APPLICATION.Features.Address.Commands
         {
             var appUser = await userManager.FindByNameAsync(request.userName);
 
+            if (appUser is null)
+            {
+                return false;
+            }
+
             var result = await addressRepository.DeleteAddressAsync(request.addressId, appUser.Id);
 
             await logsRepository.AddAsync(new LogEntity { UserId = appUser.Id, Username = appUser.UserName, Action = $"Deleted address {request.addressId}" });

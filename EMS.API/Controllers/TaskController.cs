@@ -1,27 +1,25 @@
-using AutoMapper;
 using EMS.APPLICATION.Dtos;
 using EMS.APPLICATION.Extensions;
 using EMS.APPLICATION.Features.Task.Commands;
 using EMS.APPLICATION.Features.Task.Queries;
-using EMS.CORE.Entities;
 using EMS.CORE.Enums;
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 
 namespace EMS.API.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    public class TaskController(ISender sender, UserManager<AppUserEntity> userManager, IMapper mapper) : ControllerBase
+    public class TaskController(ISender sender) : ControllerBase
     {
         [HttpPost()]
         [Authorize(Roles = "User")]
-        [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(TaskGetDto))]
+        [ProducesResponseType(StatusCodes.Status201Created, Type = typeof(TaskGetDto))]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
         [ProducesResponseType(StatusCodes.Status401Unauthorized)]
         [ProducesResponseType(StatusCodes.Status403Forbidden)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
         public async Task<IActionResult> AddTaskAsync([FromBody] TaskCreateDto taskDto)
         {
             if (!ModelState.IsValid)
@@ -29,19 +27,11 @@ namespace EMS.API.Controllers
                 return BadRequest(ModelState);
             }
 
-            var username = User.GetUsername();
+            var userName = User.GetUsername();
 
-            var appUser = await userManager.FindByNameAsync(username);
+            var result = await sender.Send(new AddTaskCommand(taskDto, userName));
 
-            var taskEntity = mapper.Map<TaskEntity>(taskDto);
-
-            taskEntity.AppUserId = appUser.Id;
-
-            var result = await sender.Send(new AddTaskCommand(taskEntity, taskDto.EmployeeListIds, taskDto.VehicleIds));
-
-            var taskGet = mapper.Map<TaskGetDto>(result);
-
-            return Ok(taskGet);
+            return result.IsSuccess ? CreatedAtAction(actionName: nameof(GetUserTaskById), new { taskId = result.Value.Id }, value: result.Value) : NotFound(result.Error);
         }
 
         [HttpGet("{taskId}")]

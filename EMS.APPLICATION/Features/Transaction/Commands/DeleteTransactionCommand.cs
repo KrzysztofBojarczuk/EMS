@@ -13,6 +13,11 @@ namespace EMS.APPLICATION.Features.Transaction.Commands
         {
             var appUser = await userManager.FindByNameAsync(request.userName);
 
+            if (appUser is null)
+            {
+                return false;
+            }
+
             var result = await transactionRepository.DeleteTransactionsAsync(request.transactionId);
 
             await logsRepository.AddAsync(new LogEntity { UserId = appUser.Id, Username = appUser.UserName, Action = $"Deleted transaction {request.transactionId}" });

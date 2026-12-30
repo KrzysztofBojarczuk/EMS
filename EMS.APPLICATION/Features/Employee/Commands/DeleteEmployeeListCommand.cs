@@ -13,6 +13,11 @@ namespace EMS.APPLICATION.Features.Employee.Commands
         {
             var appUser = await userManager.FindByNameAsync(request.userName);
 
+            if (appUser is null)
+            {
+                return false;
+            }
+
             var result = await employeeRepository.DeleteEmployeeListsAsync(request.employeeListId, appUser.Id);
 
             await logsRepository.AddAsync(new LogEntity { UserId = appUser.Id, Username = appUser.UserName, Action = $"Deleted  employee list {request.employeeListId}" });

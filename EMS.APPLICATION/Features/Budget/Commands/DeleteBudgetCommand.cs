@@ -13,7 +13,7 @@ namespace EMS.APPLICATION.Features.Budget.Commands
         {
             var appUser = await userManager.FindByNameAsync(request.userName);
 
-            if (appUser == null)
+            if (appUser is null)
             {
                 return false;
             }

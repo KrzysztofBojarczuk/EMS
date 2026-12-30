@@ -15,7 +15,7 @@ namespace EMS.APPLICATION.Features.Vehicle.Commands
         {
             var appUser = await userManager.FindByNameAsync(request.userName);
 
-            if (appUser == null)
+            if (appUser is null)
             {
                 return Result<VehicleGetDto>.Failure("User not found.", ErrorType.NotFound);
             }

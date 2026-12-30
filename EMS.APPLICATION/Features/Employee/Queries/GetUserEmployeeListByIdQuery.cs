@@ -15,14 +15,14 @@ namespace EMS.APPLICATION.Features.Employee.Queries
         {
             var appUser = await userManager.FindByNameAsync(request.userName);
 
-            if (appUser == null)
+            if (appUser is null)
             {
                 return Result<EmployeeListsGetDto>.Failure("User not found.", ErrorType.NotFound);
             }
 
             var result = await employeeRepository.GetUserEmployeeListByIdAsync(request.employeeListId, appUser.Id);
 
-            if (result == null)
+            if (result is null)
             {
                 return Result<EmployeeListsGetDto>.Failure("Employee list not found.", ErrorType.NotFound);
             }

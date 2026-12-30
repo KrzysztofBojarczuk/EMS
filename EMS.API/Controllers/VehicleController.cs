@@ -22,6 +22,7 @@ namespace EMS.API.Controllers
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
         [ProducesResponseType(StatusCodes.Status401Unauthorized)]
         [ProducesResponseType(StatusCodes.Status403Forbidden)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
         public async Task<IActionResult> AddVehicleAsync([FromBody] VehicleCreateDto vehicleDto)
         {
             if (!ModelState.IsValid)
