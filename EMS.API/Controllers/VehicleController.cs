@@ -1,20 +1,17 @@
-using AutoMapper;
 using EMS.APPLICATION.Dtos;
 using EMS.APPLICATION.Extensions;
 using EMS.APPLICATION.Features.Vehicle.Commands;
 using EMS.APPLICATION.Features.Vehicle.Queries;
-using EMS.CORE.Entities;
 using EMS.CORE.Enums;
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 
 namespace EMS.API.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    public class VehicleController(ISender sender, UserManager<AppUserEntity> userManager, IMapper mapper) : ControllerBase
+    public class VehicleController(ISender sender) : ControllerBase
     {
         [HttpPost()]
         [Authorize(Roles = "User")]
@@ -57,6 +54,7 @@ namespace EMS.API.Controllers
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status401Unauthorized)]
         [ProducesResponseType(StatusCodes.Status403Forbidden)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
         public async Task<IActionResult> GetUserVehiclesAsync([FromQuery] int pageNumber, [FromQuery] int pageSize, [FromQuery] string searchTerm = null, [FromQuery] List<VehicleType> vehicleType = null, [FromQuery] DateTime? dateFrom = null, [FromQuery] DateTime? dateTo = null, [FromQuery] string sortOrder = null)
         {
             var userName = User.GetUsername();
@@ -71,6 +69,7 @@ namespace EMS.API.Controllers
         [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(IEnumerable<VehicleGetDto>))]
         [ProducesResponseType(StatusCodes.Status401Unauthorized)]
         [ProducesResponseType(StatusCodes.Status403Forbidden)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
         public async Task<IActionResult> GetUserVehiclesForTaskAddAsync([FromQuery] string searchTerm = null)
         {
             var userName = User.GetUsername();
@@ -85,6 +84,7 @@ namespace EMS.API.Controllers
         [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(IEnumerable<VehicleGetDto>))]
         [ProducesResponseType(StatusCodes.Status401Unauthorized)]
         [ProducesResponseType(StatusCodes.Status403Forbidden)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
         public async Task<IActionResult> GetUserVehiclesForTaskUpdateAsync([FromRoute] Guid taskId, [FromQuery] string searchTerm = null)
         {
             var userName = User.GetUsername();
@@ -99,15 +99,14 @@ namespace EMS.API.Controllers
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status401Unauthorized)]
         [ProducesResponseType(StatusCodes.Status403Forbidden)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
         public async Task<IActionResult> GetUserVehiclesStats()
         {
             var userName = User.GetUsername();
 
-            var appUser = await userManager.FindByNameAsync(userName);
+            var result = await sender.Send(new GetUserVehiclesStatsQuery(userName));
 
-            var stats = await sender.Send(new GetUserVehiclesStatsQuery(appUser.Id));
-
-            return Ok(stats);
+            return result.IsSuccess ? Ok(result.Value) : NotFound(result.Error);
         }
 
         [HttpPut("{vehicleId}")]
@@ -116,6 +115,7 @@ namespace EMS.API.Controllers
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
         [ProducesResponseType(StatusCodes.Status401Unauthorized)]
         [ProducesResponseType(StatusCodes.Status403Forbidden)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
         public async Task<IActionResult> UpdateVehicleAsync([FromRoute] Guid vehicleId, [FromBody] VehicleCreateDto vehicleDto)
         {
             if (!ModelState.IsValid)
