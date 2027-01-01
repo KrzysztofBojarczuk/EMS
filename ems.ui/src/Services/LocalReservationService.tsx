@@ -1,7 +1,6 @@
-import { LocalGet, LocalPost, PaginatedLocalResponse } from "../Models/Local";
+import { LocalGet, LocalPost} from "../Models/Local";
 import axios from "axios";
 import {
-  PaginatedReservationResponse,
   ReservationGet,
   ReservationPost,
 } from "../Models/Reservation";

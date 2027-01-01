@@ -17,14 +17,14 @@ namespace EMS.API.Controllers
         [ProducesResponseType(StatusCodes.Status403Forbidden)]
         public async Task<IActionResult> GetAuditLogsAsync([FromQuery] int pageNumber, [FromQuery] int pageSize, [FromQuery] string searchTerm = null, [FromQuery] DateTime? dateFrom = null, [FromQuery] DateTime? dateTo = null, [FromQuery] string sortOrder = null)
         {
-            var paginatedLogs = await sender.Send(new GetLogsQuery(pageNumber, pageSize, searchTerm, dateFrom, dateTo, sortOrder));
+            var result = await sender.Send(new GetLogsQuery(pageNumber, pageSize, searchTerm, dateFrom, dateTo, sortOrder));
 
             return Ok(new
             {
-                Logs = paginatedLogs.Items,
-                paginatedLogs.TotalItems,
-                paginatedLogs.TotalPages,
-                paginatedLogs.PageIndex
+                Logs = result.Items,
+                result.TotalItems,
+                result.TotalPages,
+                result.PageIndex
             });
         }
     }

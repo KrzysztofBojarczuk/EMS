@@ -1,5 +1,4 @@
 using EMS.API;
-using EMS.APPLICATION.AutoMapper;
 using EMS.CORE.Entities;
 using EMS.CORE.Options;
 using EMS.INFRASTRUCTURE.Data;
@@ -12,11 +11,6 @@ using System.Text.Json.Serialization;
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
-builder.Services.AddAutoMapper(cfg =>
-{
-    cfg.AddProfile<MappingProfile>();
-});
-
 builder.Services.AddControllers().AddJsonOptions(x =>
                 x.JsonSerializerOptions.ReferenceHandler = ReferenceHandler.IgnoreCycles);
 
