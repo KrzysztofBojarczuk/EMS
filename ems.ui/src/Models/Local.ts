@@ -15,10 +15,3 @@ export interface LocalPost {
   surface: number;
   needsRepair: boolean;
 }
-
-export interface PaginatedLocalResponse {
-  localGet: LocalGet[];
-  totalItems: number;
-  totalPages: number;
-  pageIndex: number;
-}
