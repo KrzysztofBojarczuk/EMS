@@ -171,7 +171,7 @@ namespace EMS.TESTS.FeaturesTests.VehicleTests.QueriesTests
         }
 
         [TestMethod]
-        public async Task Handle_ReturnsFailure_WhenUserDoesNotExist()
+        public async Task Handle_Returns_Failure_WhenUserDoesNotExist()
         {
             // Arrange
             var username = "unknown-user";
