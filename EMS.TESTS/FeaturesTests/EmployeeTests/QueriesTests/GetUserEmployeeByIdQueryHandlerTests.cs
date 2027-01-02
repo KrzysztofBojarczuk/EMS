@@ -78,7 +78,7 @@ namespace EMS.TESTS.FeaturesTests.EmployeeTests.QueriesTests
         {
             // Arrange
             var employeeId = Guid.NewGuid();
-            var userName = "missing-user";
+            var userName = "unknown-user";
 
             _mockUserManager.Setup(x => x.FindByNameAsync(userName)).ReturnsAsync((AppUserEntity)null);
 

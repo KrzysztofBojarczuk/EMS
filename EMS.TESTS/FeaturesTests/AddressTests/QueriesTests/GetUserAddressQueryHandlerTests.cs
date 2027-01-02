@@ -109,5 +109,28 @@ namespace EMS.TESTS.FeaturesTests.AddressTests.QueriesTests
             _mockUserManager.Verify(x => x.FindByNameAsync(userName), Times.Once);
             _mockAddressRepository.Verify(x => x.GetUserAddressesAsync(appUserId, pageNumber, pageSize, searchTerm), Times.Once);
         }
+
+        [TestMethod]
+        public async Task Handle_Returns_Failure_WhenUserDoesNotExist()
+        {
+            // Arrange
+            var userName = "unknown-user";
+
+            _mockUserManager.Setup(x => x.FindByNameAsync(userName)).ReturnsAsync((AppUserEntity)null);
+
+            var query = new GetUserAddressesQuery(userName, 1, 10, null);
+
+            // Act
+            var result = await _handler.Handle(query, CancellationToken.None);
+
+            // Assert
+            Assert.IsNotNull(result);
+            Assert.IsFalse(result.IsSuccess);
+            Assert.IsTrue(result.IsFailure);
+            Assert.IsNull(result.Value);
+            Assert.AreEqual("User not found.", result.Error);
+            _mockUserManager.Verify(x => x.FindByNameAsync(userName), Times.Once);
+            _mockAddressRepository.Verify(x => x.GetUserAddressesAsync(It.IsAny<string>(), It.IsAny<int>(), It.IsAny<int>(), It.IsAny<string>()), Times.Never);
+        }
     }
 }
